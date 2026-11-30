@@ -2,6 +2,8 @@
 title: "Turkey Tetrazzini"
 description: "Leftover turkey and linguine baked with shallots, mushrooms, thyme, rosemary, sage, and a cheddar-Parmesan topping, with a white wine substitute."
 pubDate: "2026-11-25"
+heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-11-25-turkey-tetrazzini/hero.jpg"
+heroImageAlt: "Turkey tetrazzini with melted cheddar, pasta, and vegetables in a rectangular baking pan on the stovetop."
 category: "food"
 subcategory: "casserole"
 recipeCategories: ["casserole", "pasta", "turkey"]
