@@ -1,6 +1,6 @@
 ---
 title: "Turkey Tetrazzini"
-description: "Leftover turkey and linguine baked with shallots, mushrooms, peas, a creamy sauce, and a cheddar-Parmesan topping, with a white wine substitute."
+description: "Leftover turkey and linguine baked with shallots, mushrooms, thyme, rosemary, sage, and a cheddar-Parmesan topping, with a white wine substitute."
 pubDate: "2026-11-25"
 category: "food"
 subcategory: "casserole"
@@ -10,10 +10,10 @@ tags: ["turkey", "pasta", "casserole", "thanksgiving", "leftovers"]
 prepTime: 15
 cookTime: 50
 recipeYield: "8 servings"
-draft: true
+draft: false
 ---
 
-I'm adapting [Makinze Gore's turkey tetrazzini recipe at Delish](https://www.delish.com/cooking/recipe-ideas/a25239697/easy-turkey-tetrazzini-recipe/) with linguine broken in half, shallots, and a cheddar-Parmesan topping. Leftover turkey, mushrooms, and peas go into a cream sauce before baking.
+I'm adapting [Makinze Gore's turkey tetrazzini recipe at Delish](https://www.delish.com/cooking/recipe-ideas/a25239697/easy-turkey-tetrazzini-recipe/) with linguine broken in half, shallots, fresh thyme, rosemary, sage, and a cheddar-Parmesan topping. Leftover turkey, mushrooms, and peas go into a cream sauce before baking.
 
 Use a deep 9-by-13-inch baking dish. Allow about **65 minutes** for prep and cooking, plus a **10-minute rest** before serving.
 
@@ -27,6 +27,9 @@ Use a deep 9-by-13-inch baking dish. Allow about **65 minutes** for prep and coo
 - 6 tablespoons unsalted butter, divided: 2 tablespoons for the mushrooms and 4 tablespoons for the sauce
 - 2–3 medium shallots, peeled and finely chopped
 - 2 garlic cloves, finely chopped
+- 1 tablespoon fresh thyme leaves, stripped from the stems
+- 1 tablespoon finely chopped fresh sage leaves
+- 1 teaspoon finely chopped fresh rosemary leaves, stripped from the stems
 - 1 lb cremini mushrooms, cleaned and sliced
 - ½ cup dry white wine, or ½ cup extra low-sodium chicken broth plus 1 teaspoon lemon juice (see below)
 - ¼ cup all-purpose flour
@@ -36,7 +39,6 @@ Use a deep 9-by-13-inch baking dish. Allow about **65 minutes** for prep and coo
 - 2 lb cooked turkey, chopped into bite-size pieces (about 5 cups)
 - 1 cup frozen peas
 - 4 oz white cheddar, shredded (about 1 cup), for the sauce
-- 1 teaspoon dried oregano
 
 ### Topping
 
@@ -47,9 +49,9 @@ Use a deep 9-by-13-inch baking dish. Allow about **65 minutes** for prep and coo
 ## Method
 
 1. **Prepare the dish and pasta.** Heat the oven to **350°F**. Coat a deep **9-by-13-inch baking dish** with **cooking spray**. Break **1 lb dry linguine** in half once. Bring a large pot of water to a boil and add **kosher salt**. Add the halved linguine, cook to al dente using the package timing, then drain.
-2. **Cook the shallots and mushrooms.** Melt **2 tablespoons unsalted butter** in a large Dutch oven over medium heat. Add **2–3 finely chopped medium shallots** and cook for **3–5 minutes**, stirring, until softened. Stir in **2 finely chopped garlic cloves** for about **1 minute**. Add **1 lb sliced cremini mushrooms** and **½ cup dry white wine**, or **½ cup extra low-sodium chicken broth** if skipping the wine. Cook, stirring, for about **5 minutes**, until the mushrooms soften and most of the liquid has evaporated.
+2. **Cook the shallots and mushrooms.** Melt **2 tablespoons unsalted butter** in a large Dutch oven over medium heat. Add **2–3 finely chopped medium shallots** and cook for **3–5 minutes**, stirring, until softened. Stir in **2 finely chopped garlic cloves**, **1 tablespoon fresh thyme leaves**, **1 tablespoon finely chopped fresh sage**, and **1 teaspoon finely chopped fresh rosemary** for about **1 minute**, until fragrant. Add **1 lb sliced cremini mushrooms** and **½ cup dry white wine**, or **½ cup extra low-sodium chicken broth** if skipping the wine. Cook, stirring, for about **5 minutes**, until the mushrooms soften and most of the liquid has evaporated.
 3. **Build the sauce.** Melt the remaining **4 tablespoons unsalted butter** into the mushrooms. Stir in **¼ cup all-purpose flour** and cook for **3 minutes**, stirring so it does not catch on the bottom. Gradually stir in **2½ cups low-sodium chicken broth**, followed by **1 cup heavy cream**, smoothing out any flour clumps. Simmer for about **5 minutes**, stirring often, until the sauce coats a spoon. Season with **kosher salt and black pepper to taste**.
-4. **Combine the filling.** Take the pot off the heat. If using the broth substitute, stir in **1 teaspoon lemon juice**. Fold in **2 lb chopped cooked turkey (about 5 cups)**, **1 cup frozen peas**, **4 oz shredded white cheddar (about 1 cup)**, and **1 teaspoon dried oregano**. Add the cooked **1 lb halved linguine** and toss until the sauce reaches all the noodles. Taste and adjust **salt and pepper**, then spread the mixture in the prepared dish.
+4. **Combine the filling.** Take the pot off the heat. If using the broth substitute, stir in **1 teaspoon lemon juice**. Fold in **2 lb chopped cooked turkey (about 5 cups)**, **1 cup frozen peas**, and **4 oz shredded white cheddar (about 1 cup)**. Add the cooked **1 lb halved linguine** and toss until the sauce reaches all the noodles. Taste and adjust **salt and pepper**, then spread the mixture in the prepared dish.
 5. **Add the topping.** Mix **4 oz shredded white cheddar (about 1 cup)** with **4 oz shredded aged yellow cheddar (about 1 cup), if using**, and **½ cup finely grated Parmesan**. Scatter evenly over the pasta.
 6. **Bake and rest.** Bake uncovered at **350°F** for about **25 minutes**, until the cheese is lightly browned, the sauce bubbles at the edges, and the center reaches **165°F**. If the topping browns before the center is hot, cover loosely with foil and continue baking at **350°F**. Rest for **10 minutes** before serving.
 
