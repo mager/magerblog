@@ -13,7 +13,9 @@ draft: true
 
 <div class="recipe-intro">
 
-The part I wanted to keep from [Kiano Moju’s Coconut-Cilantro Chicken and Rice on NYT Cooking](https://cooking.nytimes.com/recipes/1027008-coconut-cilantro-chicken-and-rice) was the green rice. Spinach and cilantro go into the blender with coconut milk, then the jasmine rice cooks in that mixture. I use boneless thighs so the whole dish can cook on the stove, and fold in a frozen pea and carrot mix just before serving.
+Shoutout to Kiano from NYT. Her [Coconut-Cilantro Chicken and Rice](https://cooking.nytimes.com/recipes/1027008-coconut-cilantro-chicken-and-rice) inspired this recipe.
+
+Spinach and cilantro go into the blender with coconut milk, then the jasmine rice cooks in that mixture. I use boneless thighs so the whole dish can cook on the stove, and fold in a frozen pea and carrot mix just before serving.
 
 Serves 4.
 
