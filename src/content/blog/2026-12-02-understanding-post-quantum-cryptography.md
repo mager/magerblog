@@ -9,13 +9,13 @@ draft: false
 
 I saw the [NSA’s warning about post-quantum cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) on Hacker News and wanted to know two things: What makes [256-bit elliptic-curve cryptography](https://csrc.nist.gov/pubs/sp/800/186/final) vulnerable, and why would [post-quantum key exchange](https://www.rfc-editor.org/rfc/rfc10024.html) hold up better? I started with what key exchange does: it lets two computers make the same secret key without sending the key itself.
 
-## Imagine a clock
+## How the clock models key exchange
 
-[Alice and Bob](https://en.wikipedia.org/wiki/Alice_and_Bob) are the two people in a classic cryptography example. Eve is the eavesdropper. Here, Alice wants to send Bob the Wi-Fi password. Think of putting it in a locked box. If she sends the box and its key together, Eve can open it too. The lock is what protects the password. The clock is how they agree on a key without sending it.
+The older key exchange I wanted to understand is [elliptic-curve Diffie–Hellman (ECDH)](https://www.rfc-editor.org/rfc/rfc6090.html#section-4). Say [Alice and Bob](https://en.wikipedia.org/wiki/Alice_and_Bob) want to encrypt a Wi-Fi password, and Eve can hear every message they exchange. With ECDH, Alice and Bob each pick a private number and send the other person a public point on a curve. How does that leave them with a secret they both know?
 
-Start with an ordinary clock. Alice starts at noon, moves two ticks, and tells Bob where she landed: 2. Bob starts at noon, moves three ticks, and tells Alice where he landed: 3.
+I picture a clock because the curve has a move you can repeat, like advancing a hand one tick. Keep making that move and eventually you come back to where you started. Think of noon as the starting point. How many ticks you choose to move stands for your private number. Where the hand lands stands for the public point you send.
 
-Now they both go back to noon. Each uses the other person’s number as the size of a jump.
+Try it on a kitchen clock. Alice picks 2, moves two ticks from noon, and tells Bob the hand landed on 2. Bob picks 3, moves three ticks from noon, and tells Alice the hand landed on 3. Now each starts again at noon, using the other person’s jump size and their own private count:
 
 - **Alice counts by threes, twice:** noon → 3 → 6.
 - **Bob counts by twos, three times:** noon → 2 → 4 → 6.
@@ -25,20 +25,18 @@ Now they both go back to noon. Each uses the other person’s number as the size
   <figcaption>Two jumps of three ticks and three jumps of two ticks both land at 6.</figcaption>
 </figure>
 
-Both land on 6. But on a kitchen clock, the label **3** tells Eve exactly how far Bob moved from noon. The labels give away both secret numbers, so Eve can get to 6 too.
+The 6 is the shared result. Alice and Bob get there independently because two jumps of three cover the same distance as three jumps of two. Eve can follow along on this clock, too. When Bob says his hand landed on 3, the dial tells her he moved three ticks.
 
-Now swap the numbers on the clock face for point labels. Each tick on the curve has a label like `(x, y)`. It tells you which point you’re at, but not how many ticks it took to get there. Alice and Bob send these labels, not their secret step counts.
+Now do the same exchange on the curve. Call the point one tick from noon `G`. With the same choices, Alice’s public point is `2G` and Bob’s is `3G`. I’m writing `3G` because we know how Bob got there. What he actually sends is the point, which can be written as a pair of coordinates `(x, y)`. Neither coordinate is a tick count.
 
 <figure class="curve-clock">
   <img src="/images/blog/post-quantum-curve-clock.svg" width="580" height="276" alt="A simple clock face marks noon and Alice and Bob's public points. A tiny slice of the rim is shown enlarged." />
   <figcaption>Eve can see where Alice and Bob landed. The public labels don’t tell her how far they jumped. Not to scale.</figcaption>
 </figure>
 
-Here’s the bit that made it click for me: **Alice can repeat Bob’s jump without knowing how long it was.** The curve has a rule for adding points. Bob sends Alice the point where he landed; Alice can add that point to itself as many times as her own secret number says. Bob does the same with Alice’s point. It’s the same counting-by-threes and counting-by-twos trick, except nobody has to say “three” or “two” out loud.
+Here’s the part that made ECDH click for me. **Alice can double Bob’s point without knowing his number.** The curve has a rule for adding points using their coordinates. Alice adds Bob’s point to itself and gets `3G + 3G = 6G`. Bob adds three copies of Alice’s point and gets `2G + 2G + 2G = 6G`. That point plays the role of 6 on the kitchen clock. They use its x-coordinate as a shared secret from which to derive an encryption key.
 
-Call one tick `G`. Alice goes `a` ticks and sends Bob `aG`; Bob goes `b` ticks and sends Alice `bG`. Alice repeats Bob’s jump `a` times, and Bob repeats Alice’s jump `b` times. Both land at the same point because `a × b = b × a`. They turn that shared result into the key for the box.
-
-Eve can use the same addition rule Alice and Bob use. What she’s missing is how many times to repeat either jump. Recovering a secret step count from a point label is called the *elliptic-curve discrete logarithm problem*.
+In a real exchange, Alice and Bob pick large random private numbers. The arithmetic still works in either order. Eve sees both public points and knows the addition rule. What she’s missing is how many copies of either point to add. Recovering a private count from its public point and the known one-tick point `G` is called the *elliptic-curve discrete logarithm problem*.
 
 How many ticks are we talking about?
 
