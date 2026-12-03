@@ -1,0 +1,48 @@
+---
+title: "Understanding post-quantum cryptography with a really big clock"
+description: "A clock with 78-digit tick counts, a radio with static, and what actually changes when TLS goes post-quantum."
+pubDate: 2026-12-02
+category: tech
+tags: [cryptography, post-quantum, tls]
+draft: true
+---
+
+I wanted to understand the difference between 256-bit elliptic-curve crypto and the new stuff the NSA is recommending we switch to. The thing that finally made it click for me was a clock with a frankly ridiculous number of ticks.
+
+The short version of the news: the NSA wants national security systems to move faster on post-quantum cryptography. In a [separate joint statement](https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/), U.S. agencies said AI companies privately disclosed findings affecting some cryptography in use, but said they did not assess the threat as immediate and widespread. The statement doesn't name the affected algorithms or show a practical break. [Filippo Valsorda reads the advisory](https://words.filippo.io/nsa-advisory/) as a signal to take the risk to P-256 and Curve25519 seriously. That's an interpretation, not a public demonstration that either one is broken.
+
+## The clock with a 78-digit number of ticks
+
+Sue wants to tell Bob, “Meet at the swings.” Eve can record everything they send. Before Sue encrypts the message, she and Bob need to agree on a secret key without sending that key over the wire.
+
+Draw a round clock with roughly 2²⁵⁶ ticks. That's a 78-digit number. Even at a trillion ticks per second, one lap would take about 3.7 × 10⁵⁷ years. Now erase all the useful labels. Instead of **12:01**, each tick is marked with a pair of numbers, `(x, y)`. You can recognize a point from its label, but the label doesn't tell you how far it is from noon.
+
+That clock represents the points you get by repeatedly adding a fixed starting point `G` on an elliptic curve, with the wraparound behaving like a clock. The circle is the order you visit the points in, not what the curve looks like when you plot it. Curve arithmetic lets you jump to a point without visiting every tick along the way.
+
+- Sue picks a secret number `s` and sends Bob the point `sG`.
+- Bob picks a secret number `b` and sends Sue the point `bG`.
+- Sue computes `s(bG)`. Bob computes `b(sG)`. They land at the same point because `s × b = b × s`.
+
+Eve sees the two public points. One way to recover the shared point is to work backward from one of those public labels to its secret step count. That's the *elliptic-curve discrete logarithm problem*. The difficulty is in reversing the math, not in keeping the clock face hidden.
+
+One important distinction: **256-bit curve does not mean 256 bits of security.** [NIST puts P-256 at about 128 bits of classical security](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf#page=18). There are already much better strategies than walking the whole circle. A new shortcut could make that estimate worse without changing a single tick. And this is about how the two sides establish the key. It isn't a claim that AES-256 has been cracked.
+
+## The radio that keeps a little static
+
+The new method, [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), uses a different problem. Think of a radio signal with two tones, one low and one high. Sue can still tell which tone Bob sent even after adding a little static. The catch is that Eve can't even tune in to the right station: what she sees is a set of noisy math clues.
+
+Here's how I'd map it back to the handshake:
+
+1. **Sue makes a public key.** Think of it as a worksheet of equations tied to a secret pattern. Sue adds small errors on purpose. If those were ordinary exact equations, the secret pattern would be much easier to solve for.
+2. **Bob uses that public key to make a shared secret and a sealed reply.** He sends the sealed reply, called a ciphertext. He keeps his copy of the shared secret.
+3. **Sue uses her private key to open it.** Her private information lets her remove most of the masking. The remaining error is small enough to round to the right answer. Think “I heard 493 Hz, so Bob meant 500 Hz.” The real construction does this with vectors of values and checks the ciphertext; it doesn't literally transmit tones.
+
+The math underneath is called *Module Learning with Errors*: the hard part is recovering a hidden pattern from lots of slightly wrong equations. The private key gives Sue a way to decode the reply without asking her to solve that hard problem every time.
+
+## Why keep the clock?
+
+TLS 1.3 can run both exchanges in one handshake. [X25519MLKEM768](https://www.rfc-editor.org/rfc/rfc10024.html) combines X25519, the elliptic-curve part, with ML-KEM-768. TLS feeds both results into its key schedule. The goal is for the resulting secret to stay protected if either exchange holds up, even if the other doesn't.
+
+Once Sue and Bob have the traffic keys, a symmetric cipher such as AES-GCM can encrypt “Meet at the swings.” The hybrid exchange changes how they get those keys. It doesn't automatically upgrade the signatures used to authenticate who they're talking to. That's a separate part of the handshake.
+
+If I were looking at this from the other side of a load balancer, my first question would be: **what did our clients actually negotiate?** A checkbox that says “post-quantum supported” doesn't tell you how often older clients fall back. That's a useful number to have before you change anything.
