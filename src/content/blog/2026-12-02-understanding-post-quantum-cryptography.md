@@ -53,7 +53,7 @@ That clock represents the points you get by repeatedly adding a fixed starting p
 
 Eve sees the two public points. One way to recover the shared point is to work backward from one of those public labels to its secret step count. That's the *elliptic-curve discrete logarithm problem*. The difficulty is in reversing the math, not in keeping the clock face hidden.
 
-## What does “bits of security” mean?
+## Why the giant clock isn’t enough
 
 Imagine a lock with an 8-bit code. There are 256 possible codes. Add one bit and there are 512. When someone says “128 bits of security,” they’re estimating how much work the best known attack takes: about 2¹²⁸ operations, not how many bits are printed on the key. [NIST rates P-256 at about 128 bits of classical security](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf#page=18). The clock has roughly 2²⁵⁶ ticks, but even without a quantum computer Eve can do better than counting every one.
 
@@ -65,11 +65,10 @@ The quantum problem is more fundamental. On a sufficiently powerful quantum comp
 
 A **lattice** is a repeating grid of points. Start at one dot, then pick two moves: one straight across and one up and to the right. Repeat either move as many times as you like, forwards or backwards. All the places you can land form a lattice:
 
-```text
-    •   •   •   •
-  •   •   •   •
-•   •   •   •
-```
+<figure class="curve-clock">
+  <img src="/images/blog/post-quantum-lattice.svg" width="440" height="180" style="max-width: 440px" alt="A slanted grid of dots. From one dot, two arrows show the moves to neighbors: across, and up and to the right." />
+  <figcaption>Two moves, repeated in either direction, make the grid.</figcaption>
+</figure>
 
 This one is easy to draw because it has two dimensions. ML-KEM uses a much higher-dimensional version. The word “module” describes extra structure that helps the algorithm do the math efficiently.
 

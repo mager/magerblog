@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="180" viewBox="0 0 440 180" role="img" aria-labelledby="title desc">
+  <title id="title">Two moves make a lattice</title>
+  <desc id="desc">Repeated steps across and up to the right form a slanted grid of regularly spaced points.</desc>
+  <g fill="#262626" opacity=".52">
+    <circle cx="67" cy="139" r="2.8"/>
+    <circle cx="127" cy="139" r="2.8"/>
+    <circle cx="187" cy="139" r="2.8"/>
+    <circle cx="247" cy="139" r="2.8"/>
+    <circle cx="307" cy="139" r="2.8"/>
+    <circle cx="92" cy="102" r="2.8"/>
+    <circle cx="152" cy="102" r="2.8"/>
+    <circle cx="212" cy="102" r="2.8"/>
+    <circle cx="272" cy="102" r="2.8"/>
+    <circle cx="332" cy="102" r="2.8"/>
+    <circle cx="117" cy="65" r="2.8"/>
+    <circle cx="177" cy="65" r="2.8"/>
+    <circle cx="237" cy="65" r="2.8"/>
+    <circle cx="297" cy="65" r="2.8"/>
+    <circle cx="357" cy="65" r="2.8"/>
+    <circle cx="142" cy="28" r="2.8"/>
+    <circle cx="202" cy="28" r="2.8"/>
+    <circle cx="262" cy="28" r="2.8"/>
+    <circle cx="322" cy="28" r="2.8"/>
+    <circle cx="382" cy="28" r="2.8"/>
+  </g>
+  <circle cx="127" cy="139" r="4" fill="#262626"/>
+  <path d="M131 139h50m-7-4 7 4-7 4 M130 135l20-29m-8 3 8-3 0 9" fill="none" stroke="#262626" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#262626" font-family="Georgia, serif" font-size="17">
+    <text x="155" y="166" text-anchor="middle">across</text>
+    <text x="121" y="103" text-anchor="end">up and right</text>
+  </g>
+</svg>
