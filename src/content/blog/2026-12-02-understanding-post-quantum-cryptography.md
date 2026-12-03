@@ -1,21 +1,30 @@
 ---
 title: "Understanding post-quantum cryptography with a really big clock"
-description: "Sue and Bob need a secret key, and Eve can see every message they send. How do they agree on one without giving it away?"
+description: "The NSA wants a faster switch to post-quantum cryptography. What puts elliptic curves at risk, and why does the new handshake use different math?"
 pubDate: 2026-12-02
 category: tech
 tags: [cryptography, post-quantum, tls]
-draft: true
+draft: false
 ---
 
-I wanted to understand what changes when a connection moves from [256-bit elliptic-curve cryptography](https://csrc.nist.gov/pubs/sp/800/186/final) to the post-quantum key exchange the NSA recommends. I started with the handshake, the part where two computers agree on a secret key before sending encrypted messages.
+I saw the [NSA’s warning about post-quantum cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) on Hacker News and wanted to know two things: What makes [256-bit elliptic-curve cryptography](https://csrc.nist.gov/pubs/sp/800/186/final) vulnerable, and why would [post-quantum key exchange](https://www.rfc-editor.org/rfc/rfc10024.html) hold up better? I started with what key exchange does: it lets two computers make the same secret key without sending the key itself.
 
-The short version of the news: the NSA wants national security systems to move faster on post-quantum cryptography. In a [separate joint statement](https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/), U.S. agencies said AI companies privately disclosed findings affecting some cryptography in use, but said they did not assess the threat as immediate and widespread. The statement doesn't name the affected algorithms or show a practical break. [Filippo Valsorda reads the advisory](https://words.filippo.io/nsa-advisory/) as a signal to take the risk to P-256 and Curve25519 seriously. That's an interpretation, not a public demonstration that either one is broken.
+The short version of the news: the NSA wants national security systems to move faster on post-quantum cryptography. In a [separate joint statement](https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/), U.S. agencies said AI companies privately disclosed findings affecting some cryptography in use, but said they did not assess the threat as immediate and widespread. The statement doesn't name the affected algorithms or show a practical break. [Filippo Valsorda reads the advisory](https://words.filippo.io/nsa-advisory/) as a signal to take the risk to [P-256](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf#page=18) and [Curve25519](https://www.rfc-editor.org/rfc/rfc7748.html#section-4.1) seriously. That's an interpretation, not a public demonstration that either one is broken.
 
 ## Imagine a clock
 
 Sue wants to tell Bob, “Meet at the swings.” Eve can record everything they send. Before Sue encrypts the message, she and Bob need to agree on a secret key without sending that key over the wire.
 
-Imagine a clock with this many points on it:
+Start with an ordinary clock. Sue picks 2 and Bob picks 3. They start at noon and tell each other where they landed. Then each person repeats their own move using the other person’s jump as the unit:
+
+```text
+Sue: 2 jumps of Bob’s 3 = 6
+Bob: 3 jumps of Sue’s 2 = 6
+```
+
+They both land at 6. Eve can read the clock too, so nothing is secret in this example. The trick is to build a clock where the labels don’t give away the step counts.
+
+Now imagine a clock with this many points on it:
 
 ```text
 115,792,089,237,316,195,423,570,985,
@@ -42,11 +51,15 @@ That clock represents the points you get by repeatedly adding a fixed starting p
 
 Eve sees the two public points. One way to recover the shared point is to work backward from one of those public labels to its secret step count. That's the *elliptic-curve discrete logarithm problem*. The difficulty is in reversing the math, not in keeping the clock face hidden.
 
-One important distinction: **256-bit curve does not mean 256 bits of security.** [NIST puts P-256 at about 128 bits of classical security](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf#page=18). There are already much better strategies than walking the whole circle. A new shortcut could make that estimate worse without changing a single tick. And this is about how the two sides establish the key. It isn't a claim that AES-256 has been cracked.
+## What does “bits of security” mean?
+
+Imagine a lock with an 8-bit code. There are 256 possible codes. Add one bit and there are 512. When someone says “128 bits of security,” they’re estimating how much work the best known attack takes: about 2¹²⁸ operations, not how many bits are printed on the key. [NIST rates P-256 at about 128 bits of classical security](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf#page=18). The clock has roughly 2²⁵⁶ ticks, but even without a quantum computer Eve can do better than counting every one.
+
+The quantum problem is more fundamental. On a sufficiently powerful quantum computer, [Shor’s algorithm](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=23) gives Eve a way to work backward from a public point to its secret step count. She could record the handshake today and try to recover the key later. That’s a reason to switch before such a machine exists. The new advisory doesn’t show that someone has already broken P-256, and none of this says AES-256 was cracked.
 
 ## The radio that keeps a little static
 
-The new method, [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), uses a different problem. Think of a radio signal with two tones, one low and one high. Bob scrambles the tone before sending it. Sue and Eve hear the same signal, but only Sue has the private key to undo the scramble. There’s still a little static left afterward, but Sue can tell which tone Bob meant.
+[ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) stands for **Module-Lattice-Based Key-Encapsulation Mechanism**. “Key encapsulation” describes the exchange: Bob makes a shared secret and sends Sue a sealed message that lets her recover it. “Module-lattice” names the kind of math behind the seal. Think of a radio signal with two tones, one low and one high. Bob scrambles the tone before sending it. Sue and Eve hear the same signal, but only Sue has the private key to undo the scramble. There’s still a little static left afterward, but Sue can tell which tone Bob meant.
 
 Here's how I'd map it back to the handshake:
 
@@ -54,11 +67,21 @@ Here's how I'd map it back to the handshake:
 2. **Bob uses that public key to make a shared secret and a sealed reply.** He sends the sealed reply, called a ciphertext. He keeps his copy of the shared secret.
 3. **Sue uses her private key to open it.** Her private information lets her remove most of the masking. The remaining error is small enough to round to the right answer. Think “I heard 493 Hz, so Bob meant 500 Hz.” The real construction does this with vectors of values and checks the ciphertext; it doesn't literally transmit tones.
 
-The math underneath is called *Module Learning with Errors*: the hard part is recovering a hidden pattern from lots of slightly wrong equations. The private key gives Sue a way to decode the reply without asking her to solve that hard problem every time.
+Here’s what Eve can actually see on the wire:
+
+```text
+Sue  →  public key    →  Bob
+Sue  ←  sealed reply  ←  Bob
+
+Eve sees both messages.
+Sue and Bob keep the same secret.
+```
+
+The math underneath is called *Module Learning with Errors*: the hard part is recovering a hidden pattern from lots of slightly wrong equations. Sue’s private key gives her enough information to decode the reply. Eve doesn’t have that information, and there’s no known quantum shortcut for this problem comparable to Shor’s shortcut for elliptic curves. That’s what makes ML-KEM a better bet against quantum computers.
 
 ## Why keep the clock?
 
-TLS 1.3 can run both exchanges in one handshake. [SecP256r1MLKEM768](https://www.rfc-editor.org/rfc/rfc10024.html#section-2) pairs P-256, the same clock we just used, with ML-KEM-768. The standard also defines X25519MLKEM768, which uses a different curve for the first half. In either case, TLS feeds both shared secrets into its key schedule. The goal is for the resulting secret to stay protected if either exchange holds up, even if the other doesn't.
+TLS 1.3 can run both exchanges in one handshake. [SecP256r1MLKEM768](https://www.rfc-editor.org/rfc/rfc10024.html#section-2) pairs P-256, the same clock we just used, with ML-KEM-768. The standard also defines [X25519MLKEM768](https://www.rfc-editor.org/rfc/rfc10024.html#section-2), which pairs the same ML-KEM variant with X25519, the key exchange built on Curve25519. In either case, TLS feeds both shared secrets into its key schedule. The goal is for the resulting secret to stay protected if either exchange holds up, even if the other doesn't.
 
 Once Sue and Bob have the traffic keys, a symmetric cipher such as AES-GCM can encrypt “Meet at the swings.” The hybrid exchange changes how they get those keys. It doesn't automatically upgrade the signatures used to authenticate who they're talking to. That's a separate part of the handshake.
 
