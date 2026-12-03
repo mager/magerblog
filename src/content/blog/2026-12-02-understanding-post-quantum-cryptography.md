@@ -1,13 +1,13 @@
 ---
 title: "Understanding post-quantum cryptography with a really big clock"
-description: "Imagine a clock you couldn't count around in the age of the universe. That's where my explanation of elliptic curves and post-quantum TLS starts."
+description: "Sue and Bob need a secret key, and Eve can see every message they send. How do they agree on one without giving it away?"
 pubDate: 2026-12-02
 category: tech
 tags: [cryptography, post-quantum, tls]
 draft: true
 ---
 
-I wanted to understand the difference between 256-bit elliptic-curve crypto and the new stuff the NSA is recommending we switch to. The thing that finally made it click for me was a clock with a frankly ridiculous number of ticks.
+I wanted to understand what changes when a connection moves from [256-bit elliptic-curve cryptography](https://csrc.nist.gov/pubs/sp/800/186/final) to the post-quantum key exchange the NSA recommends. I started with the handshake, the part where two computers agree on a secret key before sending encrypted messages.
 
 The short version of the news: the NSA wants national security systems to move faster on post-quantum cryptography. In a [separate joint statement](https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/), U.S. agencies said AI companies privately disclosed findings affecting some cryptography in use, but said they did not assess the threat as immediate and widespread. The statement doesn't name the affected algorithms or show a practical break. [Filippo Valsorda reads the advisory](https://words.filippo.io/nsa-advisory/) as a signal to take the risk to P-256 and Curve25519 seriously. That's an interpretation, not a public demonstration that either one is broken.
 
