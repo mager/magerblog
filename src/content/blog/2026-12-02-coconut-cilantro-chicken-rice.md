@@ -1,6 +1,6 @@
 ---
 title: "Skillet Chicken with Green Coconut Rice"
-description: "Boneless chicken thighs and jasmine rice simmer in coconut milk blended with spinach and cilantro. Frozen peas and carrots go in at the end."
+description: "A delicious, relatively healthy skillet dinner with chicken and coconut rice."
 pubDate: "2026-12-02"
 category: "food"
 subcategory: "chicken"
