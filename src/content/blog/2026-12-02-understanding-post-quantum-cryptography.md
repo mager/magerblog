@@ -20,6 +20,11 @@ Now they both go back to noon. Each uses the other person’s number as the size
 - **Alice counts by threes, twice:** noon → 3 → 6.
 - **Bob counts by twos, three times:** noon → 2 → 4 → 6.
 
+<figure class="curve-clock">
+  <img src="/images/blog/post-quantum-kitchen-clock.svg" width="580" height="250" alt="Two clock faces show Alice going from noon to 3 to 6, and Bob going from noon to 2 to 4 to 6." />
+  <figcaption>Two jumps of three ticks and three jumps of two ticks both land at 6.</figcaption>
+</figure>
+
 Both land on 6. But on a kitchen clock, the label **3** tells Eve exactly how far Bob moved from noon. The labels give away both secret numbers, so Eve can get to 6 too.
 
 Now swap the numbers on the clock face for point labels. Each tick on the curve has a label like `(x, y)`. It tells you which point you’re at, but not how many ticks it took to get there. Alice and Bob send these labels, not their secret step counts.
@@ -38,20 +43,28 @@ Eve can use the same addition rule Alice and Bob use. What she’s missing is ho
 How many ticks are we talking about?
 
 ```text
-115,792,089,237,316,195,423,570,985,
-008,687,907,853,269,984,665,640,564,
-039,457,584,007,913,129,639,936
+115,792,089,237,316,195,423,570,985,008,687,907,853,269,984,665,640,564,039,457,584,007,913,129,639,936
 ```
 
 That’s exactly 2²⁵⁶. P-256’s clock has slightly fewer points; I’m using the round number to show the scale.
 
 A trillion ticks per second sounds fast. Start your counter at the Big Bang, keep it running for [13.8 billion years](https://science.nasa.gov/exoplanets/what-is-the-universe/), and you still haven’t made anything close to one lap.
 
+<figure class="curve-clock">
+  <img src="/images/blog/post-quantum-counting-scale.svg" width="580" height="170" alt="A logarithmic ruler puts counting since the Big Bang at 4.4 times ten to the twenty-ninth ticks, far short of the roughly ten to the seventy-seventh ticks in one lap." />
+  <figcaption>This ruler uses powers of ten: each major mark means multiplying the tick count by a 1 with 20 zeros.</figcaption>
+</figure>
+
 The comparison that helps me more is to stop counting seconds and start handing out ticks. Imagine giving each tick its own proton, neutron, or electron. You’d need roughly **one out of every few thousand of those particles in the entire observable universe** to use up all the ticks on this one clock. That’s based on a [published estimate of ordinary matter particles](https://doi.org/10.1063/5.0064475), so treat it as a sense of scale, not an exact inventory. And it tells you how big the clock is, not how much work it takes to break the math.
 
 ## Why the giant clock isn’t enough
 
 Imagine a lock with an 8-bit code. There are 256 possible codes. Add one bit and there are 512. When someone says “128 bits of security,” they’re estimating how much work the best known attack takes: about 2¹²⁸ operations, not how many bits are printed on the key. [NIST rates P-256 at about 128 bits of classical security](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf#page=18). The clock has roughly 2²⁵⁶ ticks, but even without a quantum computer Eve can do better than counting every one.
+
+<figure class="curve-clock">
+  <img src="/images/blog/post-quantum-security-work.svg" width="580" height="166" alt="The clock has about two to the 256th ticks. A generic classical shortcut takes roughly two to the 128th operations." />
+  <figcaption>The second line is half as long because the exponent is half as large. The work itself is roughly the square root of the tick count, not half.</figcaption>
+</figure>
 
 The quantum problem is more fundamental. On a sufficiently powerful quantum computer, [Shor’s algorithm](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf#page=23) gives Eve a way to work backward from a public point to its secret step count. She could record the handshake today and try to recover the key later. That’s a reason to switch before such a machine exists. The new advisory doesn’t show that someone has already broken P-256, and none of this says AES-256 was cracked.
 
@@ -95,3 +108,5 @@ TLS is the protocol that protects HTTPS connections. In TLS 1.3, Alice and Bob c
 Once Alice and Bob have those keys, Alice can encrypt the Wi-Fi password with [AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final), which scrambles the message and lets Bob check that nobody changed it. They use the same key to encrypt and decrypt, which is what “symmetric” means here. The hybrid exchange changes how they get those keys. It doesn't automatically upgrade the signatures used to authenticate who they're talking to. That's a separate part of the handshake.
 
 If I were looking at this from the other side of a load balancer, my first question would be: **what did our clients actually negotiate?** A checkbox that says “post-quantum supported” doesn't tell you how often older clients fall back. That's a useful number to have before you change anything.
+
+What I found interesting about working through these algorithms was how much complicated math sits behind one familiar job: sending someone a message without giving the key away. Alice and Bob still just want to share a Wi-Fi password. The part that changes is how they agree on the key before sending it. We know a quantum shortcut for the old clock; we don’t know an equivalent one for the noisy equations. That’s the reason to switch.
