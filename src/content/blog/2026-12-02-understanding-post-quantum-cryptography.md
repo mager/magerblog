@@ -34,7 +34,9 @@ Now imagine a clock with this many points on it:
 
 That’s exactly 2²⁵⁶. P-256’s clock has slightly fewer points; I’m using the round number to show the scale.
 
-Start counting a trillion ticks per second at the Big Bang. By now, after about [13.8 billion years](https://science.nasa.gov/exoplanets/what-is-the-universe/), you’d have counted about **4.4 × 10²⁹** ticks. To do one lap, you’d have to repeat that entire run about **2.7 × 10⁴⁷ times**. That’s a sense of the size of the clock, not a stopwatch for breaking the crypto.
+A trillion ticks per second sounds fast. Start your counter at the Big Bang, keep it running for [13.8 billion years](https://science.nasa.gov/exoplanets/what-is-the-universe/), and you still haven’t made anything close to one lap.
+
+The comparison that helps me more is to stop counting seconds and start handing out ticks. Imagine giving each tick its own proton, neutron, or electron. You’d need roughly **one out of every few thousand of those particles in the entire observable universe** to use up all the ticks on this one clock. That’s based on a [published estimate of ordinary matter particles](https://doi.org/10.1063/5.0064475), so treat it as a sense of scale, not an exact inventory. And it tells you how big the clock is, not how much work it takes to break the math.
 
 Now erase the useful labels. Instead of **12:01**, each tick shows a pair of numbers, `(x, y)`. You can recognize the point, but its label doesn't tell you how far it is from noon.
 
