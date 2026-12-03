@@ -11,7 +11,7 @@ I saw the [NSA’s warning about post-quantum cryptography](https://www.nsa.gov/
 
 ## Imagine a clock
 
-[Alice and Bob](https://en.wikipedia.org/wiki/Alice_and_Bob) are the two people in a classic cryptography example. Eve is the eavesdropper. Here, Alice wants to send Bob the Wi-Fi password. Think of putting it in a locked box. If she sends the box and its key together, Eve can open it too. Encryption is the box; the clock is how Alice and Bob make the same key without sending it.
+[Alice and Bob](https://en.wikipedia.org/wiki/Alice_and_Bob) are the two people in a classic cryptography example. Eve is the eavesdropper. Here, Alice wants to send Bob the Wi-Fi password. Think of putting it in a locked box. If she sends the box and its key together, Eve can open it too. The lock is what protects the password. The clock is how they agree on a key without sending it.
 
 Start with an ordinary clock. Alice starts at noon, moves two ticks, and tells Bob where she landed: 2. Bob starts at noon, moves three ticks, and tells Alice where he landed: 3.
 
@@ -20,9 +20,22 @@ Now they both go back to noon. Each uses the other person’s number as the size
 - **Alice counts by threes, twice:** noon → 3 → 6.
 - **Bob counts by twos, three times:** noon → 2 → 4 → 6.
 
-They land on the same tick even though they took different routes. On a kitchen clock, Eve can read both numbers and do the same thing. The real curve works like a clock whose labels tell Eve where each person landed, but not how many ticks they moved to get there.
+Both land on 6. But on a kitchen clock, the label **3** tells Eve exactly how far Bob moved from noon. The labels give away both secret numbers, so Eve can get to 6 too.
 
-Now imagine a clock with this many points on it:
+Now swap the numbers on the clock face for point labels. Each tick on the curve has a label like `(x, y)`. It tells you which point you’re at, but not how many ticks it took to get there. Alice and Bob send these labels, not their secret step counts.
+
+<figure class="curve-clock">
+  <img src="/images/blog/post-quantum-curve-clock.svg" width="580" height="276" alt="A simple clock face marks noon and Alice and Bob's public points. A tiny slice of the rim is shown enlarged." />
+  <figcaption>Eve can see where Alice and Bob landed. The public labels don’t tell her how far they jumped. Not to scale.</figcaption>
+</figure>
+
+Here’s the bit that made it click for me: **Alice can repeat Bob’s jump without knowing how long it was.** The curve has a rule for adding points. Bob sends Alice the point where he landed; Alice can add that point to itself as many times as her own secret number says. Bob does the same with Alice’s point. It’s the same counting-by-threes and counting-by-twos trick, except nobody has to say “three” or “two” out loud.
+
+Call one tick `G`. Alice goes `a` ticks and sends Bob `aG`; Bob goes `b` ticks and sends Alice `bG`. Alice repeats Bob’s jump `a` times, and Bob repeats Alice’s jump `b` times. Both land at the same point because `a × b = b × a`. They turn that shared result into the key for the box.
+
+Eve can use the same addition rule Alice and Bob use. What she’s missing is how many times to repeat either jump. Recovering a secret step count from a point label is called the *elliptic-curve discrete logarithm problem*.
+
+How many ticks are we talking about?
 
 ```text
 115,792,089,237,316,195,423,570,985,
@@ -35,21 +48,6 @@ That’s exactly 2²⁵⁶. P-256’s clock has slightly fewer points; I’m usi
 A trillion ticks per second sounds fast. Start your counter at the Big Bang, keep it running for [13.8 billion years](https://science.nasa.gov/exoplanets/what-is-the-universe/), and you still haven’t made anything close to one lap.
 
 The comparison that helps me more is to stop counting seconds and start handing out ticks. Imagine giving each tick its own proton, neutron, or electron. You’d need roughly **one out of every few thousand of those particles in the entire observable universe** to use up all the ticks on this one clock. That’s based on a [published estimate of ordinary matter particles](https://doi.org/10.1063/5.0064475), so treat it as a sense of scale, not an exact inventory. And it tells you how big the clock is, not how much work it takes to break the math.
-
-Now erase the useful labels. Instead of **12:01**, each tick shows a pair of numbers, `(x, y)`. You can recognize the point, but its label doesn't tell you how far it is from noon.
-
-<figure class="curve-clock">
-  <img src="/images/blog/post-quantum-curve-clock.svg" width="580" height="276" alt="A simple clock face marks noon and Alice and Bob's public points. A tiny slice of the rim is shown enlarged." />
-  <figcaption>Eve can see where Alice and Bob landed. The public labels don’t tell her how far they jumped. Not to scale.</figcaption>
-</figure>
-
-That clock represents the points you get by repeatedly adding a fixed starting point `G` on an elliptic curve, with the wraparound behaving like a clock. The circle is the order you visit the points in, not what the curve looks like when you plot it. Curve arithmetic lets you jump to a point without visiting every tick along the way.
-
-- Alice picks a secret number `a` and sends Bob the point `aG`.
-- Bob picks a secret number `b` and sends Alice the point `bG`.
-- Alice computes `a(bG)`. Bob computes `b(aG)`. They land at the same point because `a × b = b × a`.
-
-Eve sees the two public points. One way to recover the shared point is to work backward from one of those public labels to its secret step count. That's the *elliptic-curve discrete logarithm problem*. The difficulty is in reversing the math, not in keeping the clock face hidden.
 
 ## Why the giant clock isn’t enough
 
