@@ -59,11 +59,23 @@ The quantum problem is more fundamental. On a sufficiently powerful quantum comp
 
 ## The radio that keeps a little static
 
-[ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) stands for **Module-Lattice-Based Key-Encapsulation Mechanism**. “Key encapsulation” describes the exchange: Bob makes a shared secret and sends Sue a sealed message that lets her recover it. “Module-lattice” names the kind of math behind the seal. Think of a radio signal with two tones, one low and one high. Bob scrambles the tone before sending it. Sue and Eve hear the same signal, but only Sue has the private key to undo the scramble. There’s still a little static left afterward, but Sue can tell which tone Bob meant.
+[ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) stands for **Module-Lattice-Based Key-Encapsulation Mechanism**. “Key encapsulation” describes the exchange: Bob makes a shared secret and sends Sue a sealed message that lets her recover it. “Module-lattice” names the math behind the seal.
+
+A **lattice** is a repeating grid of points. Start at one dot, then pick two moves: one straight across and one up and to the right. Repeat either move as many times as you like, forwards or backwards. All the places you can land form a lattice:
+
+```text
+    •   •   •   •
+  •   •   •   •
+•   •   •   •
+```
+
+This one is easy to draw because it has two dimensions. ML-KEM uses a much higher-dimensional version. The word “module” describes extra structure that helps the algorithm do the math efficiently.
+
+Think of a radio signal with two tones, one low and one high. Bob scrambles the tone before sending it. Sue and Eve hear the same signal, but only Sue has the private key to undo the scramble. There’s still a little static left afterward, but Sue can tell which tone Bob meant.
 
 Here's how I'd map it back to the handshake:
 
-1. **Sue makes a public key.** Think of it as a worksheet of equations tied to a secret pattern. Sue adds small errors on purpose. If those were ordinary exact equations, the secret pattern would be much easier to solve for.
+1. **Sue makes a public key.** She can share this key with anyone. Think of it as a worksheet of equations tied to a pattern only Sue knows. Sue adds small errors on purpose. If those were ordinary exact equations, the secret pattern would be much easier to solve for.
 2. **Bob uses that public key to make a shared secret and a sealed reply.** He sends the sealed reply, called a ciphertext. He keeps his copy of the shared secret.
 3. **Sue uses her private key to open it.** Her private information lets her remove most of the masking. The remaining error is small enough to round to the right answer. Think “I heard 493 Hz, so Bob meant 500 Hz.” The real construction does this with vectors of values and checks the ciphertext; it doesn't literally transmit tones.
 
@@ -81,8 +93,8 @@ The math underneath is called *Module Learning with Errors*: the hard part is re
 
 ## Why keep the clock?
 
-TLS 1.3 can run both exchanges in one handshake. [SecP256r1MLKEM768](https://www.rfc-editor.org/rfc/rfc10024.html#section-2) pairs P-256, the same clock we just used, with ML-KEM-768. The standard also defines [X25519MLKEM768](https://www.rfc-editor.org/rfc/rfc10024.html#section-2), which pairs the same ML-KEM variant with X25519, the key exchange built on Curve25519. In either case, TLS feeds both shared secrets into its key schedule. The goal is for the resulting secret to stay protected if either exchange holds up, even if the other doesn't.
+TLS is the protocol that protects HTTPS connections. In TLS 1.3, Sue and Bob can run both exchanges during the handshake, the opening round of messages. [SecP256r1MLKEM768](https://www.rfc-editor.org/rfc/rfc10024.html#section-2) pairs P-256, the same clock we just used, with ML-KEM-768. The standard also defines [X25519MLKEM768](https://www.rfc-editor.org/rfc/rfc10024.html#section-2), which pairs the same ML-KEM variant with X25519, the key exchange built on Curve25519. In either case, TLS uses both shared secrets to make the keys that protect its messages. The goal is for the resulting secret to stay protected if either exchange holds up, even if the other doesn't.
 
-Once Sue and Bob have the traffic keys, a symmetric cipher such as AES-GCM can encrypt “Meet at the swings.” The hybrid exchange changes how they get those keys. It doesn't automatically upgrade the signatures used to authenticate who they're talking to. That's a separate part of the handshake.
+Once Sue and Bob have those keys, Sue can encrypt “Meet at the swings” with [AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final), which scrambles the message and lets Bob check that nobody changed it. They use the same key to encrypt and decrypt, which is what “symmetric” means here. The hybrid exchange changes how they get those keys. It doesn't automatically upgrade the signatures used to authenticate who they're talking to. That's a separate part of the handshake.
 
 If I were looking at this from the other side of a load balancer, my first question would be: **what did our clients actually negotiate?** A checkbox that says “post-quantum supported” doesn't tell you how often older clients fall back. That's a useful number to have before you change anything.
