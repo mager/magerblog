@@ -15,7 +15,19 @@ The short version of the news: the NSA wants national security systems to move f
 
 Sue wants to tell Bob, “Meet at the swings.” Eve can record everything they send. Before Sue encrypts the message, she and Bob need to agree on a secret key without sending that key over the wire.
 
-Draw a round clock with roughly 2²⁵⁶ ticks. That's a 78-digit number. Even at a trillion ticks per second, one lap would take about 3.7 × 10⁵⁷ years. Now erase all the useful labels. Instead of **12:01**, each tick is marked with a pair of numbers, `(x, y)`. You can recognize a point from its label, but the label doesn't tell you how far it is from noon.
+Draw a round clock with roughly 2²⁵⁶ ticks. Now erase all the useful labels. Instead of **12:01**, each tick is marked with a pair of numbers, `(x, y)`. You can recognize a point from its label, but the label doesn't tell you how far it is from noon.
+
+![Illustrated curve clock. Sue and Bob land on two public points, and Eve can see the points but not their distance from noon. A magnified slice of the rim shows more ticks, not to scale.](/images/blog/post-quantum-curve-clock.svg)
+
+**How many ticks?** Here’s 2²⁵⁶ written out, split across three lines so it fits on a phone:
+
+```text
+115,792,089,237,316,195,423,570,985,
+008,687,907,853,269,984,665,640,564,
+039,457,584,007,913,129,639,936
+```
+
+Start counting a trillion ticks per second at the Big Bang. By now, after about [13.8 billion years](https://science.nasa.gov/exoplanets/what-is-the-universe/), you’d have counted about **4.4 × 10²⁹** ticks. To do one lap, you’d have to repeat that entire run about **2.7 × 10⁴⁷ times**. That’s a sense of the size of the clock, not a stopwatch for breaking the crypto.
 
 That clock represents the points you get by repeatedly adding a fixed starting point `G` on an elliptic curve, with the wraparound behaving like a clock. The circle is the order you visit the points in, not what the curve looks like when you plot it. Curve arithmetic lets you jump to a point without visiting every tick along the way.
 
