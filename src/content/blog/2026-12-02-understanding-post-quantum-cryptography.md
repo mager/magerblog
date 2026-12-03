@@ -13,14 +13,14 @@ I saw the [NSA’s warning about post-quantum cryptography](https://www.nsa.gov/
 
 Sue wants to send Bob the Wi-Fi password. Think of putting it in a locked box. If she sends the box and its key together, Eve can open it too. Encryption is the box; the clock is how Sue and Bob make the same key without sending it.
 
-Start with an ordinary clock. Sue picks 2 and Bob picks 3. They start at noon and tell each other where they landed. Then each person repeats their own move using the other person’s jump as the unit:
+Start with an ordinary clock. Sue starts at noon, moves two ticks, and tells Bob where she landed: 2. Bob starts at noon, moves three ticks, and tells Sue where he landed: 3.
 
-```text
-Sue: 2 jumps of Bob’s 3 = 6
-Bob: 3 jumps of Sue’s 2 = 6
-```
+Now they both go back to noon. Each uses the other person’s number as the size of a jump.
 
-They both land at 6. Eve can read the clock too, so nothing is secret in this example. The trick is to build a clock where the labels don’t give away the step counts.
+- **Sue counts by threes, twice:** noon → 3 → 6.
+- **Bob counts by twos, three times:** noon → 2 → 4 → 6.
+
+They land on the same tick even though they took different routes. On a kitchen clock, Eve can read both numbers and do the same thing. The real curve works like a clock whose labels tell Eve where each person landed, but not how many ticks they moved to get there.
 
 Now imagine a clock with this many points on it:
 
