@@ -107,6 +107,8 @@ TLS is the protocol that protects HTTPS connections. In TLS 1.3, Alice and Bob c
 
 Once Alice and Bob have those keys, Alice can encrypt the Wi-Fi password with [AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final), which scrambles the message and lets Bob check that nobody changed it. They use the same key to encrypt and decrypt, which is what “symmetric” means here. The hybrid exchange changes how they get those keys. It doesn't automatically upgrade the signatures used to authenticate who they're talking to. That's a separate part of the handshake.
 
-If I were looking at this from the other side of a load balancer, my first question would be: **what did our clients actually negotiate?** A checkbox that says “post-quantum supported” doesn't tell you how often older clients fall back. That's a useful number to have before you change anything.
+I wanted to see how much of this I could understand without being a cryptographer. Following Alice and Bob helped me separate two jobs I used to lump together: making a key and using it to encrypt a message. The Wi-Fi password hasn’t changed. What’s changed is the math they rely on to make the key.
 
-What I found interesting about working through these algorithms was how much complicated math sits behind one familiar job: sending someone a message without giving the key away. Alice and Bob still just want to share a Wi-Fi password. The part that changes is how they agree on the key before sending it. We know a quantum shortcut for the old clock; we don’t know an equivalent one for the noisy equations. That’s the reason to switch.
+That’s why I’d switch. There’s a known shortcut for the old math on a powerful enough quantum computer, and no known equivalent for the noisy equations ML-KEM uses. That makes it a better bet against that threat, not a promise that it can never be broken.
+
+I don’t need to implement either algorithm to make better decisions about it. If we say our service supports post-quantum key exchange, I want to know what our clients actually negotiate and how often they still fall back. That’s a much better question than whether the new algorithm has a bigger number in its name.
