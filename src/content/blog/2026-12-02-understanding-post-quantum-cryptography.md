@@ -63,10 +63,10 @@ The quantum problem is more fundamental. On a sufficiently powerful quantum comp
 
 [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) stands for **Module-Lattice-Based Key-Encapsulation Mechanism**. “Key encapsulation” describes the exchange: Bob makes a shared secret and sends Sue a sealed message that lets her recover it. “Module-lattice” names the math behind the seal.
 
-A **lattice** is a repeating grid of points. Start at one dot, then pick two moves: one straight across and one up and to the right. Repeat either move as many times as you like, forwards or backwards. All the places you can land form a lattice:
+A **lattice** is a repeating grid of points. Start at one dot, then pick two moves: one horizontal and one diagonal. Repeat either move as many times as you like, forwards or backwards. All the places you can land form a lattice:
 
 <figure class="curve-clock">
-  <img src="/images/blog/post-quantum-lattice.svg" width="440" height="180" style="max-width: 440px" alt="A slanted grid of dots. From one dot, two arrows show the moves to neighbors: across, and up and to the right." />
+  <img src="/images/blog/post-quantum-lattice.svg" width="440" height="180" style="max-width: 440px" alt="A slanted grid of dots. From one dot, two arrows show a horizontal move and a diagonal move to neighboring points." />
   <figcaption>Two moves, repeated in either direction, make the grid.</figcaption>
 </figure>
 
