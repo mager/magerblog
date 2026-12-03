@@ -44,6 +44,8 @@
 .reading-prose blockquote > :last-child { margin-bottom: 0; }
 .reading-prose figure { margin: 28px 0; }
 .reading-prose figure img { margin-bottom: 10px; }
+.reading-prose .curve-clock img { display: block; width: min(100%, 580px); height: auto; margin-inline: auto; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+html[data-theme="dark"] .reading-prose .curve-clock img { filter: invert(1); }
 .reading-prose figcaption { color: var(--news-muted); font: 13px/1.6 var(--news-ui); }
 .reading-prose img { display: block; height: auto; margin: 28px auto; border-radius: 5px; }
 .reading-prose :is(video, iframe) { max-width: 100%; }

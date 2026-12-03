@@ -1,6 +1,6 @@
 ---
 title: "Understanding post-quantum cryptography with a really big clock"
-description: "A clock with 78-digit tick counts, a radio with static, and what actually changes when TLS goes post-quantum."
+description: "Imagine a clock you couldn't count around in the age of the universe. That's where my explanation of elliptic curves and post-quantum TLS starts."
 pubDate: 2026-12-02
 category: tech
 tags: [cryptography, post-quantum, tls]
@@ -11,15 +11,11 @@ I wanted to understand the difference between 256-bit elliptic-curve crypto and 
 
 The short version of the news: the NSA wants national security systems to move faster on post-quantum cryptography. In a [separate joint statement](https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/), U.S. agencies said AI companies privately disclosed findings affecting some cryptography in use, but said they did not assess the threat as immediate and widespread. The statement doesn't name the affected algorithms or show a practical break. [Filippo Valsorda reads the advisory](https://words.filippo.io/nsa-advisory/) as a signal to take the risk to P-256 and Curve25519 seriously. That's an interpretation, not a public demonstration that either one is broken.
 
-## The clock with a 78-digit number of ticks
+## Imagine a clock
 
 Sue wants to tell Bob, “Meet at the swings.” Eve can record everything they send. Before Sue encrypts the message, she and Bob need to agree on a secret key without sending that key over the wire.
 
-Draw a round clock with roughly 2²⁵⁶ ticks. Now erase all the useful labels. Instead of **12:01**, each tick is marked with a pair of numbers, `(x, y)`. You can recognize a point from its label, but the label doesn't tell you how far it is from noon.
-
-![Illustrated curve clock. Sue and Bob land on two public points, and Eve can see the points but not their distance from noon. A magnified slice of the rim shows more ticks, not to scale.](/images/blog/post-quantum-curve-clock.svg)
-
-**How many ticks?** Here’s 2²⁵⁶ written out, split across three lines so it fits on a phone:
+Imagine a clock with this many points on it:
 
 ```text
 115,792,089,237,316,195,423,570,985,
@@ -28,6 +24,13 @@ Draw a round clock with roughly 2²⁵⁶ ticks. Now erase all the useful labels
 ```
 
 Start counting a trillion ticks per second at the Big Bang. By now, after about [13.8 billion years](https://science.nasa.gov/exoplanets/what-is-the-universe/), you’d have counted about **4.4 × 10²⁹** ticks. To do one lap, you’d have to repeat that entire run about **2.7 × 10⁴⁷ times**. That’s a sense of the size of the clock, not a stopwatch for breaking the crypto.
+
+Now erase the useful labels. Instead of **12:01**, each tick shows a pair of numbers, `(x, y)`. You can recognize the point, but its label doesn't tell you how far it is from noon.
+
+<figure class="curve-clock">
+  <img src="/images/blog/post-quantum-curve-clock.svg" width="580" height="276" alt="A simple clock face marks noon and Sue and Bob's public points. A tiny slice of the rim is shown enlarged." />
+  <figcaption>Eve can see where Sue and Bob landed. She can’t see how far they jumped. Not to scale.</figcaption>
+</figure>
 
 That clock represents the points you get by repeatedly adding a fixed starting point `G` on an elliptic curve, with the wraparound behaving like a clock. The circle is the order you visit the points in, not what the curve looks like when you plot it. Curve arithmetic lets you jump to a point without visiting every tick along the way.
 
