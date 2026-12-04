@@ -3,6 +3,10 @@ title: "Understanding post-quantum cryptography with a really big clock"
 description: "The NSA wants a faster switch to post-quantum cryptography. What puts elliptic curves at risk, and why does the new handshake use different math?"
 pubDate: 2026-12-02
 category: tech
+heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-02-understanding-post-quantum-cryptography/abstract-clock-lattice-v3.jpg"
+heroImageAlt: "Abstract painting in forest green, citron, and ivory: a broken circular arc surrounds small geometric fragments, while copper and mint lines meet inside a dense scratched lattice."
+heroImageCaption: "A clock and a lattice. Created with ChatGPT image generation."
+heroImageLayout: wide
 tags: [cryptography, post-quantum, tls]
 draft: false
 ---
