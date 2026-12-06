@@ -2,6 +2,14 @@
 
 Photo checklist for today's store-bought dough bake. The homemade dough experiment has its own draft.
 
+## Proofing routine
+
+Mager's usual routine: **2 hours on the counter**, then the pan rests **on a pouf near the fireplace for 45 minutes**. Rotate the pan so the opposite side faces the fireplace, then give it **another 45 minutes**. This is **3½ hours before baking**, so allow roughly **4 hours through baking and the final rest**. The earlier 2 p.m. start in the recipe is a shorter schedule.
+
+The first photo for this bake shows the oiled dough pressed into a rough rectangle in the pan, before it reaches the corners. The final rise and bake results are still to come.
+
+## Photos to capture
+
 - Dough after its final rise: get the whole pan and visible bubbles.
 - Bare crust after prebaking: capture its color before adding toppings.
 - Finished pizza: photograph the whole pizza, including the cheddar edges.

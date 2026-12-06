@@ -21,6 +21,12 @@ For my second bake, I used regular pizza dough with pepperoni, thinly sliced red
 
 Allow about 3½ hours from fridge to table. The prep time includes the dough rests and oven preheat. Allow about **21–25 minutes of baking at 450°F convection**: **8–10 minutes** for the bare crust, then **13–15 minutes after the mozzarella goes on**. The schedule below is for a 5:30 p.m. dinner.
 
+## My usual proofing routine
+
+At home, I usually give the dough **2 hours on the counter**, then put the pan on a **pouf near the fireplace** for **45 minutes**. I rotate the pan so the opposite side faces the fireplace and leave it for another **45 minutes**. It's my improvised warm spot for proofing.
+
+That is **3½ hours of resting and proofing before baking**, longer than the schedule below. With baking and the final rest, allow roughly **4 hours from fridge to table**: start around **1:30 p.m. for a 5:30 p.m. dinner**. The dough should look puffy, with a few bubbles near the edges, before it goes into the oven.
+
 ## Ingredients
 
 - **About 22 ounces (624 g) refrigerated store-bought pizza dough** for a thicker crust, or **16 ounces (454 g)** for a thinner crust
