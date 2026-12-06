@@ -7,11 +7,13 @@ tags: [agents, authentication, authorization, oauth, aauth, security]
 draft: true
 ---
 
-[AAuth](https://github.com/dickhardt/AAuth) is an evolving protocol for agent identity and authorization. It binds an agent's identity to a cryptographic key and uses signed requests to prove possession of that key. It also defines how agents obtain permission to act for someone.
+[AAuth](https://github.com/dickhardt/AAuth) is an evolving protocol for agent identity and authorization. It binds an agent's identity to a cryptographic key and uses signed requests to prove possession of that key. It also defines how agents obtain permission to act for someone. Despite the similar names, AAuth is a separate protocol with its own messages and flows. It is not an OAuth grant type or a drop-in replacement.
 
 I'm interested because agent identity becomes a practical problem as soon as I give an assistant access to my software. Imagine one agent preparing a blog draft and another handling publication. Both work for me, but they need different permissions. The blog needs to distinguish each caller, enforce its permissions, and let me withdraw access without disabling my other tools.
 
-That gets harder when an assistant discovers another service during a task or delegates work to another agent. An account name alone doesn't describe those relationships. I need a way to connect the software making a request, the person it represents, and the permission the service will enforce. AAuth is one proposal for organizing those connections. OAuth already addresses parts of this problem, so I wanted to understand what AAuth changes by building something small enough to inspect.
+That gets harder when an assistant discovers another service during a task or delegates work to another agent. An account name alone doesn't describe those relationships. I need a way to connect the software making a request, the person it represents, and the permission the service will enforce. AAuth is one proposal for organizing those connections. I wanted to understand what AAuth changes by building something small enough to inspect.
+
+AAuth’s author, Dick Hardt, edited [OAuth 2.0's core specification](https://www.rfc-editor.org/rfc/rfc6749.html) and co-authored [its bearer-token specification](https://www.rfc-editor.org/rfc/rfc6750.html). He also [founded ActiveState](https://www.activestate.com/press-releases/activestate-expands-board-founder-steps-aside) and gave the [Identity 2.0 talk at OSCON in 2005](https://www.identity20.com/media/OSCON2005/).
 
 ## Run the demo
 
@@ -40,13 +42,11 @@ One preview is stored in memory. Nothing reaches this blog. The signatures are r
 
 ## Start with the OAuth flow we know
 
-In a familiar OAuth flow, an application asks for limited access to a service. I approve the requested access, the application obtains an access token, and the service checks that token when the application calls its API. OAuth calls these participants the client, resource owner, authorization server, and resource server. [RFC 6749 describes those roles](https://www.rfc-editor.org/rfc/rfc6749.html#section-1.1).
+In OAuth’s familiar **authorization-code flow**, an application sends me to an authorization server in a browser. After I authorize access, the browser returns to the application with a code. The application exchanges that code for an access token, then uses the token to call an API. OAuth has other grant types; this browser exchange is one flow, not a requirement for every OAuth client. [RFC 6749 describes the exchange](https://www.rfc-editor.org/rfc/rfc6749.html#section-4.1).
 
-An agent can be that client. Calling AAuth “OAuth for agents” would obscure that existing capability. The distinction is how the protocol organizes agent identity and the relationship between the person granting access and the service enforcing it.
+OAuth also supports agent clients. AAuth changes the protocol and architecture, not whether the caller can use a language model.
 
-AAuth proposes a different arrangement for those questions: an identity for the agent, a signature on each request, and a separate server that represents the person the agent acts for. It is a new protocol, rather than an OAuth setting I can enable on an existing integration.
-
-Its author deserves an introduction. Dick Hardt edited [OAuth 2.0's core specification](https://www.rfc-editor.org/rfc/rfc6749.html) and co-authored [its bearer-token specification](https://www.rfc-editor.org/rfc/rfc6750.html). He also [founded ActiveState](https://www.activestate.com/press-releases/activestate-expands-board-founder-steps-aside) and gave the [Identity 2.0 talk at OSCON in 2005](https://www.identity20.com/media/OSCON2005/). This proposal comes from someone who helped define the OAuth model many of us already use.
+The AAuth demo follows a different sequence: a provider issues an identity token bound to the agent’s public key, the agent signs an API request, and the resource verifies both the token and request signature. This identity-only flow has no browser redirect or authorization-code exchange. AAuth’s fuller permission flows appear below.
 
 As of December 4, 2026, AAuth is being developed in an [OpenID Foundation working group](https://openid.net/wg/aauth/). It is still evolving. The lab pins [the repository revision I studied](https://github.com/dickhardt/AAuth/tree/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06), so its behavior has a specific reference point.
 
