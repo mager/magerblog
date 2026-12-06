@@ -2,6 +2,7 @@
 title: "Understanding post-quantum cryptography with a really big clock"
 description: "The NSA wants a faster switch to post-quantum cryptography. What puts elliptic curves at risk, and why does the new handshake use different math?"
 pubDate: 2026-12-02
+updatedDate: 2026-12-06
 category: tech
 heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-02-understanding-post-quantum-cryptography/abstract-clock-lattice-v3.jpg"
 heroImageAlt: "Abstract painting in forest green, citron, and ivory: a broken circular arc surrounds small geometric fragments, while copper and mint lines meet inside a dense scratched lattice."
@@ -101,7 +102,17 @@ Eve sees both messages.
 Alice and Bob keep the same secret.
 ```
 
-The math underneath is called *Module Learning with Errors*: the hard part is recovering a hidden pattern from lots of slightly wrong equations. Alice’s private key gives her enough information to decode the reply. Eve doesn’t have that information, and there’s no known quantum shortcut for this problem comparable to Shor’s shortcut for elliptic curves. That’s what makes ML-KEM a better bet against quantum computers.
+The math underneath is called *Module Learning with Errors*: the hard part is recovering a hidden pattern from lots of slightly wrong equations. Alice’s private key gives her enough information to decode the reply. Eve doesn’t have that information. ML-KEM’s security depends on how much work the best attacks need to recover it, including attacks using quantum computers. That estimate can change as researchers find new algorithms.
+
+## What Anthropic’s lattice paper changes
+
+What I liked about Friedberg’s explanation in the [All-In discussion of encryption](https://podcasts.happyscribe.com/all-in-with-chamath-jason-sacks-friedberg/jensen-grilled-nvidia-under-fire-encryption-panic-warren-buffett-s-legacy), starting around 57 minutes, was the question underneath it: what happens when a new algorithm reduces the work needed to solve a problem? A bigger clock only helps if the shortcuts stay expensive.
+
+On November 30, Anthropic released [*Galactic quasi-polynomial quantum algorithms for integral and module lattices*](https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf). It describes quantum algorithms for certain structured lattice problems, including versions of the noisy-equation problem behind ML-KEM. In particular mathematical families, the attack’s cost grows more slowly as the problem gets larger than previously known attacks did.
+
+The word *galactic* matters. The [Cryptography Incident Review Group’s assessment](https://cirg.org/statements/1/) says the new attack needs vastly more computation against today’s ML-KEM and ML-DSA parameters than existing attacks, which are already beyond practical reach. The improvement appears when researchers scale particular mathematical parameters; that is different from choosing a higher standardized ML-KEM security level. This is a theoretical advance, with an open question about how far future improvements could take it.
+
+I’d keep the podcast’s broader concern about changing security assumptions, while being careful with the idea of a world without encryption. This paper doesn’t establish that outcome. The [NCSC still recommends migrating to post-quantum cryptography](https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research), with systems designed so algorithms can be replaced as the evidence changes.
 
 ## Why keep the clock?
 
@@ -111,6 +122,6 @@ Once Alice and Bob have those keys, Alice can encrypt the Wi-Fi password with [A
 
 I wanted to see how much of this I could understand without being a cryptographer. Following Alice and Bob helped me separate two jobs I used to lump together: making a key and using it to encrypt a message. The Wi-Fi password hasn’t changed. What’s changed is the math they rely on to make the key.
 
-That’s why I’d switch. There’s a known shortcut for the old math on a powerful enough quantum computer, and no known equivalent for the noisy equations ML-KEM uses. That makes it a better bet against that threat, not a promise that it can never be broken.
+That’s why I’d switch. Shor’s algorithm threatens the old key exchange on a powerful enough quantum computer. The published lattice attack requires far more quantum resources to attack today’s ML-KEM parameters, so the case for migrating remains. I’d also want a way to replace the algorithms if better attacks change that assessment.
 
 I don’t need to implement either algorithm to make better decisions about it. If we say our service supports post-quantum key exchange, I want to know what our clients actually negotiate and how often they still fall back. That’s a much better question than whether the new algorithm has a bigger number in its name.
