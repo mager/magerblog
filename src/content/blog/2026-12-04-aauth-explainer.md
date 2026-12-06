@@ -1,11 +1,17 @@
 ---
 title: "Understanding AAuth, starting from OAuth"
-description: "A runnable lab for agent identity, signed requests, and permission checks, followed by what AAuth changes for engineers who already know OAuth."
+description: "Why agent identity matters, how AAuth relates to OAuth, and a runnable lab for signed requests and permission checks."
 pubDate: 2026-12-04
 category: tech
 tags: [agents, authentication, authorization, oauth, aauth, security]
 draft: true
 ---
+
+[AAuth](https://github.com/dickhardt/AAuth) is an evolving protocol for agent identity and authorization. It binds an agent's identity to a cryptographic key and uses signed requests to prove possession of that key. It also defines how agents obtain permission to act for someone.
+
+I'm interested because agent identity becomes a practical problem as soon as I give an assistant access to my software. Imagine one agent preparing a blog draft and another handling publication. Both work for me, but they need different permissions. The blog needs to distinguish each caller, enforce its permissions, and let me withdraw access without disabling my other tools.
+
+That gets harder when an assistant discovers another service during a task or delegates work to another agent. An account name alone doesn't describe those relationships. I need a way to connect the software making a request, the person it represents, and the permission the service will enforce. AAuth is one proposal for organizing those connections. OAuth already addresses parts of this problem, so I wanted to understand what AAuth changes by building something small enough to inspect.
 
 ## Run the demo
 
@@ -34,11 +40,9 @@ One preview is stored in memory. Nothing reaches this blog. The signatures are r
 
 ## Start with the OAuth flow we know
 
-My first description of [AAuth](https://github.com/dickhardt/AAuth) was “OAuth for agents.” That gave me a place to start, but it also suggested that OAuth cannot handle agents. It can.
-
 In a familiar OAuth flow, an application asks for limited access to a service. I approve the requested access, the application obtains an access token, and the service checks that token when the application calls its API. OAuth calls these participants the client, resource owner, authorization server, and resource server. [RFC 6749 describes those roles](https://www.rfc-editor.org/rfc/rfc6749.html#section-1.1).
 
-An agent can be that client. The interesting question is what changes when one assistant discovers new services during a task, continues working after I leave, or creates another agent to handle part of the work. Which software instance is making this request? Whose permission does it have? Who decides whether the next action needs approval?
+An agent can be that client. Calling AAuth “OAuth for agents” would obscure that existing capability. The distinction is how the protocol organizes agent identity and the relationship between the person granting access and the service enforcing it.
 
 AAuth proposes a different arrangement for those questions: an identity for the agent, a signature on each request, and a separate server that represents the person the agent acts for. It is a new protocol, rather than an OAuth setting I can enable on an existing integration.
 
