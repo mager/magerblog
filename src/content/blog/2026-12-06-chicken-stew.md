@@ -1,6 +1,6 @@
 ---
 title: "Chicken Stew with Potatoes"
-description: "A creamy chicken thigh and potato stew adapted from Dan Pelosi's NYT Cooking recipe, with extra broth, more garlic, and no green beans."
+description: "Chicken thighs, potatoes, and vegetables in a lightly creamy broth with garlic, herbs, and a squeeze of lemon."
 pubDate: "2026-12-06"
 category: "food"
 subcategory: "soup"
@@ -15,9 +15,7 @@ draft: true
 
 <div class="recipe-intro">
 
-Credit to Dan Pelosi for the [chicken stew at NYT Cooking](https://cooking.nytimes.com/recipes/1026609-chicken-stew) that this version starts from. I'm leaving out the green beans and making two small adjustments: **12 extra fluid ounces of broth** and **6 garlic cloves instead of 4**.
-
-That brings the broth from 4 cups to **5½ cups (44 fl oz.)**. The flour and cream stay at the original amounts, so expect a looser stew with more broth around the chicken and potatoes.
+I keep this stew on the brothy side, with chicken thighs, potatoes, and plenty of garlic. A little cream rounds it out without making it too thick. Finish each bowl with parsley and a squeeze of lemon.
 
 </div>
 
@@ -59,6 +57,8 @@ That brings the broth from 4 cups to **5½ cups (44 fl oz.)**. The flour and cre
 3. **Simmer.** Add **1½ pounds chicken thighs, 1 pound quartered baby potatoes, ½ cup heavy cream, and ½ teaspoon each dried sage, dried thyme, and dried oregano**. Season with salt and black pepper. Bring just to a simmer, then leave the lid slightly ajar and cook gently. Start checking the chicken after **20 minutes**; its thickest part should reach **165°F**.
 
 4. **Shred and finish.** Lift out the cooked chicken. Cover the pot and continue cooking the potatoes until a fork slides through them easily, checking after **5 minutes**. Meanwhile, pull the chicken into small pieces with two forks. Return it to the pot and heat through. Taste for salt and pepper, then serve with **chopped parsley and lemon wedges**.
+
+*Adapted from [Dan Pelosi's chicken stew at NYT Cooking](https://cooking.nytimes.com/recipes/1026609-chicken-stew).*
 
 </div>
 </div>
