@@ -18,6 +18,13 @@ const {
 
 const recipe = prepareRecipe(await Astro.slots.render('default'));
 const totalTime = (prepTime || 0) + (cookTime || 0);
+const formatDuration = (minutes: number) => {
+  const hours = Math.floor(minutes / 60);
+  const remainder = minutes % 60;
+  return hours > 0
+    ? `${hours} hr${remainder > 0 ? ` ${remainder} min` : ''}`
+    : `${minutes} min`;
+};
 
 // Build Recipe schema for structured data
 const siteUrl = 'https://mager.co';
@@ -95,9 +102,9 @@ const nextPost = currentIndex > 0 ? foodPosts[currentIndex - 1] : null;
           <p class="recipe-description">{description}</p>
           <dl class="recipe-meta">
             {recipeYield && <div><dt>Makes</dt><dd>{recipeYield}</dd></div>}
-            {prepTime && <div><dt>Prep</dt><dd>{prepTime} min</dd></div>}
-            {cookTime !== undefined && cookTime > 0 && <div><dt>Cook</dt><dd>{cookTime} min</dd></div>}
-            {totalTime > 0 && <div><dt>Total</dt><dd>{totalTime} min</dd></div>}
+            {prepTime && <div><dt>Prep</dt><dd>{formatDuration(prepTime)}</dd></div>}
+            {cookTime !== undefined && cookTime > 0 && <div><dt>Cook</dt><dd>{formatDuration(cookTime)}</dd></div>}
+            {totalTime > 0 && <div><dt>Total</dt><dd>{formatDuration(totalTime)}</dd></div>}
           </dl>
         </div>
         {heroImage && <figure class="recipe-photo"><img src={heroImage} alt={heroImageAlt || `${title}, ready to serve`} width="800" height="600" loading="eager" fetchpriority="high" decoding="async" />{heroImageCaption && <figcaption>{heroImageCaption}</figcaption>}</figure>}

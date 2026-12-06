@@ -80,6 +80,21 @@
 .cooking-content li { margin-bottom: 0; }
 .recipe-gallery { display: flex; flex-wrap: wrap; gap: 24px; }
 .recipe-gallery > * { flex: 1 1 300px; }
+.cooking-content #bake-photos { max-width: 960px; }
+.recipe-bake { max-width: 960px; margin: 0 auto 48px; padding-top: 24px; border-top: 1px solid var(--news-rule); }
+.recipe-bake-heading { max-width: 720px; margin-bottom: 24px; }
+.cooking-content .recipe-bake-heading h3 { margin: 0 0 8px; }
+.recipe-bake-heading p { color: var(--news-muted); font: 400 18px/1.6 var(--news-ui); }
+.recipe-bake-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.recipe-bake-grid figure { min-width: 0; margin: 0; break-inside: avoid; }
+.recipe-bake-grid figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.cooking-content .recipe-bake-grid img { width: 100%; aspect-ratio: 4 / 3; max-height: none; margin: 0; object-fit: contain; background: var(--news-surface); }
+.recipe-bake-grid figure:last-child:nth-child(odd) img { max-height: 540px; }
+.recipe-bake-grid figcaption { margin-top: 10px; color: var(--news-muted); font: 500 15px/1.5 var(--news-ui); }
+@media (max-width: 600px) {
+  .recipe-bake-grid { grid-template-columns: 1fr; gap: 24px; }
+  .recipe-bake { margin-bottom: 36px; }
+}
 .recipe-navigation { border-top: 1px solid var(--news-rule); margin-top: 48px; padding: 36px 0; }
 .recipe-navigation h2 { font-size: 32px; }
 .recipe-navigation > div { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
