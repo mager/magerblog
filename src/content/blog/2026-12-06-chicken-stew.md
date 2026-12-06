@@ -1,23 +1,17 @@
 ---
 title: "Chicken Stew with Potatoes"
-description: "Chicken thighs, potatoes, and vegetables in a lightly creamy broth with garlic, herbs, and a squeeze of lemon."
+description: "Chicken breast, mushrooms, and potatoes in a creamy broth."
 pubDate: "2026-12-06"
 category: "food"
 subcategory: "soup"
 recipeCategories: ["soup", "chicken"]
 keyword: "chicken stew"
-tags: ["chicken", "stew", "potatoes", "one-pot", "garlic"]
+tags: ["chicken", "stew", "potatoes", "mushrooms", "one-pot", "garlic"]
 prepTime: 15
 cookTime: 45
 recipeYield: "4 servings"
 draft: true
 ---
-
-<div class="recipe-intro">
-
-I keep this stew on the brothy side, with chicken thighs, potatoes, and plenty of garlic. A little cream rounds it out without making it too thick. Finish each bowl with parsley and a squeeze of lemon.
-
-</div>
 
 <div class="recipe-body">
 <div class="recipe-ingredients">
@@ -35,7 +29,8 @@ I keep this stew on the brothy side, with chicken thighs, potatoes, and plenty o
 - 3 tablespoons all-purpose flour
 - 5½ cups (44 fl oz.) chicken broth
 - 1 tablespoon apple cider vinegar
-- 1½ pounds boneless, skinless chicken thighs
+- 1½ pounds boneless, skinless chicken breasts
+- 8 ounces cremini mushrooms, quartered
 - 1 pound baby potatoes, quartered
 - ½ cup heavy cream
 - ½ teaspoon dried sage
@@ -54,7 +49,7 @@ I keep this stew on the brothy side, with chicken thighs, potatoes, and plenty o
 
 2. **Build the broth.** Sprinkle in **3 tablespoons flour** and stir for **1 minute**. Pour in **5½ cups (44 fl oz.) chicken broth** a little at a time, stirring to smooth out the flour, then add **1 tablespoon apple cider vinegar**.
 
-3. **Simmer.** Add **1½ pounds chicken thighs, 1 pound quartered baby potatoes, ½ cup heavy cream, and ½ teaspoon each dried sage, dried thyme, and dried oregano**. Season with salt and black pepper. Bring just to a simmer, then leave the lid slightly ajar and cook gently. Start checking the chicken after **20 minutes**; its thickest part should reach **165°F**.
+3. **Simmer.** Add **1½ pounds chicken breasts, 8 ounces quartered cremini mushrooms, 1 pound quartered baby potatoes, ½ cup heavy cream, and ½ teaspoon each dried sage, dried thyme, and dried oregano**. Season with salt and black pepper. Bring just to a simmer, then leave the lid slightly ajar and cook gently. Start checking the chicken after **15 minutes** and remove each breast when its thickest part reaches **165°F**; larger breasts may take longer.
 
 4. **Shred and finish.** Lift out the cooked chicken. Cover the pot and continue cooking the potatoes until a fork slides through them easily, checking after **5 minutes**. Meanwhile, pull the chicken into small pieces with two forks. Return it to the pot and heat through. Taste for salt and pepper, then serve with **chopped parsley and lemon wedges**.
 
