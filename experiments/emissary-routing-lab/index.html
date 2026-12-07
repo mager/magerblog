@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Routing Lab — mager.co × Emissary</title>
+<style>
+:root{color-scheme:dark;--bg:#141713;--panel:#1c201a;--ink:#f1f2e7;--muted:#b1baa9;--line:#3e4837;--acid:#daff8a;--orange:#ffbd85;--pink:#f1b7d5;font-family:'Space Grotesk','Avenir Next',sans-serif;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a,input,select,textarea{touch-action:manipulation}button{min-height:44px;padding:10px 17px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:5px;cursor:pointer}button:hover:not(:disabled){border-color:var(--acid)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--acid);color:#192010;border-color:var(--acid);font-weight:700}a{color:var(--acid);text-underline-offset:4px}input,select,textarea{width:100%;background:#10130f;border:1px solid var(--line);color:var(--ink);padding:12px;border-radius:5px}textarea{resize:vertical;min-height:150px;line-height:1.6}input[type=range]{padding:0;accent-color:var(--acid)}:focus-visible{outline:3px solid var(--acid);outline-offset:4px}label{display:block}h1,h2,h3,p{margin:0}h1{font-size:clamp(46px,8vw,88px);line-height:1;letter-spacing:-.065em;font-weight:550}h2{font-size:25px;letter-spacing:-.04em}h3{font-size:17px}p{line-height:1.6}.muted,.hint{color:var(--muted)}.hint{font-size:13px;line-height:1.6}.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.wrap{max-width:1240px;margin:auto;padding:28px 36px 48px}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-family:Georgia,serif;font-size:23px;color:var(--ink);text-decoration:none}.badge{padding:7px 10px;border:1px solid var(--line);font-size:11px;letter-spacing:.07em;text-transform:uppercase}.hero{padding:60px 0 36px;display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end}.hero .eyebrow{margin-bottom:15px}.hero p{max-width:440px;font-size:16px}.line{height:1px;background:var(--line)}.modebar{padding:20px 0;display:flex;gap:15px;align-items:center;flex-wrap:wrap}.modebar select{width:auto}.lamp{width:8px;height:8px;background:var(--orange);border-radius:50%;display:inline-block;margin-right:8px}.lamp.live{background:var(--acid)}.workspace{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.composer{padding:28px 32px 32px 0;border-right:1px solid var(--line)}.result{padding:28px 0 32px 32px}.step{color:var(--acid);margin-right:10px}.section-title{margin-bottom:24px}.examples{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 22px}.examples button{font-size:12px;min-height:36px;padding:7px 10px}.examples button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.field-title{margin-bottom:9px;font-size:13px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.policy{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}.policy .row{margin-bottom:12px;font-size:13px}.policy p{margin-top:10px}.destination{font-size:40px;letter-spacing:-.05em;margin:8px 0 12px;overflow-wrap:anywhere}.route{margin-top:22px}.route-head{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:8px}.track{background:#30382a;height:9px}.fill{height:100%;width:0;background:var(--acid)}.route[data-route=reasoning] .fill{background:var(--orange)}.route[data-route=clarify] .fill{background:var(--pink)}.facts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;border-top:1px solid var(--line);padding-top:20px}.fact-value{font-size:23px;display:block;margin-top:8px}.reason{margin-top:22px}.status{min-height:25px;margin:15px 0;color:var(--orange);font-size:14px;line-height:1.6}.ledger{margin-top:36px}.ledger .row{margin-bottom:16px}.stats{display:flex;gap:24px;flex-wrap:wrap;margin:22px 0;color:var(--muted);font-size:13px}.stats strong{color:var(--ink)}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px;text-align:left;font-size:13px}th{color:var(--muted);font-weight:400;font-size:11px;text-transform:uppercase;letter-spacing:.05em}td,th{padding:15px 12px 15px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{max-width:240px;overflow-wrap:anywhere}.good{color:var(--acid)}.bad{color:var(--orange)}.setup{margin-top:36px;border:1px solid var(--line);padding:20px;border-radius:5px}.setup summary{cursor:pointer;font-size:15px;min-height:28px}.setup-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;margin-top:22px}.setup ol{padding-left:20px;margin:0;line-height:1.9;font-size:14px}.setup label{margin:12px 0 8px}.rubric{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:38px 0}.rubric h3{margin-bottom:8px}.foot{padding-top:22px;border-top:1px solid var(--line)}details.raw{margin-top:24px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:780px){.wrap{padding:20px}.hero{grid-template-columns:1fr;gap:24px;padding:38px 0 28px}.workspace{grid-template-columns:1fr}.composer{border-right:0;padding:24px 0;border-bottom:1px solid var(--line)}.result{padding:24px 0}.setup-grid,.rubric{grid-template-columns:1fr;gap:24px}.destination{font-size:34px}}@media(max-width:380px){.wrap{padding:16px}.facts{gap:12px}.top{gap:10px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><a class="brand" href="https://mager.co">mager.co</a><span class="eyebrow">Experiments / 001</span><span class="badge">Throwaway prototype</span></header>
+<section class="hero"><div><p class="eyebrow">Decision models · Emissary</p><h1>Routing Lab<span style="color:var(--acid)">.</span></h1></div><p class="muted">Which requests need a reasoning model?<br>Make a narrow decision, inspect the probabilities, and decide when to escalate.</p></section>
+<div class="line"></div>
+<div class="modebar"><label for="mode" class="eyebrow">Data source</label><select id="mode"><option value="sample">Sample walkthrough</option><option value="live">Live Emissary</option></select><span class="hint" id="connection"><span class="lamp"></span>Not connected</span><span class="hint" id="source-note">Authored examples. No model calls or measured timings.</span></div>
+<div class="workspace">
+<section class="composer"><h2 class="section-title"><span class="step mono">01</span>The request</h2><span class="eyebrow">Choose a case</span><div class="examples" id="examples"></div><label class="field-title" for="input">What needs doing?</label><textarea id="input" maxlength="8000" spellcheck="false"></textarea><p class="hint" id="rubric-note" style="margin-top:10px"></p><div class="actions"><button class="primary" id="run">Inspect sample →</button><button id="evaluate" disabled>Run 9 live cases</button></div><div class="policy"><div class="row"><label for="threshold">Minimum confidence to accept a route</label><output id="threshold-value" for="threshold" class="mono">80%</output></div><input type="range" id="threshold" min="0" max="100" value="80" step="1"><p class="hint">Below this threshold, our policy escalates to <strong>Reasoning</strong>. A confident <strong>Clarify</strong> decision asks for missing context. These scores are not a guarantee of correctness.</p></div></section>
+<section class="result" aria-live="polite" aria-atomic="true"><h2 class="section-title"><span class="step mono">02</span>The decision</h2><p class="eyebrow" id="decision-source">Illustrative sample</p><h3 class="destination" id="destination">Choose a request</h3><p class="hint" id="decision-detail">Inspect an example to see the classifier and policy separately.</p><div id="probabilities"></div><div class="facts"><div><span class="eyebrow">API round trip</span><strong class="fact-value mono" id="latency">Not measured</strong></div><div><span class="eyebrow">Classifier vs rubric</span><strong class="fact-value" id="agreement">—</strong></div></div><p class="hint reason" id="reason"></p><details class="raw"><summary class="hint">Inspect response &amp; policy</summary><pre id="raw">No result yet.</pre></details></section>
+</div>
+<p id="status" class="status" role="status"></p>
+<section class="ledger"><div class="row"><div><p class="eyebrow" style="margin-bottom:8px">Live observations only</p><h2>Decision record</h2></div><div class="actions" style="margin:0"><button id="export" disabled>Export JSON</button><button id="clear" disabled>Clear record</button></div></div><p class="hint">Nine synthetic cases are a smoke test, not an accuracy benchmark. Expected routes are our authored rubric. No downstream model is executed.</p><div class="stats" id="stats">No live requests yet. Sample results stay out of this record.</div><div class="table-scroll"><table><thead><tr><th scope="col">Request</th><th scope="col">Classifier</th><th scope="col">Policy route</th><th scope="col">Rubric match</th><th scope="col">API time</th></tr></thead><tbody id="records"><tr><td colspan="5" class="muted">Connect Emissary to collect real observations.</td></tr></tbody></table></div></section>
+<details class="setup" id="setup"><summary>Connect Emissary · create your first router</summary><div class="setup-grid"><div><ol><li>Open the <a href="https://www.withemissary.com/demo" target="_blank" rel="noreferrer">Emissary playground</a> and sign up or sign in.</li><li>Create a platform key in <strong>Settings → Credentials</strong>.</li><li>Paste it here to create a router with the three routes below.</li></ol><p class="hint" style="margin-top:14px">Creates a saved experiment in your account. Live classifications use your Emissary account and may incur charges. Requests go to Emissary; the expected labels do not.</p></div><form id="connect-form"><label class="field-title" for="key">Emissary API key</label><input id="key" type="password" autocomplete="off" placeholder="Paste your key locally" required><div class="actions"><button class="primary" id="connect">Create router &amp; connect</button><button type="button" id="disconnect" disabled>Disconnect</button></div><p class="hint" style="margin-top:12px">Kept in this local server’s memory until disconnect or restart. Never written to disk or included in exports. Disconnect does not delete the saved experiment.</p><p class="hint mono" id="model" style="margin-top:10px;overflow-wrap:anywhere"></p></form></div></details>
+<section class="rubric" id="route-definitions" aria-label="Route definitions"></section>
+<footer class="foot row"><p class="hint">A small classifier chooses. Your application decides what happens next.</p><a class="hint" href="https://docs.withemissary.com/quickstart/router/">API documentation ↗</a></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const names = { fast: 'Fast', reasoning: 'Reasoning', clarify: 'Clarify' };
+let cases = [], classes = [], connected = false, busy = false, current = null, records = [], selected = 'extract';
+const choose = (probs, threshold) => {
+  const ranked = Object.entries(probs).sort((a,b) => b[1]-a[1]);
+  const [winner, confidence] = ranked[0];
+  const tied = ranked.length > 1 && Math.abs(confidence-ranked[1][1]) < 1e-9;
+  const escalated = tied || confidence < threshold;
+  return { winner, confidence, threshold, tied, escalated, destination: escalated ? 'reasoning' : winner };
+};
+function node(tag, text, className) { const el=document.createElement(tag); if(text !== undefined) el.textContent=text; if(className) el.className=className; return el; }
+async function api(path, body) {
+  const response = await fetch(path, body === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const result = await response.json(); if(!response.ok) throw new Error(result.error || 'Request failed.'); return result;
+}
+function status(text) { $('status').textContent=text; }
+function sync() {
+  const live=$('mode').value==='live';
+  $('run').textContent=busy?'Working…':live?'Route with Emissary →':'Inspect sample →';
+  $('run').disabled=busy || (live&&!connected); $('evaluate').disabled=busy || !connected || !live;
+  $('mode').disabled=busy; $('input').disabled=busy; $('threshold').disabled=busy;
+  document.querySelectorAll('#examples button').forEach(b=>b.disabled=busy);
+  $('connect').disabled=busy||connected; $('disconnect').disabled=busy||!connected;
+  $('export').disabled=busy||!records.length; $('clear').disabled=busy||!records.length;
+  $('connection').replaceChildren(node('span','',connected?'lamp live':'lamp'),document.createTextNode(connected?'Connected to Emissary':'Not connected'));
+  $('source-note').textContent=live?'Real API requests. Timing includes the network round trip.':'Authored examples. No model calls or measured timings.';
+}
+function selectCase(id) {
+  selected=id; const item=cases.find(c=>c.id===id); $('input').value=item.input;
+  $('rubric-note').textContent='Expected: '+item.expected.map(n=>names[n]).join(' or ')+'. '+item.why;
+  document.querySelectorAll('#examples button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+  current=null; renderDecision();
+}
+function renderDecision() {
+  $('threshold-value').textContent=$('threshold').value+'%';
+  if(!current) { $('destination').textContent='Ready to route'; $('decision-source').textContent=$('mode').value==='live'?'Live Emissary':'Illustrative sample'; $('decision-detail').textContent='Run the request to inspect its decision.'; $('probabilities').replaceChildren(); $('latency').textContent='Not measured'; $('agreement').textContent='—'; $('reason').textContent=''; $('raw').textContent='No result yet.'; return; }
+  const policy=choose(current.probs,Number($('threshold').value)/100);
+  const match=current.expected?.includes(policy.winner);
+  $('destination').textContent=names[policy.destination];
+  $('decision-source').textContent=current.source==='emissary-live'?'Live Emissary response':'Illustrative sample · not a model result';
+  $('decision-detail').textContent=`Classifier: ${names[policy.winner]} (${(policy.confidence*100).toFixed(1)}%). `+(policy.tied?'Tied scores; policy escalated.':policy.escalated?'Below threshold; policy escalated.':'Threshold met; policy accepted.');
+  $('probabilities').replaceChildren(...Object.keys(names).map(name=>{
+    const row=node('div',undefined,'route'); row.dataset.route=name;
+    const head=node('div',undefined,'route-head'); head.append(node('span',names[name]),node('span',(current.probs[name]*100).toFixed(1)+'%','mono'));
+    const track=node('div',undefined,'track'), fill=node('div',undefined,'fill'); fill.style.width=current.probs[name]*100+'%'; track.append(fill); row.append(head,track); return row;
+  }));
+  $('latency').textContent=current.source==='emissary-live'?current.apiRoundTripMs+' ms':'Not measured';
+  $('agreement').textContent=current.expected?(match?'Match':'Mismatch'):'Unlabeled';
+  $('reason').textContent=(current.why||'Custom request: no expected route was authored.')+(current.source==='sample'?' Probabilities are authored fixtures; this is not evidence about Emissary quality.':'');
+  $('raw').textContent=JSON.stringify({...current,displayPolicy:policy},null,2);
+}
+function renderRecord() {
+  if(!records.length) { $('stats').textContent='No live requests yet. Sample results stay out of this record.'; const row=node('tr'); const cell=node('td','Connect Emissary to collect real observations.','muted');cell.colSpan=5;row.append(cell);$('records').replaceChildren(row);sync();return; }
+  const successes=records.filter(r=>!r.error), labeled=successes.filter(r=>r.expected), matches=labeled.filter(r=>r.expected.includes(r.policy.winner));
+  const times=successes.map(r=>r.apiRoundTripMs).sort((a,b)=>a-b), n=times.length;
+  const median=n?(n%2?times[(n-1)/2]:(times[n/2-1]+times[n/2])/2):null;
+  $('stats').textContent=`${records.length} attempts · ${records.length-n} errors · Classifier rubric matches ${matches.length}/${labeled.length} labeled successes · Median ${n?median.toFixed(0)+' ms':'—'} · p95 ${n?times[Math.ceil(n*.95)-1]+' ms':'—'} (n=${n})`;
+  $('records').replaceChildren(...records.slice().reverse().map(r=>{
+    const row=node('tr'); row.append(node('td',r.title||r.input.slice(0,90)));
+    if(r.error) { const cell=node('td',r.error,'bad'); cell.colSpan=4;row.append(cell);return row; }
+    row.append(node('td',names[r.policy.winner]),node('td',names[r.policy.destination]+(r.policy.escalated?' ↑':'')+' · '+Math.round(r.policy.threshold*100)+'%'));
+    const match=r.expected?.includes(r.policy.winner);row.append(node('td',r.expected?(match?'Match':'Mismatch'):'Unlabeled',r.expected?(match?'good':'bad'):''),node('td',r.apiRoundTripMs+' ms','mono'));return row;
+  }));sync();
+}
+async function runInput(input,item) {
+  const threshold=Number($('threshold').value)/100;
+  const result=await api('/api/route',{input});
+  current={...result,input,caseId:item?.id,title:item?.title,expected:item?.expected,why:item?.why,policy:choose(result.probs,threshold)};
+  records.push(current);renderDecision();renderRecord();
+}
+$('run').onclick=async()=>{
+  const input=$('input').value.trim(), item=cases.find(c=>c.input===input);
+  if(!input){status('Enter a request first.');return;}
+  if($('mode').value==='sample') {
+    if(!item){status('Sample mode only has the nine authored examples. Connect Emissary to classify your own request.');return;}
+    current={source:'sample',input,probs:item.sample,expected:item.expected,why:item.why};renderDecision();status('Sample loaded. Move the threshold to explore the policy. No API request was made.');return;
+  }
+  busy=true;sync();status('Waiting for Emissary…');current=null;renderDecision();
+  try {await runInput(input,item);status('Live decision recorded. Change the threshold to explore this response; the record keeps the original policy.');}
+  catch(e){records.push({source:'emissary-live',input,title:item?.title,expected:item?.expected,error:e.message,timestamp:new Date().toISOString()});renderRecord();status(e.message);}
+  finally{busy=false;sync();}
+};
+$('evaluate').onclick=async()=>{
+  busy=true;sync();const batchId=new Date().toISOString();
+  for(let i=0;i<cases.length;i++) {
+    const item=cases[i];selectCase(item.id);status(`Live evaluation ${i+1}/${cases.length}: ${item.title}`);
+    try{await runInput(item.input,item);records.at(-1).batchId=batchId;}
+    catch(e){records.push({source:'emissary-live',batchId,input:item.input,title:item.title,expected:item.expected,error:e.message,timestamp:new Date().toISOString()});renderRecord();status('Evaluation stopped: '+e.message);busy=false;sync();return;}
+  }
+  busy=false;sync();status('Nine live cases completed. Review mismatches before drawing conclusions.');
+};
+$('threshold').oninput=renderDecision;
+$('input').oninput=()=>{selected=null;current=null;$('rubric-note').textContent='Custom request. Edit freely in live mode.';document.querySelectorAll('#examples button').forEach(b=>b.setAttribute('aria-pressed','false'));renderDecision();};
+$('mode').onchange=()=>{current=null;renderDecision();sync();status('');if($('mode').value==='live'&&!connected)$('setup').open=true;};
+$('connect-form').onsubmit=async event=>{
+  event.preventDefault();busy=true;sync();status('Creating your Emissary experiment…');
+  const key=$('key').value;$('key').value='';
+  try{const result=await api('/api/connect',{key});connected=true;$('model').textContent=result.model;$('mode').value='live';current=null;renderDecision();status('Router created. You can now classify a request or run the nine-case evaluation.');}
+  catch(e){status(e.message);}finally{busy=false;sync();}
+};
+$('disconnect').onclick=async()=>{busy=true;sync();try{await api('/api/disconnect',{});connected=false;$('mode').value='sample';$('model').textContent='';current=null;renderDecision();status('Disconnected. Local server key cleared; saved experiment remains in Emissary.');}catch(e){status(e.message);}finally{busy=false;sync();}};
+$('clear').onclick=()=>{records=[];renderRecord();status('Decision record cleared from this page.');};
+$('export').onclick=()=>{
+  const data={prototype:true,exportedAt:new Date().toISOString(),rubricVersion:'2026-12-07-v1',classes,cases:cases.map(({sample,...c})=>c),timing:'Local server to Emissary and complete JSON response; no downstream inference. No warmup excluded. No retries.',records};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const link=node('a');link.href=url;link.download='routing-lab-results.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+(async()=>{
+  try{
+    const initial=await api('/api/status');cases=initial.cases;classes=initial.classes;connected=initial.connected;
+    if(initial.model)$('model').textContent=initial.model;
+    $('examples').replaceChildren(...cases.map(c=>{const button=node('button',c.title);button.dataset.id=c.id;button.setAttribute('aria-pressed','false');button.onclick=()=>selectCase(c.id);return button;}));
+    $('route-definitions').replaceChildren(...classes.map((c,i)=>{const section=node('div');section.append(node('h3',`0${i+1} / ${names[c.name]}`),node('p',c.description,'hint'));return section;}));
+    selectCase('extract');sync();$('run').click();
+  }catch(e){busy=true;sync();status('Start the local server to use this lab: node experiments/emissary-routing-lab/server.mjs');}
+})();
+</script></body></html>
