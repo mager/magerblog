@@ -48,6 +48,10 @@ Nine synthetic cases are only an integration smoke test. They do not establish a
 
 ## Current evidence
 
-Built December 7, 2026. Local checks cover sample interactions, policy changes, no-key behavior, origin protection, and the integration flow using a stubbed upstream. **No real Emissary requests have been measured yet.** Account signup and a real API key are still required. Browser visual inspection was unavailable during implementation.
+Built December 7, 2026. The [first recorded live run](results/2026-12-07-first-live-run.json) completed nine synthetic requests with nine classifier rubric matches and no errors. Median API round trip was 183 ms, with a 175–228 ms range. These are one-pass smoke-test observations, not general accuracy or baseline comparisons.
 
-API contract checked against the [official router quickstart](https://docs.withemissary.com/quickstart/router/). The companion article is an unpublished draft in `docs/content/emissary-routing-lab-draft.md`.
+At the original 80% threshold, the application policy selected Fast once and Reasoning eight times, overriding three Fast and both Clarify classifications. That is a limitation of the fallback policy. The original results and policy remain intact for inspection.
+
+Local checks also cover sample interactions, policy changes, no-key behavior, origin protection, forwarded localhost hosts, and malformed responses using a stubbed upstream. Browser visual inspection was unavailable during implementation.
+
+API contract checked against the [official router quickstart](https://docs.withemissary.com/quickstart/router/). The companion article is an unpublished blog draft in `src/content/blog/2026-12-07-emissary-routing-lab.md`.
