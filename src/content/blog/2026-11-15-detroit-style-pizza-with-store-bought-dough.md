@@ -2,13 +2,13 @@
 title: "Detroit-Style Pepperoni Pizza"
 description: "My same-day Detroit-style pizza with store-bought dough, mozzarella, and crisp white cheddar edges."
 pubDate: "2026-11-15"
-updatedDate: "2026-11-26"
+updatedDate: "2026-12-07"
 category: "food"
 subcategory: "baking"
 recipeCategories: ["baking"]
 tags: [recipes, pizza, Detroit, pepperoni]
 prepTime: 175
-cookTime: 25
+cookTime: 30
 recipeYield: "1 pizza in a 10 × 14-inch pan, cut into 8 squares"
 heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-11-15-detroit-style-pizza-with-store-bought-dough/hero-2026-11-26.jpg"
 heroImageAlt: "Finished rectangular Detroit-style pizza on a wooden board, with red sauce stripes, browned cheese, olives, red onion, and a dark crisp cheese rim"
@@ -17,9 +17,11 @@ heroImageCaption: "My second bake, with regular pizza dough, pepperoni, red onio
 
 I lived in the Detroit area from 2017 to 2019, and Jet's and Buddy's are the inspiration for this pizza. For my same-day version, I picked up pizza dough at Whole Foods, a can of pizza sauce, a mozzarella ball, and pepperoni. I use a 10 × 14-inch pan, the whole bag of dough (about 22 ounces), 12 ounces of mozzarella, and white cheddar around the edges.
 
-For my second bake, I used regular pizza dough with pepperoni, thinly sliced red onion, and chopped olives. The photo at the top is from that bake. The [bake photos](#bake-photos) below show both attempts.
+For my second bake, I used regular pizza dough with pepperoni, thinly sliced red onion, and chopped olives. The photo at the top is from that bake. The [bake photos](#bake-photos) below show my first two attempts.
 
-Allow about 3½ hours from fridge to table. The prep time includes the dough rests and oven preheat. Allow about **21–25 minutes of baking at 450°F convection**: **8–10 minutes** for the bare crust, then **13–15 minutes after the mozzarella goes on**. The schedule below is for a 5:30 p.m. dinner.
+My third bake on December 6 came out phenomenally well. I baked it for **10 minutes after adding the mozzarella and toppings**, then **8–10 more minutes after adding the sauce**. The method below now uses those times.
+
+Allow about 3½ hours from fridge to table. The prep time includes the dough rests, oven preheat, and adding toppings between bakes. Allow about **26–30 minutes of baking at 450°F convection**: **8–10 minutes** for the bare crust, then **18–20 minutes after the mozzarella goes on**. The schedule below is for a 5:30 p.m. dinner.
 
 ## My usual proofing routine
 
@@ -69,7 +71,7 @@ That is **3½ hours of resting and proofing before baking**, longer than the sch
 
    Set aside **¾ cup canned pizza sauce**. Keep it in the fridge until the pizza goes into the oven.
 
-5. **4:55 p.m. — Prebake the crust.**
+5. **4:50 p.m. — Prebake the crust.**
 
    Bake the dough on its own for **8 minutes**, without pepperoni, cheese, or sauce.
 
@@ -81,7 +83,7 @@ That is **3½ hours of resting and proofing before baking**, longer than the sch
 
    Spread **12 ounces (340 g) grated mozzarella** in an even layer over the pepperoni. Add **4 ounces (113 g) shredded white cheddar** along all four pan walls.
 
-   Bake for **7–9 minutes**, checking at **7 minutes**. The mozzarella should be fully melted and starting to brown before you add the sauce.
+   Bake for **10 minutes**. The mozzarella should be fully melted and starting to brown before you add the sauce.
 
    While it bakes, warm **¾ cup canned pizza sauce**. If using the garlic and thyme, add **1 lightly crushed garlic clove and 2 small sprigs of fresh thyme**, simmer gently for **5–10 minutes**, then remove the garlic and sprigs. If the sauce runs easily off a spoon, simmer it until it holds in a stripe.
 
@@ -89,7 +91,7 @@ That is **3½ hours of resting and proofing before baking**, longer than the sch
 
    Spoon the warm **¾ cup pizza sauce** over the cheese in three stripes of about **¼ cup each**. Leave the cheddar edges exposed.
 
-   Bake for about **6 more minutes**, until the underside is firm and golden. Lift a corner with a heat-safe spatula to check it. That makes **13–15 minutes total after the mozzarella goes on**.
+   Bake for **8–10 more minutes**, until the underside is firm and golden. Lift a corner with a heat-safe spatula to check it. That makes **18–20 minutes total after the mozzarella goes on**.
 
 8. **Rest and serve.**
 
