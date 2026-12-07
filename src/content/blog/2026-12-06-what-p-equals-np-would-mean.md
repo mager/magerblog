@@ -7,19 +7,19 @@ tags: [computer-science, cryptography, ai, blockchain]
 draft: true
 ---
 
-Imagine you're making next week's schedule for a restaurant. Maya can't work Tuesday. Luis can close, but only after 5. Every shift needs a manager, and nobody can be assigned to two jobs at once. Move one person and you may have to move three others.
+**If a computer can quickly check an answer, can it also quickly find one?** That's the question behind P versus NP. P names problems we can solve efficiently. NP names problems where we can efficiently check evidence that an answer is yes. We still don't know whether those are the same group.
 
-Now imagine someone hands you a finished schedule. You can go down the list and check it: everyone's available, every job is covered, no conflicts. **Finding the answer and checking the answer are different jobs.**
+Try this: which two whole numbers, both greater than 1, multiply to **391**?
 
-P and NP are names for groups of problems that capture that distinction. P is the group we can solve efficiently. NP is the group where we can efficiently check evidence for a yes answer. The question called **P versus NP** asks whether those groups are actually the same: could every problem whose answer is easy to check also have an efficient way to solve it?
+You might need to try a few possibilities. But if I give you **17 and 23**, checking takes one multiplication: **17 × 23 = 391**. Finding those numbers and checking them ask different things of you. With carefully chosen numbers hundreds of digits long, that difference has been useful enough to build cryptography around.
 
-That sounds like a question about puzzles until you think about a bank transfer. Checking that the owner authorized it needs to be easy. Producing that authorization without the owner's secret needs to be hard. I want to understand how much of our world relies on a gap we still haven't fully explained.
+The small example doesn't prove that finding an answer must be harder. It makes the question tangible: is there always a shortcut we're missing? P versus NP asks that question across an entire class of problems. Its answer could change how we search for solutions—and what we can trust to remain difficult.
 
 ## What P means
 
 **P stands for polynomial time.** Start with the practical idea: there is a method for solving the problem whose workload grows in a controlled way as the problem gets bigger. An algorithm is just that method, written as steps a computer can follow.
 
-For example, can you get from the restaurant to your house using the roads on a map? A computer can explore connected intersections, keeping track of places it has already visited. It doesn't need to try every possible journey. Asking whether any route exists is a problem in P.
+Multiplication gives us a concrete example. Given two numbers and a proposed product, does the multiplication check out? A computer can calculate the product and compare it with the proposed answer. The familiar long-multiplication method scales with roughly the square of the number of digits, so this yes-or-no problem is in P.
 
 “Polynomial” means the step count is bounded by a fixed power of the input size. If a method takes roughly *n*² steps, where *n* is the size of the input, doubling the input means about four times the work. That's different from trying every combination of *n* yes-or-no choices: there are 2ⁿ combinations, and each extra choice doubles the count.
 
@@ -29,9 +29,9 @@ There is a catch we'll need later: *n*¹⁰⁰ is also polynomial. It could be f
 
 **NP stands for nondeterministic polynomial time.** The name comes from a theoretical model of computation. The useful way to remember it is through a checker: if the answer is yes, someone can supply a reasonably sized piece of evidence that a computer can verify efficiently.
 
-Return to the restaurant. The question is “Does a schedule exist that satisfies all these rules?” A completed, valid schedule is evidence that the answer is yes. Checking it means inspecting the assignments against the rules, rather than searching through all the possible assignments.
+We can turn our factoring example into a yes-or-no question: “Does 391 have a factor between 2 and 20?” If someone supplies 17, a computer can check that it's in the requested range and divides 391 exactly. The same checking procedure works for much larger numbers and ranges. This problem is in NP.
 
-If the schedule is wrong, though, you've only rejected that schedule. You haven't proved that no workable schedule exists. That distinction is why the definition talks specifically about evidence for a **yes** answer. These are the [formal definitions behind P and NP](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf).
+If someone supplies 19 instead, it doesn't divide 391. You've rejected their candidate, but you haven't established that no factor exists in the range. That distinction is why the definition talks specifically about evidence for a **yes** answer. These are the [formal definitions behind P and NP](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf).
 
 NP doesn't mean “non-polynomial,” and it doesn't mean “a problem we know is hard.” **Every problem in P is also in NP.** If we can efficiently solve something ourselves, we can certainly check a yes answer. The open question is whether NP contains problems outside P.
 
@@ -39,12 +39,12 @@ NP doesn't mean “non-polynomial,” and it doesn't mean “a problem we know i
 
 The disagreement is about whether the apparent gap between finding and checking is fundamental, or whether we haven't discovered the right shortcuts.
 
-- **P = NP** would mean every problem with efficiently checkable evidence for a yes answer also has an efficient solving method. For our scheduling problem, that would give us a way to decide whether a valid schedule exists; we could also construct one using repeated questions about which assignments remain possible.
-- **P ≠ NP** would mean some problems have efficiently checkable answers but no polynomial-time solving method. It wouldn't mean every schedule is difficult, or that useful scheduling software is impossible.
+- **P = NP** would mean every problem with efficiently checkable evidence for a yes answer also has an efficient solving method. In our example, we could efficiently answer whether a factor exists in a given range. By repeatedly narrowing the range, we could find the factor too.
+- **P ≠ NP** would mean some problems have efficiently checkable answers but no polynomial-time solving method. It would establish a limit on computation, without telling us that every problem we currently find difficult must stay difficult.
 
-The [Clay Mathematics Institute's explanation](https://www.claymath.org/millennium/p-vs-np/) makes the uncertainty clear: struggling to find an answer doesn't establish that no clever method exists. The number of possible schedules might be enormous, but the route-finding example already showed us that a computer doesn't always need to try every possibility.
+The [Clay Mathematics Institute's explanation](https://www.claymath.org/millennium/p-vs-np/) makes the uncertainty clear: struggling to find an answer doesn't establish that no clever method exists. Counting all the possibilities tells us how expensive it would be to try them all. It doesn't prove that trying them all is necessary.
 
-That's what makes the question interesting to me. Is the restaurant manager missing a better method, or are some versions of this task inherently harder than checking the finished schedule? The difficulty of our particular week can't settle the general question.
+Factoring is an illustration of finding versus checking, not a stand-in for the whole question. An efficient factoring algorithm alone wouldn't establish P = NP; we'd also need a way to apply it to every problem in NP. Likewise, P ≠ NP wouldn't by itself prove that factoring is hard. [Aaronson's survey explains why these distinctions matter](https://www.scottaaronson.com/papers/pnp.pdf).
 
 ## Where the question came from
 
@@ -58,15 +58,17 @@ In **2000**, Clay included P versus NP among its [seven Millennium Prize Problem
 
 ## Why the answer is so hard to prove
 
-Testing a million schedules doesn't settle a statement about every possible input size. Neither does an AI system solving examples that defeated previous software.
+Factoring a million numbers doesn't establish how an algorithm performs on every possible input size. Neither does an AI system solving examples that defeated previous software.
 
-The term **NP-complete** names problems that are both in NP and capable of expressing any other problem in NP through an efficient translation. You can picture turning our scheduling rules into true-or-false statements: Maya works Tuesday or she doesn't; this shift has a manager or it doesn't. Boolean satisfiability asks whether there's a choice that makes all the rules hold. It is one of these NP-complete problems.
+The term **NP-complete** names problems that are both in NP and capable of expressing any other problem in NP through an efficient translation. Boolean satisfiability is one example: can a collection of true-or-false rules all hold at once?
 
-A polynomial-time algorithm for any NP-complete problem, with a proof that it always works within that bound, would establish P = NP. That's the consequence of the [Cook–Levin theorem](https://introtcs.org/public/lec_13_Cook_Levin). A solver that works brilliantly on many schedules but slows dramatically on some others doesn't meet that requirement.
+Software dependencies give that question a practical setting. Installing package A requires B. B can't coexist with C. You need at least one of A or C. A proposed set of installed packages is easy to check against those rules. Finding a set that satisfies a large collection of interacting requirements is the search problem.
+
+A polynomial-time algorithm for any NP-complete problem, with a proof that it always works within that bound, would establish P = NP. That's the consequence of the [Cook–Levin theorem](https://introtcs.org/public/lec_13_Cook_Levin). A solver that handles most inputs quickly but takes more than polynomial time on others doesn't meet that requirement.
 
 Proving P ≠ NP requires showing that some problem in NP has no polynomial-time algorithm at all. That includes algorithms nobody has thought of yet. Showing that today's approaches fail is a much weaker claim. [Scott Aaronson's survey](https://www.scottaaronson.com/papers/pnp.pdf) describes both the evidence for P ≠ NP and the barriers that have frustrated attempts to prove it.
 
-There's a useful distinction here between checking a proposed schedule and checking a proposed theorem about all schedules. The first is the simple verification task in our example. The second requires examining an argument about an unlimited family of cases. “Easy to verify” doesn't mean any purported P-versus-NP proof will be easy for a reader to assess.
+There's a useful distinction here between checking that 17 × 23 = 391 and checking a theorem about how an algorithm behaves on numbers of any size. The first is a calculation. The second requires examining an argument about an unlimited family of cases. “Easy to verify” doesn't mean any purported P-versus-NP proof will be easy for a reader to assess.
 
 ## Why I'm thinking about this now
 
@@ -105,7 +107,7 @@ Nor would P = NP make every question answerable. It concerns a specific class of
 
 So should we assume P = NP and plan for every hard problem to fall? I wouldn't. The pace of discovery makes that tempting, and I find the possible consequences hard to fathom. But progress isn't evidence that every computational limit disappears. I'd prepare for particular security assumptions to fail without treating unlimited computation as inevitable.
 
-The security consequence follows from the same gap. With a schedule, we want the search to get easier. With a secret key, we depend on an outsider being unable to find it. Modern computational cryptography depends on tasks that are easy in one direction and hard to reverse without a secret. P = NP would rule out the standard theoretical notion of a one-way function. But an actual compromise still needs an attack that is practical at real key sizes, including the cost of translating the cryptographic problem into something the solver handles. Conversely, P ≠ NP alone wouldn't prove a particular cipher secure. [Aaronson's survey covers that connection](https://www.scottaaronson.com/papers/pnp.pdf).
+The security consequence follows from the same gap we saw with 391: knowing how to check a candidate need not give you a practical way to find one. With a secret key, we depend on an outsider being unable to find it. Modern computational cryptography depends on tasks that are easy in one direction and hard to reverse without a secret. P = NP would rule out the standard theoretical notion of a one-way function. But an actual compromise still needs an attack that is practical at real key sizes, including the cost of translating the cryptographic problem into something the solver handles. Conversely, P ≠ NP alone wouldn't prove a particular cipher secure. [Aaronson's survey covers that connection](https://www.scottaaronson.com/papers/pnp.pdf).
 
 That's why I wouldn't read a headline announcing a proof as an instruction to assume every encrypted message is immediately readable.
 
