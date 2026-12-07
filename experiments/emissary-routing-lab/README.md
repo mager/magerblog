@@ -10,7 +10,15 @@ Requires Node.js 22 or newer. No dependencies or build step.
 node experiments/emissary-routing-lab/server.mjs
 ```
 
-Open <http://127.0.0.1:4317>. Use that exact address; the server intentionally accepts only its loopback host and same-origin writes. `PORT=4318` selects another port. This is a local developer tool, not a public multi-user server.
+Open <http://127.0.0.1:4317>. `localhost` and other local ports forwarded by an SSH or preview tunnel also work. The server accepts only loopback hostnames and requires a page-loaded token for writes. `PORT=4318` selects another server port. This is a local developer tool, not a public multi-user server.
+
+If the server runs on a Mac mini and your browser is on a MacBook, run this **on the MacBook**, using your usual SSH destination:
+
+```sh
+ssh -N -L 4317:127.0.0.1:4317 user@mac-mini
+```
+
+Keep that terminal open, then visit <http://127.0.0.1:4317> on the MacBook. Expand **Connect Emissary** near the bottom to paste the API key. An existing working in-app preview tunnel needs no additional SSH forward.
 
 ## Try it
 

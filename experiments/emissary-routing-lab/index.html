@@ -26,7 +26,7 @@
 <script>
 const $ = id => document.getElementById(id);
 const names = { fast: 'Fast', reasoning: 'Reasoning', clarify: 'Clarify' };
-let cases = [], classes = [], connected = false, busy = false, current = null, records = [], selected = 'extract';
+let cases = [], classes = [], connected = false, busy = false, current = null, records = [], selected = 'extract', csrfToken = '';
 const choose = (probs, threshold) => {
   const ranked = Object.entries(probs).sort((a,b) => b[1]-a[1]);
   const [winner, confidence] = ranked[0];
@@ -36,7 +36,7 @@ const choose = (probs, threshold) => {
 };
 function node(tag, text, className) { const el=document.createElement(tag); if(text !== undefined) el.textContent=text; if(className) el.className=className; return el; }
 async function api(path, body) {
-  const response = await fetch(path, body === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const response = await fetch(path, body === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json','X-Routing-Lab-Token':csrfToken},body:JSON.stringify(body)});
   const result = await response.json(); if(!response.ok) throw new Error(result.error || 'Request failed.'); return result;
 }
 function status(text) { $('status').textContent=text; }
@@ -132,7 +132,7 @@ $('export').onclick=()=>{
 };
 (async()=>{
   try{
-    const initial=await api('/api/status');cases=initial.cases;classes=initial.classes;connected=initial.connected;
+    const initial=await api('/api/status');cases=initial.cases;classes=initial.classes;connected=initial.connected;csrfToken=initial.csrfToken;
     if(initial.model)$('model').textContent=initial.model;
     $('examples').replaceChildren(...cases.map(c=>{const button=node('button',c.title);button.dataset.id=c.id;button.setAttribute('aria-pressed','false');button.onclick=()=>selectCase(c.id);return button;}));
     $('route-definitions').replaceChildren(...classes.map((c,i)=>{const section=node('div');section.append(node('h3',`0${i+1} / ${names[c.name]}`),node('p',c.description,'hint'));return section;}));

@@ -1,9 +1,20 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { randomBytes } from 'node:crypto';
 import { classes, cases } from './config.mjs';
 
 const port = Number(process.env.PORT || 4317);
 const origin = `http://127.0.0.1:${port}`;
+const csrfToken = randomBytes(32).toString('hex');
+// A local SSH/preview tunnel can use a different hostname and port.
+const localAuthority = /^(?:localhost|127\.0\.0\.1|\[::1\])(?::([0-9]{1,5}))?$/;
+function isLocalAuthority(value) {
+  const match = typeof value === 'string' && value.match(localAuthority);
+  return !!match && (!match[1] || (Number(match[1]) > 0 && Number(match[1]) <= 65535));
+}
+function isLocalOrigin(value) {
+  return typeof value === 'string' && value.startsWith('http://') && isLocalAuthority(value.slice(7));
+}
 let connection = null;
 let connecting = false;
 const upstream = 'https://api.withemissary.com/v1';
@@ -31,15 +42,16 @@ async function bodyOf(req) {
 
 createServer(async (req, res) => {
   const json = (status, value) => { res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(value)); };
-  // Local-only prototype. Block cross-origin writes and DNS-rebinding hosts.
-  if (req.headers.host !== `127.0.0.1:${port}`) return json(403, { error: `Open ${origin}` });
-  if (req.method === 'POST' && req.headers.origin !== origin) return json(403, { error: 'Same-origin requests only.' });
+  // Keep loopback hosts only. A per-process token protects writes even when a
+  // tunnel rewrites Host but preserves the browser's original local Origin.
+  if (!isLocalAuthority(req.headers.host)) return json(403, { error: `Open a local tunnel to ${origin}` });
+  if (req.method === 'POST' && (!isLocalOrigin(req.headers.origin) || req.headers['x-routing-lab-token'] !== csrfToken)) return json(403, { error: 'Reload the local lab before submitting this request.' });
   try {
     if (req.method === 'GET' && req.url === '/') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" });
       return res.end(await readFile(new URL('./index.html', import.meta.url)));
     }
-    if (req.method === 'GET' && req.url === '/api/status') return json(200, { connected: !!connection, model: connection?.model, classes, cases });
+    if (req.method === 'GET' && req.url === '/api/status') return json(200, { connected: !!connection, model: connection?.model, csrfToken, classes, cases });
     if (req.method !== 'POST') return json(404, { error: 'Not found.' });
     const body = await bodyOf(req);
     if (req.url === '/api/connect') {
