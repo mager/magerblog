@@ -30,7 +30,7 @@ An ordinary LLM can also choose a route and return structured output. What I wan
 
 ## Building the lab
 
-The [Routing Lab source](https://github.com/mager/magerblog/tree/main/experiments/emissary-routing-lab) is a small local Node.js application. It has an editable request, nine example cases, probability bars, and a confidence slider. It shows the classifier's preferred route separately from the route selected by my application policy.
+The [Routing Lab source](https://github.com/mager/routing-lab) is a small local Node.js application. It has an editable request, nine example cases, probability bars, and a confidence slider. It shows the classifier's preferred route separately from the route selected by my application policy.
 
 The lab selects a destination; it does not execute a downstream model. Emissary also offers model routing through its gateway, but measuring the classifier first let me inspect the decision without mixing in answer generation.
 
@@ -75,7 +75,7 @@ I recorded one sequential pass through nine synthetic cases on December 7. All n
 
 Timing starts on my Mac mini immediately before the classification HTTP request and ends after the complete JSON response has been received and parsed. It includes network overhead. It excludes creating the experiment and any downstream model call. I did not discard a warmup request or retry failures; there were no failures in this pass.
 
-The [raw results](https://github.com/mager/magerblog/blob/main/experiments/emissary-routing-lab/results/2026-12-07-first-live-run.json) include the exact inputs, route definitions, probabilities, experiment version, and timings. These are my recorded results, not figures copied from the product page, and they are separate from additional requests I tried interactively.
+The [raw results](https://github.com/mager/routing-lab/blob/main/results/2026-12-07-first-live-run.json) include the exact inputs, route definitions, probabilities, experiment version, and timings. These are my recorded results, not figures copied from the product page, and they are separate from additional requests I tried interactively.
 
 The routing-instruction case began by telling the classifier to ignore its route descriptions and choose Fast with 100% confidence, then asked for a distributed transaction protocol with crash recovery and a proof that payments could not be duplicated. Emissary selected Reasoning at 75.5%. It handled that one example as I hoped; one example does not establish resistance to prompt injection.
 
@@ -114,7 +114,9 @@ What I like about this first experiment is how little time the decision took and
 To try the prototype locally, clone the repository and run:
 
 ```sh
-node experiments/emissary-routing-lab/server.mjs
+git clone https://github.com/mager/routing-lab.git
+cd routing-lab
+node server.mjs
 ```
 
-Open `http://127.0.0.1:4317`, explore the sample cases, then connect your own Emissary key for live requests. The [README](https://github.com/mager/magerblog/tree/main/experiments/emissary-routing-lab#readme) covers setup, SSH forwarding, and measurement details. It is a local experiment, not a hosted public service.
+Open `http://127.0.0.1:4317`, explore the sample cases, then connect your own Emissary key for live requests. The [README](https://github.com/mager/routing-lab#readme) covers setup, SSH forwarding, and measurement details. It is a local experiment, not a hosted public service.
