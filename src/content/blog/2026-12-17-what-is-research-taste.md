@@ -7,7 +7,7 @@ heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12
 heroImageAlt: "A gold and coral filament branches through translucent, repeating geometric forms over a textured midnight-blue background."
 heroImageLayout: wide
 tags: [ai, research, software-engineering, intelligence-explosion, alignment]
-draft: true
+draft: false
 ---
 
 Dwarkesh Patel's podcast episode [The avalanche that hit math is coming for AI development](https://open.spotify.com/episode/5udNjeb56YlfvXjDGnopcz) got me thinking about research taste. It's very good. There is also a [written version](https://www.dwarkesh.com/p/rsi), which is useful for following the references.
