@@ -1,7 +1,7 @@
 ---
 title: "What is research taste?"
 description: "A software engineer's guide to choosing useful experiments, training AI researchers, and the feedback loop behind an intelligence explosion."
-pubDate: 2026-12-17
+pubDate: 2026-12-18
 category: tech
 heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-17-what-is-research-taste/recursive-discovery.jpg"
 heroImageAlt: "A gold and coral filament branches through translucent, repeating geometric forms over a textured midnight-blue background."
