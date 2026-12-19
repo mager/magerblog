@@ -80,7 +80,7 @@
   }
   .cello-spritz .recipe-meta dd { font-size: inherit; color: var(--news-blue); }
   .cello-spritz .recipe-photo img { aspect-ratio: 1; border-radius: 0; max-height: none; }
-  .cello-spritz .recipe-photo figcaption, .cello-spritz .citrus-tree figcaption {
+  .cello-spritz .recipe-photo figcaption, .cello-spritz .citrus-illustration figcaption {
     font: italic 16px/1.4 var(--news-serif);
     color: var(--news-muted);
     margin: 10px 0 0;
@@ -159,9 +159,9 @@
   .cello-spritz .recipe-steps > li { min-height: 0; font-size: 22px; padding: 15px 0 22px 48px; line-height: 1.45; }
   .cello-spritz .recipe-steps > li::before { content: counter(recipe-step); top: 11px; font-size: 36px; font-style: italic; }
   .cello-spritz .cooking-content > h2 { margin-top: 32px; padding-top: 32px; border-top: 3px double var(--news-blue); }
-  .cello-spritz .citrus-tree { margin: 12px auto 28px; }
-  .cello-spritz .citrus-tree img { width: 100%; border-radius: 0; max-height: none; margin: 0; }
-  .cello-spritz .citrus-tree > a { display: block; }
+  .cello-spritz .citrus-illustration { margin: 12px auto 28px; }
+  .cello-spritz .citrus-illustration img { width: 100%; border-radius: 0; max-height: none; margin: 0; }
+  .cello-spritz .citrus-illustration > a { display: block; }
   .cello-spritz .recipe-navigation { width: min(720px, 100%); margin: 24px auto 0; padding-block: 24px; }
   .cello-spritz .recipe-navigation h2 { font-size: 26px; }
   .cello-spritz .recipe-navigation a { font-size: 21px; }
@@ -181,7 +181,7 @@
   .cello-spritz .recipe-opening.has-photo { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 4px 16px; }
   .cello-spritz .recipe-heading h1 { width: auto; font-size: clamp(38px, 14vw, 72px); line-height: 1; margin-bottom: 12px; }
   .cello-spritz .recipe-description { font-size: 19px; }
-  .cello-spritz .recipe-photo figcaption, .cello-spritz .citrus-tree figcaption { font-size: 15px; }
+  .cello-spritz .recipe-photo figcaption, .cello-spritz .citrus-illustration figcaption { font-size: 15px; }
   .cello-spritz .recipe-jumps { gap: 0; padding: 0; min-height: 50px; }
   .cello-spritz .recipe-jumps > div { gap: 14px; }
   .cello-spritz .recipe-jumps a, .cello-spritz .recipe-jumps button { font-size: 14px; gap: 4px; }
@@ -197,6 +197,6 @@
   .cello-flavors:not([hidden]) { gap: 6px; }
 }
 @media print {
-  .cello-flavors, .cello-spritz .citrus-tree, .cello-spritz .cooking-content > h2,
+  .cello-flavors, .cello-spritz .citrus-illustration, .cello-spritz .cooking-content > h2,
   .cello-spritz .cooking-content > h2 ~ p { display: none; }
 }

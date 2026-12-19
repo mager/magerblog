@@ -42,7 +42,22 @@ All three glasses have an orange in the family tree. Lemon comes from sour orang
 
 I found Erik Gauger’s [The Sicilian Citrus Family Tree](https://www.notesfromtheroad.com/europa/citrus-family-tree.html) on [Hacker News](https://news.ycombinator.com/item?id=50448895). His series traces the journey of citrus from Asia to Sicily. I’m partial to the chapter on [Cefalù and the sour orange](https://www.notesfromtheroad.com/europa/cefalu.html).
 
-<figure class="citrus-tree">
+<figure class="citrus-illustration citrus-tree">
   <a href="https://www.notesfromtheroad.com/europa/citrus-family-tree.html"><img src="https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-19-cello-spritz/citrus-family-tree-preview.jpg" alt="The top of the citrus family tree connects four wild ancestors, papeda, citron, pomelo, and mandarin, to the first crosses, including sour and sweet oranges." width="1200" height="630" /></a>
   <figcaption>Illustration by Erik Gauger, <em>Notes from the Road</em>. <a href="https://www.notesfromtheroad.com/europa/citrus-family-tree.html">Explore the full family tree</a></figcaption>
+</figure>
+
+## A spritz bar in Chicago
+
+We want to open a little cello spritz bar in Chicago someday. I keep picturing two places in San Francisco under one roof. I’d borrow the tall trees, built-in booths, and fireplace from [The Grove](https://thegrovesf.com/dining). Then I’d put in a counter like the one at [Cheese Plus](https://cheeseplus.com/our-products/), with cheeses cut to order, thinly sliced prosciutto, and shelves of preserves and good olive oil.
+
+You could come in for a wedge of cheese to take home. If you decided to stay, we’d put it on a board and bring it out to your table on a patio lined with neatly clipped hedges and big pots of rosemary.
+
+We’d serve the lemon, orange, and grapefruit spritzes as a flight, with room on the menu for whatever citrus we’re trying next. My vote is Key lime cello.
+
+I’d hang this print behind the bar so you could order by pointing at a fruit.
+
+<figure class="citrus-illustration" id="citrus-of-sicily">
+  <a href="https://www.notesfromtheroad.com/files/citrus-of-sicily-3000.webp"><img src="https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-19-cello-spritz/citrus-of-sicily.jpg" alt="Citrus of Sicily, a botanical chart with labeled drawings of Etna lemons, Tarocco blood oranges, bergamot, pomelo, and citrus blossoms." width="1057" height="1280" loading="lazy" decoding="async" /></a>
+  <figcaption><a href="https://www.notesfromtheroad.com/europa/citrus-family-tree.html#citrus-of-sicily"><em>Citrus of Sicily</em></a> by Erik Gauger. <a href="https://www.notesfromtheroad.com/files/citrus-of-sicily-3000.webp">View the full-size illustration</a></figcaption>
 </figure>
