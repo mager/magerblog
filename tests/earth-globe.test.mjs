@@ -49,3 +49,15 @@ test('observed lights appear after dark and disappear in full sun', () => {
   assert.equal(drawEarth(noon, 65, withLights)[center], noonPixel);
   assert.equal(drawEarth(midnight, 65, withLights)[center], midnightPixel + 180);
 });
+
+test('the same instant can be centered on different places and reset', () => {
+  const pixels = new Uint8Array(360 * 180 * 4);
+  pixels[(52 * 360 + 57) * 4] = 255;
+  const map = { width: 360, height: 180, pixels };
+  const date = new Date('2026-06-21T20:00:00Z');
+  const center = (16 * 33 + 16) * 4;
+  const initial = drawEarth(date, 33, map);
+  const sf = drawEarth(date, 33, map, { latitude: 37.7864, longitude: -122.494 });
+  assert(sf[center] > 200);
+  assert.deepEqual(drawEarth(date, 33, map), initial);
+});

@@ -1,5 +1,6 @@
 export type SkyTimeSource = 'live' | 'published' | 'day';
-export interface SkyDate { iso: string; source: SkyTimeSource }
+export interface EarthFocus { latitude: number; longitude: number; label: string }
+export interface SkyDate { iso: string; source: SkyTimeSource; focus?: EarthFocus }
 
 const chicago = 'America/Chicago';
 const chicagoOffset = new Intl.DateTimeFormat('en-US', { timeZone: chicago, timeZoneName: 'longOffset' });
@@ -47,9 +48,9 @@ export function earthCaption(date: Date, source: SkyTimeSource) {
   return chicagoDay.format(date) + ' · ' + earthTimeInChicago(date);
 }
 
-export function earthDescription(date: Date, source: SkyTimeSource) {
-  if (source === 'day') return 'Earth viewed from above North America on ' + chicagoDay.format(date) + ', using the current Chicago time of day. This post records only a date.';
-  return 'Earth viewed from above North America at ' + date.toISOString().slice(0, 16).replace('T', ' ') + ' UTC.';
+export function earthDescription(date: Date, source: SkyTimeSource, place = 'North America') {
+  if (source === 'day') return 'Earth viewed from above ' + place + ' on ' + chicagoDay.format(date) + ', using the current Chicago time of day. This post records only a date.';
+  return 'Earth viewed from above ' + place + ' at ' + date.toISOString().slice(0, 16).replace('T', ' ') + ' UTC.';
 }
 
 // Components can start in any order. Replay the last date to a late subscriber.

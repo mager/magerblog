@@ -29,6 +29,17 @@ const still = await sharp(pixels, { raw: { width: size, height: size, channels: 
     border: none; border-radius: 0; box-shadow: none; background: transparent;
   }
   .earth-globe canvas { position: absolute; inset: 0; }
+  .earth-globe[data-focused] { clip-path: circle(47.4%); }
+  .earth-globe[data-focused] canvas { transform: scale(4); }
+  .earth-globe[data-focused]::after {
+    content: ""; position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+    width: clamp(4px, 3%, 8px); aspect-ratio: 1; border-radius: 50%;
+    background: #ff593b; border: 1.5px solid white; box-shadow: 0 0 0 1px #12152d99;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .earth-globe[data-focused] canvas { animation: zoom-in 350ms ease-out; }
+    @keyframes zoom-in { from { transform: scale(1); } }
+  }
   .earth-globe canvas[hidden] { display: none; }
   .earth-globe[data-painted] img { opacity: 0; }
 </style>

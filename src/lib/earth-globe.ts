@@ -24,14 +24,14 @@ interface Texture {
   lights?: Uint8ClampedArray | Uint8Array;
 }
 
-// North-up orthographic view of North America, close to Chicago. The map and
-// surface normals stay fixed; only the direction of the sunlight changes.
-const viewLatitude = 35 * rad;
-const viewLongitude = -90 * rad;
-const north = Math.sin(viewLatitude);
-const forward = Math.cos(viewLatitude);
+interface Center { latitude: number; longitude: number }
+const northAmerica = { latitude: 35, longitude: -90 };
 
 interface Projection {
+  center: Center;
+  north: number;
+  forward: number;
+  viewLongitude: number;
   size: number;
   width: number;
   height: number;
@@ -41,10 +41,14 @@ interface Projection {
 }
 
 let previousProjection: Projection | undefined;
-function sphereProjection(size: number, width: number, height: number) {
-  if (previousProjection?.size === size && previousProjection.width === width && previousProjection.height === height) {
+function sphereProjection(size: number, width: number, height: number, center: Center) {
+  if (previousProjection?.size === size && previousProjection.width === width && previousProjection.height === height
+      && previousProjection.center.latitude === center.latitude && previousProjection.center.longitude === center.longitude) {
     return previousProjection;
   }
+  const viewLongitude = center.longitude * rad;
+  const north = Math.sin(center.latitude * rad);
+  const forward = Math.cos(center.latitude * rad);
   const count = size * size;
   const offsets = new Uint32Array(count);
   const depth = new Float32Array(count);
@@ -58,7 +62,7 @@ function sphereProjection(size: number, width: number, height: number) {
       if (r2 > 1) continue;
       const z = Math.sqrt(1 - r2);
       const longitude = viewLongitude + Math.atan2(x, z * forward - y * north);
-      const latitude = Math.asin(y * forward + z * north);
+      const latitude = Math.asin(Math.min(1, Math.max(-1, y * forward + z * north)));
       const u = Math.floor(((longitude / turn + 1.5) % 1) * width);
       const v = Math.min(height - 1, Math.floor((.5 - latitude / Math.PI) * height));
       const pixel = row * size + col;
@@ -67,7 +71,7 @@ function sphereProjection(size: number, width: number, height: number) {
       limb[pixel] = Math.pow(1 - z, 3.6);
     }
   }
-  previousProjection = { size, width, height, offsets, depth, limb };
+  previousProjection = { center, viewLongitude, north, forward, size, width, height, offsets, depth, limb };
   return previousProjection;
 }
 
@@ -76,9 +80,10 @@ function smoothstep(low: number, high: number, value: number) {
   return weight * weight * (3 - 2 * weight);
 }
 
-export function drawEarth(date: Date, size: number, texture: Texture) {
+export function drawEarth(date: Date, size: number, texture: Texture, center: Center = northAmerica) {
   const result = new Uint8ClampedArray(size * size * 4);
-  const { offsets, depth, limb } = sphereProjection(size, texture.width, texture.height);
+  const { offsets, depth, limb, viewLongitude, north, forward } =
+    sphereProjection(size, texture.width, texture.height, center);
   const sun = subsolarPoint(date);
   const latitude = sun.latitude * rad;
   const delta = sun.longitude * rad - viewLongitude;

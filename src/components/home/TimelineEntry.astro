@@ -30,13 +30,16 @@ const kinds: Record<string, { label: string; path: string }> = {
 const kind = kinds[category] ?? { label: category, path: 'M8 2.5 13.5 8 8 13.5 2.5 8Z' };
 const title = entryTitle(entry);
 const image = entryImage(entry);
+const focus = entry.collection === 'seen' && entry.data.coordinates
+  ? { ...entry.data.coordinates, label: entry.data.location || title }
+  : undefined;
 const alt = entry.collection === 'seen' ? entry.data.alt : entry.collection === 'blog' ? entry.data.heroImageAlt : '';
 const external = entry.collection === 'links';
 const meta = external ? linkHost(entry.data.url) : entry.collection === 'seen'
   ? (entry.data.mediaType === 'screenshot' ? 'Screenshot' : 'Photo') : contentMeta(entry);
 const preview = entryDescription(entry);
 ---
-<li class:list={['time-entry', { 'time-lead': first, 'time-visual': entry.collection === 'seen' }]} data-simple-row data-category={category} data-href={entryHref(entry)} data-iso={date.toISOString()} data-date-only={calendarDay || undefined}>
+<li class:list={['time-entry', { 'time-lead': first, 'time-visual': entry.collection === 'seen' }]} data-simple-row data-earth-focus={JSON.stringify(focus)} data-category={category} data-href={entryHref(entry)} data-iso={date.toISOString()} data-date-only={calendarDay || undefined}>
   <time class="time-stamp" datetime={calendarDay || date.toISOString()} aria-label={`${updated ? 'Updated ' : ''}${month} ${Number(day)}, ${year}`}>
     <span>{month} {day}</span><span>{year}</span>
     <small class="time-earth-note">{calendarDay ? '' : earthTimeInChicago(date)}</small>

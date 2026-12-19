@@ -1,4 +1,4 @@
-import { chicagoTimeOnDay, earthCaption, earthDescription, earthTimeInChicago, publishSkyDate, type SkyTimeSource } from '../lib/sky-date';
+import { chicagoTimeOnDay, earthCaption, earthDescription, earthTimeInChicago, publishSkyDate, type EarthFocus, type SkyTimeSource } from '../lib/sky-date';
 
 const timeline = document.querySelector<HTMLElement>('[data-timeline]');
 
@@ -8,6 +8,7 @@ if (timeline) {
   const clock = document.querySelector<HTMLTimeElement>('[data-earth-clock]');
   let rows: HTMLElement[] = [];
   let current: HTMLElement | undefined;
+  let focus: EarthFocus | undefined;
   let frame = 0;
   let clockMinute = -1;
   let clockTimer: number | undefined;
@@ -22,9 +23,9 @@ if (timeline) {
     if (clock) {
       clock.dateTime = iso;
       clock.textContent = earthCaption(date, source);
-      clock.title = source === 'day' ? earthDescription(date, source) : date.toUTCString();
+      clock.title = source === 'day' ? earthDescription(date, source, focus?.label) : date.toUTCString();
     }
-    publishSkyDate({ iso, source });
+    publishSkyDate({ iso, source, focus });
   }
 
   function updateClock() {
@@ -75,6 +76,7 @@ if (timeline) {
     if (next !== current) {
       current?.removeAttribute('data-current');
       current = next;
+      focus = next?.dataset.earthFocus ? JSON.parse(next.dataset.earthFocus) : undefined;
       clockMinute = -1;
       next?.setAttribute('data-current', '');
       if (next && !next.dataset.dateOnly) {

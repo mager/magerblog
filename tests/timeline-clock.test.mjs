@@ -147,3 +147,17 @@ test('a search result can select a recorded midnight without scrolling', () => {
   assert.equal(t.events.at(-1).source, 'live');
   t.dom.window.close();
 });
+
+test('a photo keeps its location through clock updates and clears it on departure', () => {
+  const t = setup(1200, [180, 300]);
+  const focus = { latitude: 37.7864, longitude: -122.494, label: 'Lands End' };
+  t.rows[0].dataset.earthFocus = JSON.stringify(focus);
+  t.scroll(5);
+  assert.deepEqual({ ...t.events.at(-1).focus }, focus);
+  t.advance(60000);
+  t.timer().callback();
+  assert.deepEqual({ ...t.events.at(-1).focus }, focus);
+  t.scroll(125);
+  assert.equal(t.events.at(-1).focus, undefined);
+  t.dom.window.close();
+});
