@@ -5,9 +5,9 @@ export const entryImage = (entry: FeedEntry) => entry.collection === 'blog'
   ? entry.data.heroImage || entry.body?.match(/!\[[^\]]*\]\((https?:\/\/[^\s)]+)(?:\s+"[^"]*")?\)/)?.[1]
   : entry.collection === 'seen' ? entry.data.photo : undefined;
 
-export function entryDescription(entry: FeedEntry): string {
+export function entryDescription(entry: FeedEntry, includePhotoCaption = false): string {
   if ('description' in entry.data && entry.data.description) return entry.data.description;
-  if (entry.collection === 'seen') return entry.data.location || '';
+  if (entry.collection === 'seen' && !includePhotoCaption) return entry.data.location || '';
   const text = (entry.body || '').trim().split(/\n\s*\n/)[0]
     .replace(/!?\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/<[^>]*>/g, '').replace(/[*_`#]/g, '').replace(/\s+/g, ' ').trim();
   return text === entryTitle(entry) ? '' : text;

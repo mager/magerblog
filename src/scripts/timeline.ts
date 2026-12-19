@@ -25,6 +25,8 @@ if (timeline) {
       clock.textContent = earthCaption(date, source);
       clock.title = source === 'day' ? earthDescription(date, source, focus?.label) : date.toUTCString();
     }
+    const place = document.querySelector<HTMLElement>('[data-earth-place]');
+    if (place) place.textContent = focus?.label ?? (source === 'live' ? 'Earth · Live' : 'Earth · Archive');
     publishSkyDate({ iso, source, focus });
   }
 

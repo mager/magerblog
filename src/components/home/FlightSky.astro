@@ -22,6 +22,7 @@ const tints: Record<string, [number, string]> = {
 <style>
   .flight-sky {
     position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+    mask-image: linear-gradient(90deg, #0009, #0005 calc(50% - 490px), transparent calc(50% - 380px), transparent calc(50% + 380px), #0005 calc(50% + 490px), #0009);
     --flight-0: #adb9ff; --flight-1: #9989e5; --flight-2: #dbe5fe; --flight-3: #8cc9e6; --flight-4: #e3ae93;
     background: radial-gradient(ellipse at 74% 25%, rgb(75 62 136 / .15), transparent 50%);
   }
@@ -37,6 +38,9 @@ const tints: Record<string, [number, string]> = {
   :global(html[data-theme='light']) .flight-sky {
     --flight-0: #535d9c; --flight-1: #796597; --flight-2: #434d71; --flight-3: #477d90; --flight-4: #9a735e;
     background: radial-gradient(ellipse at 74% 25%, rgb(122 113 169 / .08), transparent 50%);
+  }
+  @media (max-width: 900px) {
+    .flight-sky { mask-image: linear-gradient(90deg, #0006, transparent 10%, transparent 90%, #0006); }
   }
   @media (max-width: 600px) {
     .flight-field { mask-image: linear-gradient(90deg, #000, #000a 10%, #0007 23%, #0007 67%, #000 99%); }

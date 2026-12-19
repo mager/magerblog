@@ -37,7 +37,7 @@ const alt = entry.collection === 'seen' ? entry.data.alt : entry.collection === 
 const external = entry.collection === 'links';
 const meta = external ? linkHost(entry.data.url) : entry.collection === 'seen'
   ? (entry.data.mediaType === 'screenshot' ? 'Screenshot' : 'Photo') : contentMeta(entry);
-const preview = entryDescription(entry);
+const preview = entryDescription(entry, true);
 ---
 <li class:list={['time-entry', { 'time-lead': first, 'time-visual': entry.collection === 'seen' }]} data-simple-row data-earth-focus={JSON.stringify(focus)} data-category={category} data-href={entryHref(entry)} data-iso={date.toISOString()} data-date-only={calendarDay || undefined}>
   <time class="time-stamp" datetime={calendarDay || date.toISOString()} aria-label={`${updated ? 'Updated ' : ''}${month} ${Number(day)}, ${year}`}>
@@ -51,6 +51,7 @@ const preview = entryDescription(entry);
     <div class="time-story-copy">
       <div class="time-kind">{kind.label}{updated && <span class="time-meta">Updated</span>}{meta && <span class="time-meta">{meta}</span>}</div>
       <h2><span class="simple-post-title">{title}</span>{external && <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-label="External link"><path d="M3 13 13 3M4 3h9v9" /></svg>}</h2>
+      {entry.collection === 'seen' && entry.data.location && <span class="time-location">{entry.data.location}</span>}
       {preview && <p class="time-preview">{preview}</p>}
       <span class="simple-search-snippet" hidden></span>
     </div>

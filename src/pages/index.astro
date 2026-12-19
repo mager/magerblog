@@ -18,9 +18,6 @@ const ogImage = entries.find(entry => entry.collection === 'blog' && entry.data.
   <body class="publication time-page site-list-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <FlightSky date={skyDate} />
-    <div class="earth-backdrop" aria-hidden="true">
-      <canvas data-earth-background></canvas>
-    </div>
     <Header homepage themeToggle>
       <div slot="after-wordmark" class="home-earth"><Earth date={skyDate} /></div>
     </Header>
