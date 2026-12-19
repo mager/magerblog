@@ -3,6 +3,19 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+test('Cello Spritz keeps all three citrus choices readable without scripts and local to this recipe', () => {
+  const doc = new JSDOM(read('dist/blog/2026-12-19-cello-spritz/index.html')).window.document;
+  assert(doc.querySelector('.recipe-photo img[alt]'));
+  assert.match(doc.querySelector('.recipe-photo figcaption').textContent, /Cefalù/);
+  const choices = doc.querySelectorAll('input[name="cello"]');
+  assert.deepEqual([...choices].map(input => input.value), ['limoncello', 'arancello', 'pompelmocello']);
+  for (const input of choices) assert(doc.querySelector('#ingredients').textContent.includes(input.value));
+  for (const id of ['ingredients', 'method']) {
+    assert.equal(doc.querySelector('#' + id).textContent.match(/2 oz/g)?.length, 3);
+  }
+  const ordinary = new JSDOM(read('dist/blog/2026-03-15-banana-bread/index.html')).window.document;
+  assert(!ordinary.querySelector('input[name="cello"]'));
+});
 test('published recipes have static ingredients and ordered steps, with no Cook Mode', () => {
   for (const slug of ['2026-10-03-apple-cinnamon-bread', '2026-03-15-banana-bread', '2026-08-07-cherry-tomato-pasta', '2025-12-13-broccoli-cheddar-soup']) {
     const source = read(`dist/blog/${slug}/index.html`);

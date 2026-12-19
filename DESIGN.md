@@ -221,3 +221,9 @@ Each category has its own introduction and color treatment while retaining the c
 The masthead uses a short Fraunces introduction with an italic second line and a separate factual recipe count. Category counts respect search and tag; tag counts respect search and category. Zero-result choices are disabled. Empty combinations omit category prose and offer Clear tag or Reset filters.
 
 Kitchen and recipe headers use an accessible pendant-light theme button without visible Light/Dark text. Their dark palette overrides shared tokens with forest-green paper (`#091b14`), lifted green surfaces (`#13291f`), green rules (`#344c3f`), and sage muted text (`#aebdb2`). Other publication themes stay unchanged. `docs/design/kitchen.md` records the category rules, typography, and visual behavior.
+
+### Cello Spritz
+
+Only the Cello Spritz recipe uses the Cefalù treatment in `src/styles/cello-spritz.css`. Cobalt blue (`#143e8b`) on glazed ivory (`#fffaf0`) echoes the yellow, green, and blue maiolica at the edges. Dark mode keeps the Kitchen forest background with pale blue links. The citrus radio buttons adapt the recipe while the photograph stays on the original lemon drink. Without scripts the ingredient list includes all three flavors.
+
+The desktop opening pairs a 68–96px Fraunces title and citrus menu with the full terrace image. The deck is 20–25px. Ingredients and method use 21px and 22px Source Serif with 36px step numbers and 32–44px headings. They stack at 980px. At 760px the opening also stacks, the title becomes 38–72px, prose and steps use 19px, and step numbers use 29px. Controls and captions use 14–16px. Related recipes use a 26px heading and 21px links.

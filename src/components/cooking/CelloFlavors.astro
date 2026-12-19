@@ -1,0 +1,59 @@
+---
+import '../../styles/cello-spritz.css';
+
+const fruit = [
+  { name: 'Lemon', cello: 'limoncello', rind: '#dfa21b', flesh: '#ffda43' },
+  { name: 'Orange', cello: 'arancello', rind: '#d76013', flesh: '#ff9d22' },
+  { name: 'Grapefruit', cello: 'pompelmocello', rind: '#ec932f', flesh: '#f46654' },
+];
+---
+<fieldset class="cello-flavors" hidden>
+  <legend>Choose your citrus</legend>
+  {fruit.map(({ name, cello, rind, flesh }, index) => (
+    <label>
+      <input type="radio" name="cello" value={cello} data-fruit={name.toLowerCase()} checked={index === 0} />
+      <svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true">
+        <circle cx="30" cy="30" r="28" fill="#fff7d9" stroke={rind} stroke-width="3" />
+        {Array.from({ length: 10 }, (_, n) => (
+          <g transform={`rotate(${n * 36 + 7 * index} 30 30)`}>
+            <path d="M29 26 23.7 9Q23 6.5 25.5 6.3Q30 5.3 34.5 6.3Q37 6.5 36.3 9L31 26Q30 29 29 26" fill={flesh} />
+            <path d={n % 2 ? 'M28 10l1 7m3-9-1 5' : 'M32 11l-1 6m-4-8 1 4'} stroke="#fff7d9" stroke-linecap="round" opacity=".75" />
+          </g>
+        ))}
+      </svg>
+      <span>{name}</span>
+    </label>
+  ))}
+</fieldset>
+
+<script>
+  const picker = document.querySelector<HTMLFieldSetElement>('.cello-flavors');
+  if (picker) {
+    const description = document.querySelector('.recipe-description')!;
+    const original = description.textContent;
+    const storageKey = 'cello-flavor';
+    const options = picker.querySelectorAll<HTMLInputElement>('input');
+    try {
+      const saved = Array.from(options).find(option => option.value === localStorage.getItem(storageKey));
+      if (saved) saved.checked = true;
+    } catch { /* A choice still works without storage. */ }
+
+    function chooseFlavor(changed: boolean) {
+      const selected = Array.from(options).find(option => option.checked)!;
+      description.textContent = original.replace('cello', selected.value);
+      for (const text of document.querySelectorAll('[data-cello-name], [data-cello-fruit]')) {
+        text.textContent = text.hasAttribute('data-cello-name') ? selected.value : selected.dataset.fruit!;
+        // The checked bottle and garnish belong to the previous flavor.
+        const check = text.closest('li')?.querySelector<HTMLInputElement>('.ingredient-check');
+        if (changed && check?.checked) check.click();
+      }
+      if (changed) {
+        try { localStorage.setItem(storageKey, selected.value); } catch { /* Session only. */ }
+      }
+    }
+
+    picker.addEventListener('change', () => chooseFlavor(true));
+    chooseFlavor(false);
+    picker.hidden = false;
+  }
+</script>

@@ -1,0 +1,11 @@
+---
+interface Props { direction: 'back' | 'down' | 'next'; illustrated: boolean; }
+const { direction, illustrated } = Astro.props;
+const angles = { back: 180, down: 90, next: -45 };
+const glyphs = { back: '←', down: '↓', next: '↗' };
+---
+{illustrated ? (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path transform={`rotate(${angles[direction]} 12 12)`} d="M3 12h18m-7-7 7 7-7 7" />
+  </svg>
+) : <span aria-hidden="true">{glyphs[direction]}</span>}

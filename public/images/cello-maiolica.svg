@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 160" width="80" height="160">
+  <defs>
+    <g id="corner">
+      <path fill="#143f86" d="M0 0h32C19 4 22 17 14 19 6 21 4 26 0 33Z"/>
+      <path fill="#4c95b2" d="M2 2h19C12 5 7 12 2 21Z"/>
+      <path fill="#f6be21" d="M2 2h10C8 4 5 7 2 12Z"/>
+      <path fill="#236959" d="M12 12c11 2 16 8 18 18-9-1-16-7-18-18Z"/>
+      <path d="m14 14 13 13" fill="none" stroke="#f7ddb1" stroke-width="1.2"/>
+      <path fill="#194f92" d="M39 34C31 27 25 18 30 9c3-5 7-5 10-9 4 5 9 4 11 10 3 9-3 18-12 24Z"/>
+      <path fill="#4b94bd" d="M40 30c-7-7-11-15-6-20l6-5 6 5c4 6 1 13-6 20Z"/>
+      <path fill="#fff5d8" d="M40 26c-2-5-6-10 0-16 6 6 2 12 0 16Z"/>
+      <circle fill="#e69217" cx="26" cy="13" r="2.4"/>
+    </g>
+    <g id="scroll">
+      <path fill="#235386" d="M0 0q12 1 18 8c-6 4-10 7-13 15Q1 15 0 0Z"/>
+      <path fill="#ef991b" d="M3 3q7 1 11 5l-8 8Z"/>
+      <path d="M41 0C39 10 24 14 17 21 5 32 9 40 16 41c8 1 9-8 4-9" fill="none" stroke="#193f83" stroke-width="4" stroke-linecap="round"/>
+      <path d="M6 35Q6 19 26 10M34 8q3-6 0-8" stroke="#64a9ac" stroke-width="2" fill="none"/>
+      <path fill="#23705e" d="M9 15C15 3 24 1 33 2 28 7 20 12 9 15Z"/>
+      <path fill="#f4ae13" d="M39 36C30 29 26 18 34 13q6-5 12 0c7 7 3 17-7 23Z"/>
+      <path fill="#ffda45" d="M39 33c-5-5-10-14-2-19 5-2 10 1 9 6q0 6-7 13Z"/>
+      <path d="M39 15q-3 7 0 14" stroke="#fff9d9" stroke-width="2" fill="none"/>
+      <path fill="#35879c" d="M32 32q-11-1-12-10 9 0 12 10Z"/>
+    </g>
+  </defs>
+  <path fill="#fff7e4" d="M0 0h80v160H0z"/>
+  <use href="#corner"/><use href="#corner" transform="rotate(90 40 40)"/><use href="#corner" transform="rotate(180 40 40)"/><use href="#corner" transform="rotate(270 40 40)"/>
+  <circle cx="40" cy="40" r="9" fill="#103d83"/><circle cx="40" cy="40" r="6.7" fill="#f8c020"/><circle cx="40" cy="40" r="2.8" fill="#cc6217"/>
+  <g transform="translate(0 80)">
+    <use href="#scroll"/><use href="#scroll" transform="rotate(90 40 40)"/><use href="#scroll" transform="rotate(180 40 40)"/><use href="#scroll" transform="rotate(270 40 40)"/>
+    <circle cx="40" cy="40" r="7" fill="#19427e"/><circle cx="40" cy="40" r="3" fill="#fff7e4"/>
+  </g>
+  <path stroke="#143f86" stroke-width="1.6" d="M0 0v160M80 0v160M0 80h80M0 0h80"/>
+</svg>

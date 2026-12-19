@@ -5,6 +5,8 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PhotoViewer from '../components/cooking/PhotoViewer.astro';
+import RecipeArrow from '../components/cooking/RecipeArrow.astro';
+import CelloFlavors from '../components/cooking/CelloFlavors.astro';
 import '../styles/recipe.css';
 import { prepareRecipe } from '../lib/recipe';
 import { recipeCategoryLabels } from '../lib/cooking';
@@ -17,6 +19,7 @@ const {
 } = Astro.props;
 
 const recipe = prepareRecipe(await Astro.slots.render('default'));
+const isCelloSpritz = postId === '2026-12-19-cello-spritz';
 const totalTime = (prepTime || 0) + (cookTime || 0);
 const formatDuration = (minutes: number) => {
   const hours = Math.floor(minutes / 60);
@@ -90,29 +93,30 @@ const nextPost = currentIndex > 0 ? foodPosts[currentIndex - 1] : null;
     <script type="application/ld+json" set:html={JSON.stringify(recipeSchema).replace(/</g, '\\u003c')} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c')} />
   </head>
-  <body class="publication recipe-page" data-category="food">
+  <body class:list={['publication recipe-page', { 'cello-spritz': isCelloSpritz }]} data-category="food">
     <a class="skip-link" href={recipe.hasIngredients ? '#ingredients' : '#recipe-content'}>Skip to recipe</a>
     <Header homepage themeToggle activeSection="/kitchen/" />
     <main id="recipe-content" class="recipe-main">
       <header class:list={['recipe-opening', { 'has-photo': !!heroImage }]}>
         <div class="recipe-heading">
-          <a class="recipe-back" href="/kitchen/">← All recipes</a>
+          <a class="recipe-back" href="/kitchen/">{isCelloSpritz ? <RecipeArrow direction="back" illustrated /> : "←"} All recipes</a>
           {draft && <p class="recipe-draft">Draft recipe</p>}
           <h1>{title}</h1>
           <p class="recipe-description">{description}</p>
+          {isCelloSpritz && <CelloFlavors />}
           <dl class="recipe-meta">
             {recipeYield && <div><dt>Makes</dt><dd>{recipeYield}</dd></div>}
             {prepTime && <div><dt>Prep</dt><dd>{formatDuration(prepTime)}</dd></div>}
             {cookTime !== undefined && cookTime > 0 && <div><dt>Cook</dt><dd>{formatDuration(cookTime)}</dd></div>}
-            {totalTime > 0 && <div><dt>Total</dt><dd>{formatDuration(totalTime)}</dd></div>}
+            {!isCelloSpritz && totalTime > 0 && <div><dt>Total</dt><dd>{formatDuration(totalTime)}</dd></div>}
           </dl>
         </div>
         {heroImage && <figure class="recipe-photo"><img src={heroImage} alt={heroImageAlt || `${title}, ready to serve`} width="800" height="600" loading="eager" fetchpriority="high" decoding="async" />{heroImageCaption && <figcaption>{heroImageCaption}</figcaption>}</figure>}
       </header>
       <nav class="recipe-jumps" aria-label="Recipe sections">
         <div>
-          {recipe.hasIngredients && <a href="#ingredients">Ingredients <span aria-hidden="true">↓</span></a>}
-          {recipe.hasMethod && <a href="#method">Method <span aria-hidden="true">↓</span></a>}
+          {recipe.hasIngredients && <a href="#ingredients">Ingredients <RecipeArrow direction="down" illustrated={isCelloSpritz} /></a>}
+          {recipe.hasMethod && <a href="#method">Method <RecipeArrow direction="down" illustrated={isCelloSpritz} /></a>}
           <button type="button" data-recipe-print hidden>Print</button>
         </div>
         {recipeCategories.length > 0 && <ul class="recipe-category-tags" aria-label="Recipe categories">
@@ -123,8 +127,8 @@ const nextPost = currentIndex > 0 ? foodPosts[currentIndex - 1] : null;
       {(prevPost || nextPost) && <nav class="recipe-navigation" aria-label="More recipes">
         <h2>Next time, try…</h2>
         <div>
-          {prevPost && <a href={`/blog/${prevPost.id}/`} rel="prev">{prevPost.data.title}<span aria-hidden="true">↗</span></a>}
-          {nextPost && <a href={`/blog/${nextPost.id}/`} rel="next">{nextPost.data.title}<span aria-hidden="true">↗</span></a>}
+          {prevPost && <a href={`/blog/${prevPost.id}/`} rel="prev">{prevPost.data.title}<RecipeArrow direction="next" illustrated={isCelloSpritz} /></a>}
+          {nextPost && <a href={`/blog/${nextPost.id}/`} rel="next">{nextPost.data.title}<RecipeArrow direction="next" illustrated={isCelloSpritz} /></a>}
         </div>
       </nav>}
 
