@@ -53,9 +53,7 @@ We want to open a little cello spritz bar in Chicago someday. I keep picturing t
 
 You could come in for a wedge of cheese to take home. If you decided to stay, we’d put it on a board and bring it out to your table on a patio lined with neatly clipped hedges and big pots of rosemary.
 
-We’d serve the lemon, orange, and grapefruit spritzes as a flight, with room on the menu for whatever citrus we’re trying next. My vote is Key lime cello.
-
-I’d hang this print behind the bar so you could order by pointing at a fruit.
+We’d serve the lemon, orange, and grapefruit spritzes as a flight. You can make a spritz with any citrus cello, so I’d hang this print behind the bar and let you order by pointing at a fruit.
 
 <figure class="citrus-illustration" id="citrus-of-sicily">
   <a href="https://www.notesfromtheroad.com/files/citrus-of-sicily-3000.webp"><img src="https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-19-cello-spritz/citrus-of-sicily.jpg" alt="Citrus of Sicily, a botanical chart with labeled drawings of Etna lemons, Tarocco blood oranges, bergamot, pomelo, and citrus blossoms." width="1057" height="1280" loading="lazy" decoding="async" /></a>
