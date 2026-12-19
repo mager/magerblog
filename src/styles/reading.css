@@ -126,6 +126,7 @@ html:not([data-theme="dark"]) .reading-page .reading-prose .astro-code, html:not
 .reading-hero figcaption a { color: var(--news-blue); text-decoration: underline; text-underline-offset: 3px; padding-block: 8px; }
 @media (max-width: 760px) {
   .hero-wide .reading-opening { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+  .hero-wide .reading-title { align-self: stretch; }
   .hero-wide .reading-summary { padding-bottom: 0; }
   .hero-wide .reading-heading h1 { margin-bottom: 0; }
   .hero-wide .reading-hero { margin: 0; }
