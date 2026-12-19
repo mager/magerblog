@@ -79,7 +79,7 @@
     transform: rotate(45deg);
   }
   .cello-spritz .recipe-meta dd { font-size: inherit; color: var(--news-blue); }
-  .cello-spritz .recipe-photo img { border-radius: 0; max-height: none; }
+  .cello-spritz .recipe-photo img { aspect-ratio: 1; border-radius: 0; max-height: none; }
   .cello-spritz .recipe-photo figcaption, .cello-spritz .citrus-tree figcaption {
     font: italic 16px/1.4 var(--news-serif);
     color: var(--news-muted);

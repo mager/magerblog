@@ -5,8 +5,11 @@ import { JSDOM } from 'jsdom';
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 test('Cello Spritz keeps all three citrus choices readable without scripts and local to this recipe', () => {
   const doc = new JSDOM(read('dist/blog/2026-12-19-cello-spritz/index.html')).window.document;
-  assert(doc.querySelector('.recipe-photo img[alt]'));
-  assert.match(doc.querySelector('.recipe-photo figcaption').textContent, /Cefalù/);
+  const photo = doc.querySelector('.recipe-photo img');
+  assert.match(photo.alt, /kitchen counter/);
+  assert.equal(doc.querySelector('meta[property="og:image"]').content, photo.src);
+  assert.equal(doc.querySelector('.recipe-photo figcaption'), null);
+  assert.match(doc.querySelector('.cooking-content').textContent, /Vincent[\s\S]*Pride Market[\s\S]*In Fine Spirits/);
   const choices = doc.querySelectorAll('input[name="cello"]');
   assert.deepEqual([...choices].map(input => input.value), ['limoncello', 'arancello', 'pompelmocello']);
   for (const input of choices) assert(doc.querySelector('#ingredients').textContent.includes(input.value));
