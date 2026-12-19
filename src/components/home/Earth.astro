@@ -59,6 +59,12 @@ const { date } = Astro.props;
     font-variant-numeric: tabular-nums;
   }
   figcaption span { color: var(--space-faint); margin-inline: 4px; }
+  @media (min-width: 761px) {
+    figcaption {
+      padding: 3px 10px; border-radius: 12px;
+      background: color-mix(in srgb, var(--space) 86%, transparent);
+    }
+  }
   @media (max-width: 760px) {
     .universe-earth { position: relative; width: 48px; height: 44px; gap: 0; }
     .earth-scene { width: 48px; height: 44px; }

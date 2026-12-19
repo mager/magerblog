@@ -29,7 +29,7 @@ const still = await sharp(pixels, { raw: { width: size, height: size, channels: 
     border: none; border-radius: 0; box-shadow: none; background: transparent;
   }
   .earth-globe canvas { position: absolute; inset: 0; }
-  .earth-globe[data-focused] { clip-path: circle(47.4%); }
+  .earth-globe[data-focused] { overflow: hidden; clip-path: circle(47.4%); }
   .earth-globe[data-focused] canvas { transform: scale(4); }
   .earth-globe[data-focused]::after {
     content: ""; position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%);

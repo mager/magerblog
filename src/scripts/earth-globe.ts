@@ -3,6 +3,8 @@ import { earthDescription, onSkyDate, type EarthFocus, type SkyTimeSource } from
 
 export function initEarthGlobe(globe: HTMLElement) {
   const canvas = globe.querySelector('canvas')!;
+  const background = document.querySelector<HTMLCanvasElement>('[data-earth-background]');
+  const backdrop = background?.getContext('2d');
   const still = globe.querySelector('img')!;
   const context = canvas.getContext('2d');
   if (!context) return;
@@ -22,9 +24,9 @@ export function initEarthGlobe(globe: HTMLElement) {
     if (!texture || !visible || document.hidden) return;
     const width = globe.clientWidth;
     if (!width) return;
-    // Keep enough detail in the cropped center of the small phone globe.
-    const resolution = focus ? 4 : Math.min(window.devicePixelRatio || 1, 2);
-    const size = Math.min(320, Math.ceil(width * resolution));
+    // The 1280px equirectangular map has about 407 samples across the
+    // projected diameter at the equator. Share one render across both canvases.
+    const size = 448;
     still.alt = earthDescription(date, source, focus?.label);
     if (canvas.width === size && lastInstant === date.valueOf() && paintedFocus === focus) return;
     paintedFocus = focus;
@@ -37,7 +39,16 @@ export function initEarthGlobe(globe: HTMLElement) {
       width: texture.width, height: texture.height, pixels: texture.data, lights,
     }, focus);
     globe.toggleAttribute('data-focused', !!focus);
-    context!.putImageData(new ImageData(pixels, size, size), 0, 0);
+    const image = new ImageData(pixels, size, size);
+    context!.putImageData(image, 0, 0);
+    if (background && backdrop) {
+      if (background.width !== size) {
+        background.width = size;
+        background.height = size;
+      }
+      backdrop.putImageData(image, 0, 0);
+      background.parentElement!.toggleAttribute('data-focused', !!focus);
+    }
     canvas.hidden = false;
     globe.setAttribute('data-painted', '');
   }

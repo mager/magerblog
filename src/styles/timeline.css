@@ -46,6 +46,26 @@ html[data-theme='light']:has(.time-page) { scrollbar-color: #9289a7 #e5e4ef; }
 .time-page .footer-shell { min-height: 42px; }
 .time-page .footer-credit, .time-page .footer-links a { color: var(--space-faint); }
 .time-page .time-shell { padding: 0; }
+.earth-backdrop {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+  mask-image: linear-gradient(100deg, #0003 14%, #0004 46%, #000 76%);
+}
+.earth-backdrop canvas {
+  position: absolute; left: 77%; top: 58%;
+  width: max(114vw, 128svh); height: auto; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: .68;
+}
+.earth-backdrop[data-focused] canvas { transform: translate(-50%, -50%) scale(2); }
+html[data-theme='light'] .earth-backdrop canvas { opacity: .36; }
+@media (max-width: 760px) {
+  .earth-backdrop { mask-image: linear-gradient(115deg, #0003 15%, #0006 75%, #0009); }
+  .earth-backdrop canvas { left: 68%; top: 61%; width: max(130vw, 109svh); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .earth-backdrop canvas { transition: transform 450ms ease-out; }
+}
+@media print { .earth-backdrop { display: none; } }
 .home-earth {
   position: absolute; top: calc(100% + 14px); right: 0;
   width: min(27%, 300px, 45svh); pointer-events: none;
