@@ -20,6 +20,8 @@ We stopped at Pride Market for Polar seltzer, then headed to [In Fine Spirits](h
 
 This is what I love about Andersonville. It was as easy to find house-made grapefruit liqueur as it was to find a can of seltzer. We bought everything within a two-block radius.
 
+Cello gets its flavor from the oils in the citrus peel. To [make your own](https://www.foodnetwork.com/recipes/giada-de-laurentiis/limoncello-recipe-1916618.html), peel off thin strips of zest, leaving the bitter white pith behind. Steep the zest in vodka for a few days, strain it out, then stir in cooled simple syrup and chill.
+
 We’re tasting all three today. Lemon first (very lemony), then orange, then grapefruit. I fill the same **¼-cup measure** three times for each glass. That gives me **2 oz each** of cello, Prosecco, and soda water.
 
 ## Ingredients
