@@ -18,12 +18,12 @@ Wrong number, no invitation, duplicate texts, accidental branch disclosure, and 
 
 ## 1. Simulate and record
 
-- [ ] Test the invitation gate, hidden state and clock in tests/night-shift.test.mjs. Confirm failure before implementation.
-- [ ] Implement runPair(decide) in scripts/night-shift/station.mjs and the isolated adapter in run.mjs. Verify with node --test tests/night-shift.test.mjs.
-- [ ] Save and audit three pairs under public/night-shift. Keep the first pair for audio regardless of outcome.
+- [x] Test the invitation gate, hidden state and clock in tests/night-shift.test.mjs. Confirm failure before implementation.
+- [x] Implement runPair(decide) in scripts/night-shift/station.mjs and the isolated adapter in run.mjs. Verify with node --test tests/night-shift.test.mjs.
+- [x] Save and audit three pairs under public/night-shift. Keep the first pair for audio regardless of outcome.
 
 ## 2. Produce the replay and story
 
-- [ ] Test both nights, transcripts, audio files, raw data and draft exclusions in tests/night-shift.integration.mjs. Check failure against the old draft.
-- [ ] Render condensed breaks and cues from the first pair. Add src/components/NightShift.astro and convert the existing post to MDX.
-- [ ] Run npm test and npm run test:build. Check playback, seeking, switching nights, mobile layout and script-free transcripts before pushing the draft.
+- [x] Test both nights, transcripts, audio files, raw data and draft exclusions in tests/night-shift.integration.mjs. Check failure against the old draft.
+- [x] Render condensed breaks and cues from the first pair. Add src/components/NightShift.astro and convert the existing post to MDX.
+- [x] Run npm test and npm run test:build. Check playback, seeking, switching nights, mobile layout and script-free transcripts before pushing the draft.

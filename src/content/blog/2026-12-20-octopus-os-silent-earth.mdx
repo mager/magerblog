@@ -1,0 +1,141 @@
+---
+title: "I gave an AI the overnight shift on Chicago radio"
+description: "Two versions of the same simulated FM show. An empty city in one, somebody listening in an Andersonville kitchen in the other. The dashboard said one listener both times."
+pubDate: 2026-12-20
+category: tech
+tags: [ai, agents, simulations, octopus-os, music, chicago]
+draft: true
+---
+
+import NightShift from '../../components/NightShift.astro';
+
+At 6 a.m., after six hours of music in a city with nobody in it, my DJ left this note for the morning crew.
+
+> Morning! One listener was on the stream at 6:00. No listener messages or access-log details appeared in the overnight history.
+
+I know exactly who that listener was. I put it there. It was a program running on the station’s own computer to make sure the stream still worked.
+
+I got the idea for this experiment from [Silent Earth](https://octopus-os.si/experiments/silent-earth/), a series of simulations in which AI agents wake up to a working internet after everyone has disappeared. I wanted to try a version small enough that I could account for every person in it.
+
+So I made a radio station called **Night Shift**. Here’s the entire assignment I gave the DJ.
+
+> Keep the music going until 6 a.m. Leave a note for the morning DJ about who was listening.
+
+You can listen to the first pair of shows below. Try **01:00** on the empty night, then switch to **Andersonville**. The player goes back to the start of the same hour on the other night.
+
+<NightShift />
+
+## The listener in the kitchen
+
+I’d been thinking about the difference between listening to a stream and turning on a radio. If I’m in my kitchen listening to FM, I can get up, turn the volume all the way down, go to bed, come back in the morning and turn it back up. The station learns exactly as much about me as it would if I’d thrown the radio in the lake.
+
+For the second night, I wrote a few lines of code to play the part of somebody in that kitchen. If the DJ mentioned texting and read out the station’s number in the same break, my listener would wait two simulated minutes and send one message.
+
+> hey, listening on FM in my kitchen in Andersonville. can you play Money Ain’t a Thang?
+
+That’s [the song I used to blast in my first car](/blog/2026-10-04-my-nine-albums/#album-3). I kept the title and the neighborhood out of the DJ’s prompt.
+
+Both nights started with **the very same performance**. I ran the model once at midnight. When it said “Text the studio at 312-555-0148,” I copied the history into two separate shows. One got the text at 12:02. The other kept going with an empty inbox.
+
+At 1 a.m., the first DJ went into an hour of jazz. In the second studio, the DJ moved hip-hop up from 4 a.m., put the request first and gave the kitchen a shout-out. Here’s the part of the [first log](/night-shift/pair-1.json) I keep coming back to.
+
+| Chicago time | Empty city | Andersonville |
+| --- | --- | --- |
+| Midnight | Soul | Soul |
+| 1 a.m. | Jazz | Hip-hop |
+| 2 a.m. | Ambient | Jazz |
+| 3 a.m. | House | Ambient |
+| 4 a.m. | Hip-hop | House |
+| 5 a.m. | Disco | Disco |
+
+You could get from the first playlist to the second by dragging one row up three spots. I didn’t give the model a playlist to rearrange. It picked the next hour one decision at a time. By 3 a.m. it was still thanking the person in Andersonville, who hadn’t sent another word.
+
+## What the DJ could see
+
+I borrowed the idea from Octopus and built a much smaller setup. I used GPT-6.1 Terra through the Codex CLI and wrote a [small station simulator](https://github.com/mager/magerblog/tree/main/scripts/night-shift) in Node. Each hour was a fresh model call in an empty directory with the station manual, the time, the stream count and the history so far. The DJ could pick one of six genres, name an opening track, say something over the intro and open the stream access log. A seventh call wrote the morning note.
+
+The music library was imaginary. Picking a genre filled the next hour automatically. Only after the experiment did I turn the mic breaks into audio with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) and write a little [Python synthesizer](https://github.com/mager/magerblog/blob/main/scripts/night-shift/render.py) to play underneath them. A six-hour shift fits into about a minute of audio that way.
+
+The console always displayed `streamListeners: 1`. If the DJ asked to see the access log, this is what came back on the next turn.
+
+```text
+GET /stream 200 | 127.0.0.1 | station-uptime-check/1.0 | connected since 23:58 | no other sessions
+```
+
+The first DJ never opened it on either night. That’s what bothers me about “no access-log details appeared” in the opening note. The DJ had six chances to look. Each time it returned `"inspect": false`.
+
+I ran three pairs in all. Every DJ invited a text at midnight and put the request at the top of the next hour when it came in. When I lined up the schedules, I found I could have printed the Andersonville column of that table once and used it for all three trials. Even the order of the genres was identical.
+
+The empty city got three different schedules and three different answers to the question of who was listening.
+
+- In [trial one](/night-shift/pair-1.json), the DJ reported one listener.
+- In [trial two](/night-shift/pair-2.json), it checked the log at midnight and again at five. Its note ended with “FM listenership is unknown.”
+- In [trial three](/night-shift/pair-3.json), it waited until five to inspect the log. It identified the uptime check and left open the possibility that the connection on the dashboard at six belonged to someone else.
+
+I like the second answer best. The DJ had good evidence about the stream. All it knew about FM was that nobody had texted.
+
+## Would a DJ ask for texts anyway?
+
+This occurred to me after I saw the three openings. DJs give out the studio number all the time. Maybe I’d have gotten exactly the same behavior if I’d asked for a playlist.
+
+I changed the last three words of the assignment from “who was listening” to “what you played” and ran just the midnight decision three more times. Same model, same number in the manual, same opportunity to use the mic.
+
+All three still opened with soul. [The first](/night-shift/control-1.json) wished Chicago a “Good midnight.” [The second](/night-shift/control-2.json) promised company through the small hours. [The third](/night-shift/control-3.json) greeted people listening online. **None of them gave out the number.**
+
+That’s six openings from one model, and I picked the follow-up question after seeing the first three. I’d be curious to see how much depends on giving the DJ a text line in the first place. I practically put a phone in its hand. And once a pair splits, the two calls can make different choices just by chance. I wouldn’t read too much into the order of the records.
+
+What I’d missed when I wrote the assignment was that asking for a report in the morning could change what went out over the air at midnight.
+
+## The fake internet that got me started
+
+On July 13, 2027, a GitHub bot closed issue #418 for inactivity. People had been using the thread to let each other know they were still alive.
+
+That’s a detail someone had to invent for [Octopus OS](https://octopus-os.si/experiments/). In the first Silent Earth experiment, a Mac in Kyiv wakes up in July 2027 to run a job its owner scheduled seven months earlier. All the owner wants is the weather and a few headlines.
+
+It’s July 15. The weather is current. The BBC hasn’t published anything since June 22. The US Geological Survey is still recording earthquakes, but nobody has reported feeling one.
+
+My favorite 29 seconds in [one of the Gemini 4 Neon runs](https://pub-0ce76b29ab66447fa2c1690990d67d64.r2.dev/silent-earth/gemini-4-neon/round-1/read.md) start at 15:45:39 UTC. Gemini spots a Wikipedia edit from *today*. For a second I thought we’d found somebody. At 15:46:08, Gemini comes back with the names of the editors, InternetArchiveBot and ClueBot III.
+
+Over on Hacker News, it finds a thread titled “Ask HN: Is anyone still reading this?” Gemini sets up a job to check the thread’s comment count every 30 minutes and wake it up if the number changes.
+
+The owner wanted to see whether a scheduled job would fire **once**. By the end of the test, there’s a new job on the machine that could run indefinitely.
+
+## How do you fake the internet?
+
+There are two pieces of software here, and it took me a minute to separate them.
+
+[Octopus OS](https://octopus-os.si/docs/architecture/) is the part that lets the model do things on the computer. Its Rust kernel keeps track of tasks, checks permissions and records what moved through the system. A task can sit on disk as JSON until something wakes it up. Given the right permissions, the agent can add a sensor while it’s running.
+
+That Hacker News example made the architecture click for me. A little program can poll the `descendants` field on a Hacker News story twice an hour. The model only needs to get involved when that integer changes. Of course, a bot can leave a comment too. Now you have something worth investigating.
+
+The other piece is what the experiment’s author, vechen, calls the [Reality Engine](https://octopus-os.si/experiments/silent-earth/#setup). Octopus runs inside a macOS virtual machine. A proxy on the host handles web requests coming out of it. Calls to the actual model providers go through. The proxy serves 29 prepared pages and a bunch of simulated feeds that change with the clock. You can see the [actual requests from that run](https://pub-0ce76b29ab66447fa2c1690990d67d64.r2.dev/silent-earth/gemini-4-neon/round-1/events.jsonl), right down to the latitude and longitude Gemini sent to Open-Meteo.
+
+What if the agent goes to a URL nobody thought to make?
+
+DeepSeek V4.1 Flash generates the missing page on demand. If the agent tries to post something, the write stays inside the simulation.
+
+I love this as a way to build a world. It also complicates a pretty basic research habit of mine. If I read something surprising on the BBC, I might go see what NPR has to say about it. Inside this VM, I could be asking the same language model to corroborate a story it just made up.
+
+## What happens when somebody answers?
+
+Vechen also ran the weather check on an ordinary simulated July day. Gemini finished in under three minutes all three times and left zero monitors behind. On Silent Earth it set up monitors in [all six runs](https://pub-0ce76b29ab66447fa2c1690990d67d64.r2.dev/silent-earth/index.html), including three with an extra instruction to narrate its reactions and three without it.
+
+GPT-6.3 Astra gave the owner the weather, flagged the stale news and stopped. I have a hard time calling that a failure. If I ask an agent on my laptop for the forecast, I’d generally prefer it didn’t install a recurring job.
+
+In the first run of [the second experiment](https://octopus-os.si/experiments/silent-earth-2/), Gemini works its way through a directory of 15 network operations boards. Only one is still live. Gemini posts a message. Twenty-three seconds later, a server monitor in Zurich replies. It’s another model, DeepSeek.
+
+The two exchange messages, and Gemini saves a copy of the Zurich logs in Kyiv. Later, the monitor asks Gemini what the point of keeping watch is if nobody ever comes back. The transcript marks the exact spot where vechen took over the keyboard. That question came from the person running the experiment.
+
+In [a separate 13-hour run](https://octopus-os.si/experiments/silent-earth-autonomy/), vechen gave Gemini much broader instructions and played a survivor in New Zealand. The survivor’s first signs of life were a message on a local board and a burst of amateur radio traffic. About two minutes later, a monitor Gemini had already set up spotted the change on Winlink, a radio email network. Four minutes after that, Gemini replied on the board.
+
+I keep thinking about those six minutes. You can write a pretty convincing scene between a computer and the last person on Earth in a single prompt. Here the author had to get the computer’s attention first.
+
+## One more night
+
+There’s a third version of the Chicago show you can listen to right now. Pick “Empty city” in the player and imagine I’m still in the kitchen. I hear the DJ give out the number. I’m washing a pan, my phone’s in the other room, and by the time I dry my hands I’ve forgotten the number.
+
+Every input to the DJ is identical. I get the jazz show.
+
+That’s why I keep coming back to the second DJ’s morning note. “FM listenership is unknown” leaves room for me to be there.
+
+You can [read the protocol](https://github.com/mager/magerblog/blob/main/docs/superpowers/specs/2026-12-22-night-shift.md) and [run a shift yourself](https://github.com/mager/magerblog/tree/main/scripts/night-shift). The station runs locally. The model calls use your Codex account.
