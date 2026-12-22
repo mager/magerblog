@@ -1,0 +1,60 @@
+---
+interface Props { title: string }
+const { title } = Astro.props;
+const parts = title.match(/^(.*) (Valledolmo), (Sicily)$/);
+const art = 'https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2023-10-10-valledolmo';
+---
+<div class="valledolmo-poster">
+  <picture>
+    <source media="(max-width: 680px)" srcset={`${art}/belvedere-portrait.webp`} width="1122" height="1402" />
+    <img src={`${art}/belvedere.webp`} width="1839" height="855" alt="" fetchpriority="high" />
+  </picture>
+  <h1>{parts ? <><span>{parts[1]}</span>{' '}{parts[2]}<span class="sr-only">,</span>{' '}<em>{parts[3]}</em></> : title}</h1>
+</div>
+<style>
+  .valledolmo-poster { position: relative; background: #0642aa; }
+  picture, img { display: block; width: 100%; height: auto; border-radius: 0; }
+  h1 {
+    position: absolute;
+    top: 30%;
+    left: 43%;
+    transform: translate(-50%, -50%) rotate(-4deg);
+    margin: 0;
+    text-align: center;
+    font: 820 8.6vw/.99 var(--news-display);
+    letter-spacing: -.025em;
+    color: #fff6d8;
+    text-shadow: .018em .032em #09285e;
+  }
+  h1 > span:first-child {
+    display: block;
+    font: 700 .185em/1.4 var(--news-ui);
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    padding-left: .24em;
+    margin-bottom: .35em;
+  }
+  em {
+    display: block;
+    font-size: .79em;
+    font-weight: 580;
+    letter-spacing: -.035em;
+    color: #ffdf52;
+  }
+  .valledolmo-poster::after {
+    content: '';
+    display: block;
+    height: clamp(26px, 2.7vw, 48px);
+    background: #fff5d9 url('/images/life/valledolmo-tile.svg') center / auto 100% repeat-x;
+    border-block: 3px solid #103e8a;
+  }
+  @media (max-width: 680px) {
+    h1 { font-size: 15.8vw; top: 39%; left: 50%; }
+    h1 > span:first-child { font-size: max(.2em, 11px); }
+  }
+  @media print {
+    picture, .valledolmo-poster::after { display: none; }
+    h1 { position: static; color: #000; font-size: 32pt; transform: none; text-shadow: none; }
+    em { color: inherit; }
+  }
+</style>

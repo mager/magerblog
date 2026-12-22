@@ -7,10 +7,13 @@ import { querySelectorAll } from 'ultrahtml/selector';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ValledolmoPoster from '../components/life/ValledolmoPoster.astro';
+import PhotoViewer from '../components/cooking/PhotoViewer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { getLifeTheme } from '../lib/life-themes';
 import '../styles/reading.css';
 import '../styles/life-story.css';
+import '../styles/valledolmo.css';
 
 type Props = CollectionEntry<'blog'>['data'] & { postId: string };
 const { title, description, pubDate, updatedDate, heroImage, heroImageAlt, tags, postId, locale, translationKey, draft } = Astro.props;
@@ -28,7 +31,11 @@ const currentIndex = lifePosts.findIndex(post => post.id === navigationId);
 const previous = currentIndex >= 0 && currentIndex < lifePosts.length - 1 ? lifePosts[currentIndex + 1] : null;
 const next = currentIndex > 0 ? lifePosts[currentIndex - 1] : null;
 const theme = getLifeTheme(postId);
+const sicily = theme.id === 'valledolmo';
 const garden = theme.id === 'first-growing-season';
+// These two stories use legacy Google Photos exports with dimensions in the URL.
+const exportSize = (src?: string) => src?.match(/=w(\d+)-h(\d+)-/);
+const heroSize = sicily || garden ? exportSize(heroImage) : undefined;
 const titleParts = garden && title.match(/^(.+:) (.+)$/);
 // Keep the opening photo first in the network queue on photo-heavy stories.
 const content = parse(await Astro.slots.render('default'));
@@ -36,9 +43,15 @@ for (const image of querySelectorAll(content, 'img')) {
   if (image.type !== ELEMENT_NODE) continue;
   image.attributes.loading ??= 'lazy';
   image.attributes.decoding ??= 'async';
+  const { src } = image.attributes;
+  const size = sicily && exportSize(src);
+  if (size) {
+    image.attributes.width = size[1];
+    image.attributes.height = size[2];
+    if (Number(size[2]) > Number(size[1])) image.attributes['data-portrait'] = '';
+  }
   // These legacy public JPEGs bypass Astro's image pipeline. Reserve their
   // oriented dimensions so lazy loading doesn't fetch the whole album at once.
-  const { src } = image.attributes;
   const photo = garden && src?.match(/^\/images\/blog\/2022-11-11-gardening-year-1\/(\d+(?:-\d+)?)\.jpeg$/);
   if (photo) {
     const { autoOrient } = await sharp(`public${src}`).metadata();
@@ -59,11 +72,12 @@ const themeStyle = `--story-accent-light:${theme.accent};--story-accent-dark:${t
     <Header homepage themeToggle activeSection="/life/" />
     <main id="main-content" class="story-main">
       <article>
+        {sicily && <ValledolmoPoster title={title} />}
         <header class:list={['story-opening', { 'has-image': Boolean(heroImage) }]}>
           <div class="story-title-block">
             <div class="story-eyebrow"><a href="/life/">Life</a><span aria-hidden="true">/</span><span>{theme.label}</span></div>
             {draft && <p class="story-draft">Draft</p>}
-            <h1>{titleParts ? <>{titleParts[1]}{' '}<em>{titleParts[2]}</em></> : title}</h1>
+            {!sicily && <h1>{titleParts ? <>{titleParts[1]}{' '}<em>{titleParts[2]}</em></> : title}</h1>}
             {description !== title && <p class="story-description">{description}</p>}
             <div class="story-meta">
               <FormattedDate date={pubDate} />
@@ -78,7 +92,8 @@ const themeStyle = `--story-accent-light:${theme.accent};--story-accent-dark:${t
           </div>
           {heroImage && (
             <figure class="story-image">
-              <img src={heroImage} alt={heroImageAlt ?? ''} width={garden ? 2376 : 1200} height={garden ? 1714 : 900} loading="eager" decoding="async" fetchpriority="high" />
+              <img src={heroImage} alt={heroImageAlt ?? ''} width={heroSize?.[1] ?? 1200} height={heroSize?.[2] ?? 900}
+                loading={sicily ? 'lazy' : 'eager'} decoding="async" fetchpriority={sicily ? 'auto' : 'high'} />
             </figure>
           )}
         </header>
@@ -98,6 +113,7 @@ const themeStyle = `--story-accent-light:${theme.accent};--story-accent-dark:${t
         )}
       </article>
     </main>
+    {sicily && <PhotoViewer label="Valledolmo photo viewer" selector=".story-image img, .story-prose img" />}
     <Footer homepage />
   </body>
 </html>

@@ -109,12 +109,12 @@ const garden = direction({
 const sicily = direction({
   id: 'valledolmo',
   kind: 'travel',
-  label: 'Valledolmo · Sicily',
-  accent: 'oklch(43% 0.13 43)',
-  accentDark: 'oklch(78% 0.12 48)',
-  paper: 'oklch(96% 0.024 65)',
+  label: 'Sicily · Italy',
+  accent: '#12459b',
+  accentDark: '#98c9ff',
+  paper: '#fff8e8',
   display: 'serif',
-  scene: 'A traveller reads family records at a cafe table against sun-warmed Sicilian stone.',
+  scene: 'A travel poster looks down a steep street toward the wheat fields, framed by lemons and the painted tiles of Valledolmo.',
 });
 
 const japanese = direction({

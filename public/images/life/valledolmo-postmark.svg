@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 120" fill="none" stroke="#ad3b20" stroke-width="2">
+  <defs>
+    <path id="top" d="M93 64a47 47 0 0 1 94 0"/>
+    <path id="base" d="M89 56a51 51 0 0 0 102 0"/>
+    <path id="wave" d="M2 39q16-8 36 0t44 0"/>
+  </defs>
+  <use href="#wave"/><use href="#wave" y="12"/><use href="#wave" y="24"/><use href="#wave" y="36"/>
+  <circle cx="140" cy="60" r="57"/><circle cx="140" cy="60" r="38" stroke-width="1.4"/>
+  <g font-family="Georgia, serif" font-size="14" font-weight="bold" text-anchor="middle" stroke="none" fill="#ad3b20">
+    <text letter-spacing="2"><textPath href="#top" startOffset="50%">VALLEDOLMO</textPath></text>
+    <text letter-spacing="4"><textPath href="#base" startOffset="50%">SICILIA</textPath></text>
+  </g>
+  <path d="M110 50L123 47L132 48L144 46L151 47L169 41L163 50L158 62L160 73L158 82L152 80L144 74L136 73L127 65L112 59Z" fill="#ad3b20" stroke-linejoin="round"/>
+  <circle cx="138" cy="55" r="3.5" fill="#fff7df" stroke="none"/>
+</svg>

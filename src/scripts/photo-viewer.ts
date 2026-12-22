@@ -34,7 +34,8 @@ class RecipePhotoViewer extends HTMLElement {
       original.hidden = false;
     }, { signal });
 
-    document.querySelectorAll<HTMLImageElement>('.recipe-photo img, .cooking-content img').forEach(photo => {
+    const selector = this.dataset.selector ?? '.recipe-photo img, .cooking-content img';
+    document.querySelectorAll<HTMLImageElement>(selector).forEach(photo => {
       if (!photo.getAttribute('src') || photo.closest('a, button')) return;
       const trigger = document.createElement('a');
       trigger.className = 'photo-trigger';

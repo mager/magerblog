@@ -114,3 +114,23 @@ test('the garden journal keeps its opening and all 36 photographs accessible in 
     assert(photo.srcset.endsWith('/album/' + photo.src.split('/').pop().replace('.jpeg', '.webp')));
   }
 });
+
+test('Valledolmo pairs the illustrated cover with the original street view and the full photo diary', () => {
+  const slug = '2023-10-10-valledolmo';
+  const document = page(slug);
+  const source = read(`src/content/blog/${slug}.md`);
+  assert.equal(document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim(), 'My visit to Valledolmo, Sicily');
+  assert(document.querySelector('dialog[aria-label="Valledolmo photo viewer"]'));
+  const poster = document.querySelector('.valledolmo-poster picture');
+  assert(poster?.querySelector('source[media]'));
+  assert.equal(poster.querySelector('img').alt, '');
+  const photos = [...document.querySelectorAll('.story-image img, .story-prose img')];
+  assert.deepEqual(photos.map(photo => photo.src), [...source.matchAll(/https:\/\/lh3\.googleusercontent\.com\/[^")]+/g)].map(match => match[0]));
+  assert.equal(new Set(photos.map(photo => photo.src)).size, 18);
+  for (const photo of photos) {
+    assert(photo.alt.trim() && photo.width && photo.height, photo.src);
+    assert.equal(photo.getAttribute('loading'), 'lazy');
+  }
+  assert(document.querySelector('.story-prose a[href^="https://photos.app.goo.gl/"]'));
+  assert(!page('2026-06-08-japan-top-10-favorites').querySelector('.valledolmo-poster'));
+});
