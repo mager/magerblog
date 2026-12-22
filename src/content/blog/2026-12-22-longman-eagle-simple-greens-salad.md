@@ -2,9 +2,9 @@
 title: "Longman & Eagle’s Simple Greens Salad at Home"
 description: "Tender lettuce, a handful of herbs, and just enough shallot vinaigrette to make the leaves shine."
 pubDate: "2026-12-22"
-heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-22-longman-eagle-simple-greens-salad/longman-eagle-table.jpg"
-heroImageAlt: "An overhead view of dinner at Longman & Eagle, with a small bowl of red and green lettuce beside the roast chicken."
-heroImageCaption: "Dinner at Longman & Eagle in Logan Square. Photo by Tim McCoy via DoorDash."
+heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-22-longman-eagle-simple-greens-salad/greens-and-burger.jpg"
+heroImageAlt: "Lightly dressed green and red lettuce with minced shallot and herbs beside a cheeseburger on a sesame bun."
+heroImageCaption: "AI-generated illustration inspired by photos of Longman & Eagle by Alexandra Chmara and Joanna Villacorta Griffin."
 category: "food"
 subcategory: "seasoning"
 recipeCategories: ["seasoning", "side"]
