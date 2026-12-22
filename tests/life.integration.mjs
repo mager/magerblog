@@ -97,3 +97,20 @@ test('draft Life posts have noindex previews and are absent from discovery', () 
     }
   }
 });
+
+test('the garden journal keeps its opening and all 36 photographs accessible in reading order', () => {
+  const slug = '2022-11-11-gardening-year-1';
+  const document = page(slug);
+  assert.equal(document.querySelector('h1').textContent.trim(), 'Gardening: Year 1');
+  assert(document.querySelector('.story-image img').alt.trim());
+  const photos = [...document.querySelectorAll('.story-prose img')];
+  const sources = [...read(`src/content/blog/${slug}.md`).matchAll(/!\[.*?\]\((.*?)\)/g)];
+  assert.equal(photos.length, 36);
+  assert.deepEqual(photos.map(photo => photo.src), sources.map(match => match[1]));
+  for (const photo of photos) {
+    assert(photo.alt.trim(), photo.src);
+    assert.equal(photo.getAttribute('loading'), 'lazy');
+    assert(photo.width && photo.height, photo.src);
+    assert(photo.srcset.endsWith('/album/' + photo.src.split('/').pop().replace('.jpeg', '.webp')));
+  }
+});

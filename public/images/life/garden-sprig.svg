@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 38" fill="none">
+  <g id="vine">
+    <path d="M81 20C56 34 40 4 17 17 5 24 2 11 10 10c5-1 6 6 2 6" stroke="#799043" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M51 19Q34 16 32 3q13 2 19 16M36 14Q26 28 14 25q6-11 22-11M68 24Q56 37 42 30q10-9 26-6" fill="#78913e"/>
+    <path d="M68 24Q57 18 57 9q11 2 11 15M28 14Q19 12 18 5q9 2 10 9" fill="#a3ad42"/>
+  </g>
+  <use href="#vine" transform="translate(164) scale(-1 1)"/>
+  <g fill="#ed785d" transform="translate(82 19)">
+    <ellipse id="petal" cy="-8" rx="4.6" ry="8"/>
+    <use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/>
+    <use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/>
+    <use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/>
+    <use href="#petal" transform="rotate(315)"/>
+    <circle r="5.2" fill="#a74e20"/><circle r="3.8" fill="#ffcb48"/>
+  </g>
+</svg>

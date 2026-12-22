@@ -98,12 +98,12 @@ const atHome = direction({
 const garden = direction({
   id: 'first-growing-season',
   kind: 'garden',
-  label: 'Chicago · First growing season',
-  accent: 'oklch(41% 0.09 120)',
-  accentDark: 'oklch(81% 0.12 115)',
-  paper: 'oklch(96% 0.026 105)',
+  label: 'Chicago',
+  accent: '#205737',
+  accentDark: '#b7da85',
+  paper: '#f7f8eb',
   display: 'serif',
-  scene: 'A first-time gardener compares plant photographs beside terracotta planters in late afternoon sunlight.',
+  scene: 'A garden journal on pale green paper with a painted cover of grapevines, cosmos and nasturtiums.',
 });
 
 const sicily = direction({

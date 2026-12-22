@@ -70,13 +70,6 @@ html[data-theme="dark"] .life-story {
 [data-story-kind="sports"] .story-image img { max-height: 520px; width: auto; margin-inline: auto; }
 [data-story-kind="sports"] .story-prose h2 { font-family: var(--news-ui); letter-spacing: -.04em; }
 
-/* Garden: botanical photography beside a generous colored field-note opening. */
-[data-story-kind="garden"] .story-opening { background: var(--story-tint); border: 0; padding: 36px; }
-[data-story-kind="garden"] .story-opening.has-image { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-[data-story-kind="garden"] .story-image { align-self: center; }
-[data-story-kind="garden"] .story-opening h1 { font-size: clamp(42px, 5vw, 68px); color: var(--story-accent); }
-[data-story-kind="garden"] .story-prose h2 { color: var(--story-accent); }
-
 /* Personal entries retain the close scale of a letter, with a small photo beside it. */
 [data-story-kind="journal"] .story-opening { max-width: 920px; margin-inline: auto; }
 [data-story-kind="journal"] .story-opening.has-image { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
@@ -100,7 +93,6 @@ html[data-theme="dark"] .life-story {
   .story-prose { grid-column: 1; }
   .story-margin { display: none; }
   [data-story-kind="sports"] .story-title-block { column-gap: 24px; grid-template-columns: 1.3fr 1fr; }
-  [data-story-kind="garden"] .story-opening { padding: 24px; }
 }
 @media (max-width: 680px) {
   .story-main { max-width: calc(100% - 36px); padding-top: 12px; padding-bottom: 44px; }
@@ -112,7 +104,6 @@ html[data-theme="dark"] .life-story {
   .life-story .story-description { font-size: 19px; margin-bottom: 20px; }
   .life-story .story-image { margin-top: 24px; }
   [data-story-kind="music"] .story-image { aspect-ratio: auto; padding: 10px; }
-  [data-story-kind="garden"] .story-opening { padding: 20px; margin-inline: -6px; }
   .life-story .story-prose { font-size: 19px; line-height: 1.7; }
   .story-prose h2 { font-size: 29px; }
   .story-navigation { margin-top: 44px; }
@@ -125,4 +116,134 @@ html[data-theme="dark"] .life-story {
   .story-reading { display: block; }
   .story-margin, .story-navigation, .story-tags, .story-languages { display: none; }
   .story-prose { font-size: 12pt; }
+}
+
+/* Gardening, Year 1. The portrait cover moves the vines above and below the type. */
+@media screen {
+  [data-story-theme="first-growing-season"] {
+    --news-paper: var(--story-paper);
+    --news-blue: var(--story-accent);
+    --garden-gutter: max(24px, (100% - 920px) / 2);
+    --garden-gap: clamp(32px, 4vw, 64px);
+
+    & .story-main { width: 100%; max-width: none; padding-top: 0; }
+    & .story-opening { padding: 0; margin: 0; border: none; }
+    & .story-title-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5% 29%;
+      min-height: min(45.5vw, 760px);
+      background: #082f17 url('https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2022-11-11-gardening-year-1/vineyard.webp') center / 100% 100% no-repeat;
+    }
+    & .story-eyebrow, & .story-meta {
+      justify-content: center;
+      color: #f4db91;
+      font: 600 clamp(11px, 1vw, 14px)/1.4 var(--news-ui);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 0;
+    }
+    & .story-eyebrow > span[aria-hidden] { color: #d7b659; }
+    & .story-eyebrow a:focus-visible { outline-color: #fff3ca; }
+    & .story-opening h1 {
+      margin: .1em 0 .24em;
+      color: #fff6d8;
+      font-size: min(7.55vw, 128px);
+      line-height: 1;
+      font-weight: 580;
+      letter-spacing: -.035em;
+    }
+    & h1 em {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .36em;
+      margin-top: .08em;
+      color: #ffcf76;
+      font-size: .72em;
+      font-weight: 430;
+      letter-spacing: -.045em;
+    }
+    & h1 em::before, & h1 em::after { content: ''; width: .9em; height: 1px; background: currentColor; }
+    & .story-description {
+      color: #fff8e2;
+      font-size: clamp(18px, 1.75vw, 28px);
+      line-height: 1.35;
+      text-wrap: balance;
+      max-width: 35ch;
+      margin-bottom: 1.1em;
+    }
+    & .story-meta { font-weight: 500; font-size: clamp(10px, .86vw, 13px); }
+
+    /* Float the original opening photograph alongside the first paragraph. */
+    & .story-image {
+      float: right;
+      width: min(33%, 315px);
+      margin: var(--garden-gap) var(--garden-gutter) 24px 40px;
+      transform: rotate(2deg);
+      background: var(--news-paper);
+      border: 1px solid var(--news-rule);
+      padding: 8px;
+      box-shadow: 0 4px 12px #142c1714;
+    }
+    & .story-reading { display: block; padding: var(--garden-gap) var(--garden-gutter) 0; }
+    & .story-margin { display: none; }
+    & .story-prose > p { max-width: 680px; margin-inline: auto; }
+    & .story-prose > p:first-child { max-width: none; font-size: 1.1em; line-height: 1.6; }
+    & .story-prose > p:first-child::first-letter {
+      float: left;
+      font: 560 3.85em/.85 var(--news-display);
+      color: var(--story-accent);
+      margin: .075em .08em 0 0;
+    }
+    & .story-prose h2 {
+      clear: both;
+      text-align: center;
+      margin: 0 auto .8em;
+      padding-top: .8em;
+      font-size: clamp(32px, 3.7vw, 50px);
+      font-weight: 550;
+      color: var(--story-accent);
+      text-wrap: balance;
+    }
+    & .story-prose h2::before {
+      content: '';
+      display: block;
+      width: 140px;
+      height: 34px;
+      margin: 0 auto 16px;
+      background: url('/images/life/garden-sprig.svg') center / contain no-repeat;
+    }
+    & .story-prose > p:has(> img) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      justify-items: center;
+      gap: clamp(8px, 1.2vw, 18px);
+      margin-block: 32px;
+    }
+    & .story-prose img { margin: 0; width: 100%; max-width: min(100%, 78svh * var(--photo-ratio, 1)); outline: 1px solid #68834f66; outline-offset: 4px; }
+    & .story-prose > p:has(> img + img) { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & .story-prose > p:has(> img:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    & .story-prose > p:has(> img + img) img { outline: none; }
+    & :is(.story-tags, .story-navigation) { max-width: min(920px, 100% - 48px); }
+
+    @media (max-width: 760px) {
+      --garden-gutter: 22px;
+      & .story-title-block {
+        background-image: url('https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2022-11-11-gardening-year-1/vineyard-portrait.webp');
+        padding: 26% 8% 24%;
+        min-height: 122vw;
+      }
+      & .story-opening h1 { font-size: 14vw; }
+      & .story-description { font-size: clamp(17px, 4.5vw, 24px); }
+      & .story-image { float: none; width: min(76%, 360px); margin: 32px auto 0; }
+      & .story-prose > p:first-child { font-size: 1em; }
+      & .story-prose > p:has(> img:nth-child(3):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      & .story-prose > p:has(> img:nth-child(3):last-child) img:last-child { grid-column: 1 / -1; }
+    }
+  }
 }

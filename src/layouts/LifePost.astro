@@ -1,4 +1,5 @@
 ---
+import sharp from 'sharp';
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import { parse, renderSync, ELEMENT_NODE } from 'ultrahtml';
@@ -26,15 +27,28 @@ const navigationId = currentLocale === 'en' ? postId : translation?.id ?? postId
 const currentIndex = lifePosts.findIndex(post => post.id === navigationId);
 const previous = currentIndex >= 0 && currentIndex < lifePosts.length - 1 ? lifePosts[currentIndex + 1] : null;
 const next = currentIndex > 0 ? lifePosts[currentIndex - 1] : null;
+const theme = getLifeTheme(postId);
+const garden = theme.id === 'first-growing-season';
+const titleParts = garden && title.match(/^(.+:) (.+)$/);
 // Keep the opening photo first in the network queue on photo-heavy stories.
 const content = parse(await Astro.slots.render('default'));
 for (const image of querySelectorAll(content, 'img')) {
   if (image.type !== ELEMENT_NODE) continue;
   image.attributes.loading ??= 'lazy';
   image.attributes.decoding ??= 'async';
+  // These legacy public JPEGs bypass Astro's image pipeline. Reserve their
+  // oriented dimensions so lazy loading doesn't fetch the whole album at once.
+  const { src } = image.attributes;
+  const photo = garden && src?.match(/^\/images\/blog\/2022-11-11-gardening-year-1\/(\d+(?:-\d+)?)\.jpeg$/);
+  if (photo) {
+    const { autoOrient } = await sharp(`public${src}`).metadata();
+    image.attributes.width = String(autoOrient.width);
+    image.attributes.height = String(autoOrient.height);
+    image.attributes.style = `--photo-ratio:${autoOrient.width / autoOrient.height}`;
+    image.attributes.srcset = `https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/${postId}/album/${photo[1]}.webp`;
+  }
 }
 const contentHtml = renderSync(content);
-const theme = getLifeTheme(postId);
 const themeStyle = `--story-accent-light:${theme.accent};--story-accent-dark:${theme.accentDark};--story-paper:${theme.paper ?? 'var(--news-paper)'};--story-image-position:${theme.heroPosition ?? 'center'};`;
 ---
 <!doctype html>
@@ -49,7 +63,7 @@ const themeStyle = `--story-accent-light:${theme.accent};--story-accent-dark:${t
           <div class="story-title-block">
             <div class="story-eyebrow"><a href="/life/">Life</a><span aria-hidden="true">/</span><span>{theme.label}</span></div>
             {draft && <p class="story-draft">Draft</p>}
-            <h1>{title}</h1>
+            <h1>{titleParts ? <>{titleParts[1]}{' '}<em>{titleParts[2]}</em></> : title}</h1>
             {description !== title && <p class="story-description">{description}</p>}
             <div class="story-meta">
               <FormattedDate date={pubDate} />
@@ -64,7 +78,7 @@ const themeStyle = `--story-accent-light:${theme.accent};--story-accent-dark:${t
           </div>
           {heroImage && (
             <figure class="story-image">
-              <img src={heroImage} alt={heroImageAlt ?? ''} width="1200" height="900" loading="eager" decoding="async" fetchpriority="high" />
+              <img src={heroImage} alt={heroImageAlt ?? ''} width={garden ? 2376 : 1200} height={garden ? 1714 : 900} loading="eager" decoding="async" fetchpriority="high" />
             </figure>
           )}
         </header>
