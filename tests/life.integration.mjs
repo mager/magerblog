@@ -127,7 +127,12 @@ test('Valledolmo pairs the illustrated cover with the original street view and t
   const photos = [...document.querySelectorAll('.story-image img, .story-prose img')];
   assert.deepEqual(photos.map(photo => photo.src), [...source.matchAll(/https:\/\/lh3\.googleusercontent\.com\/[^")]+/g)].map(match => match[0]));
   assert.equal(new Set(photos.map(photo => photo.src)).size, 18);
+  // Scrolling and opening the viewer must work without the legacy image host.
   for (const photo of photos) {
+    const id = new URL(photo.src).pathname.split('/').pop().slice(0, 16);
+    const asset = `https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/${slug}/album/${id}`;
+    assert.equal(photo.srcset, asset + '-inline.webp');
+    assert.equal(photo.dataset.fullSrc, asset + '-full.webp');
     assert(photo.alt.trim() && photo.width && photo.height, photo.src);
     assert.equal(photo.getAttribute('loading'), 'lazy');
   }

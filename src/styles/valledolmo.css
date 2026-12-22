@@ -88,6 +88,10 @@
       & > * { min-width: 0; flex: 1.333 1 0; }
       & > :is([data-portrait], :has([data-portrait])) { flex-grow: .75; }
     }
+    /* The tile is covered by the opaque photo as soon as it paints. */
+    & :is(.story-image, .story-prose) img {
+      background: var(--story-tint) url('/images/life/valledolmo-tile.svg') center / 90px auto no-repeat;
+    }
     & .photo-trigger { display: block; position: relative; cursor: zoom-in; width: 100%; }
     & .photo-trigger-hint {
       background: #062c63;
