@@ -1,0 +1,83 @@
+---
+title: "Can I name a star Tineris?"
+description: "I wanted to name a star after my wife. Here's how an AI agent and a Python script helped me find HD 73344 in Cancer, and where I could use some help."
+pubDate: 2026-12-22
+category: tech
+tags: [astronomy, stars, exoplanets, AI, agents, Python, Tineris]
+draft: false
+---
+
+import CancerChart from '../../components/CancerChart.astro';
+
+I started by asking an AI agent to help me find a planet. About halfway through the thought, I decided that sounded impossible and changed the assignment. Could we find a star without a proper name and name it after my wife?
+
+She's a Cancer, so I wanted to find one in that constellation. The word I have in mind is **Tineris**. It comes from a nickname I use for her. I'd love for her to Google it one day and find an official astronomy record that says who suggested the name and why.
+
+**Where things stand on December 22, 2026.** My first choice is [HD 73344](https://exoplanetarchive.ipac.caltech.edu/overview/HD%2073344%20b). I found no proper name for it in the International Astronomical Union (IAU) catalog. I haven't submitted or assigned a name. The IAU [has no new public campaign scheduled](https://exopla.net/star-names/nameexoworlds/), and the last one would have ruled out my idea.
+
+## How we searched Cancer
+
+I figured that with [hundreds of billions of stars in the Milky Way](https://science.nasa.gov/universe/glossary/), someone must have forgotten to name one. It turns out astronomers can get a lot done with a number.
+
+I kept the planet part of the original question. The IAU has run three public campaigns where people could propose names for stars and the planets orbiting them. That gave us a useful place to start.
+
+1. **Get the planet hosts.** We queried the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html). Its `pscomppars` table gave us 6,488 planet rows. Grouping them by `hostname` left 4,877 distinct host labels.
+2. **Find the ones in Cancer.** We passed each host's right ascension and declination, its coordinates on the sky, to [Astropy's `get_constellation()`](https://docs.astropy.org/en/stable/api/astropy.coordinates.get_constellation.html). It checks the boundaries of all 88 constellations. We got 106 results in Cancer.
+3. **Sort by brightness.** I wanted a star we could find from Chicago with binoculars. Of those 106, 105 had a visual magnitude. Smaller numbers mean brighter stars.
+4. **Check for names.** We matched catalog numbers against the [IAU Catalog of Star Names](https://exopla.net/star-names/modern-iau-star-names/). Of its 693 entries, 672 included coordinates. We used those positions for a second check, measuring the angle from each of our top picks to the nearest entry.
+
+Here are the first three results in brightness order.
+
+| Star | Magnitude | IAU name |
+| --- | --- | --- |
+| Beta Cancri | 3.51 | Tarf |
+| 55 Cancri | 5.95 | Copernicus |
+| HD 73344 | 6.89 | No match |
+
+A blank name field would have been an easy way to get this wrong. I counted **171 rows** in the [preliminary Naked Eye Catalog](https://exopla.net/iau-wgsn-catalogs/) with an empty name field whose catalog numbers already appear in the IAU name list. One is right here in Cancer. Look up HIP 43103 in the [CSV](https://exopla.net/wp-content/uploads/2025/05/NEC.csv) and the name is blank. Look it up in the IAU list and it's **Yuyu**, a Javanese word for a freshwater crab.
+
+I also checked [the other identifiers for HD 73344](https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+73344), including its Hipparcos number, HIP 42403. The closest position in the name list was 2.45 degrees away. The search tells me what the IAU has recorded. It can't tell me whether someone, somewhere, has a name for this star.
+
+## How to find HD 73344
+
+The star is about 115 light-years away. [NASA lists three confirmed planets](https://exoplanetarchive.ipac.caltech.edu/overview/HD%2073344%20b). The innermost takes about 16 days to go around the star. The outermost takes about 16 years.
+
+That got me thinking about our dog, Sam, who passed away. If I could name the star for my wife, could I name one of the planets for him? I checked the [IAU exoplanet catalog](https://exopla.net/star-names/database/exoplanet-name-catalog/) for all three. **HD 73344 b, c and d** have scientific designations. I found no IAU proper names for them.
+
+<CancerChart />
+
+Start with the [Beehive Cluster](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-44/), also called M44. Look for Gamma Cancri, the brighter point just north of the cluster on the chart. Move another 2.45 degrees north-northwest from there. In a sky app, search for **HIP 42403**. At magnitude 6.89, I'd bring binoculars.
+
+## Why I can't submit the name today
+
+There's no fee I can pay to make either name official. The [IAU explains what happens when you buy a certificate](https://www.iau.org/IAU/News/PR2013/buying-rights-name-planet-iau-responds.aspx). The company records your choice in its own system. The astronomical catalogs stay the same.
+
+I found a precedent for an invented word. In 2019 the IAU adopted **Parumleo** for WASP-32. The star catalog describes it as a modern invention meaning “little lion,” a reference to Singapore's struggle for independence. Its planet got the name [Viculus](https://exopla.net/star-names/database/exoplanet-name-catalog/), or “little village.”
+
+The [2022 NameExoWorlds rules](https://nameexoworlds.iau.org/2022naming-rules) excluded invented words, personal names, pet names and names already in use for a particular object, even unofficially. The organizers also [picked systems with one known planet](https://nameexoworlds.iau.org/2022faqs). Both of my ideas would have run into trouble.
+
+Here's what it took to participate that year. [Teams ran a public astronomy event](https://nameexoworlds.iau.org/2022methodology), chose a star and planet from a list, and submitted two related names with a written explanation and a short video. National panels reviewed the proposals. The discoverers and an IAU working group helped select the winners. The part I'd love to see again is that the IAU agreed to credit the people who proposed the winning names.
+
+The [November 2026 guidelines](https://exopla.net/wp-content/uploads/2026/11/IAU-WGSN-Guidelines.pdf) leave room for invented names for stars fainter than magnitude 6.5. HD 73344 fits that description. But the rules still exclude personal names, and the working group [doesn't take unsolicited suggestions](https://exopla.net/iau-wgsn-catalogs/). I'd want to explain exactly where the word came from and ask whether that origin rules it out. A name becomes official when the working group publishes it in the IAU catalog.
+
+Discovering a new object wouldn't speed this up. Under those guidelines, even the discoverers have to wait until the object has been known and accepted for at least five years to propose a name.
+
+## Run the search yourself
+
+Save [check-star.py](/tools/check-star.py). It uses Python, Astropy and curl. With [uv](https://docs.astral.sh/uv/) installed, you can run it from the directory where you saved it.
+
+```sh
+uv run --with astropy check-star.py Cancer --limit 3
+```
+
+Replace `Cancer` with another constellation. Add `--word Dimidium` to test a word separately. It should find the name of the planet orbiting 51 Pegasi. The script downloads public tables and does the searches locally. Results will change as the catalogs grow.
+
+I checked Tineris against the IAU star and exoplanet lists and got no exact match. That check ignores case and accents. It doesn't cover similar spellings or reserve a name.
+
+## The plan and where I could use help
+
+I set up an agent to check every week for changes to the rules and new calls for star and exoplanet names. It'll check HD 73344 first. If a campaign has a fixed list of targets, we can run the same constellation search on that list.
+
+**Have you helped name a star or an exoplanet?** I'd love to hear from someone who reviewed proposals or worked on a national selection team. Is there a way to check whether a coined word qualifies before the next call? Is there a project in Chicago that could use help checking catalogs or organizing a public observing night?
+
+You can [reach me at @mager](https://x.com/mager). A link to a current program or an introduction to an organizer would help. I'll keep this page updated with what I learn.
