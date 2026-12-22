@@ -22,6 +22,7 @@ export default defineConfig({
 	compressHTML: true,
 	integrations: [mdx(), ...noindexSitemap()],
 	redirects: {
+		'/blog/2026-12-18-low-perplexity': '/blog/2026-12-22-low-perplexity/',
 		'/blog/2026-04-26-longman-eagle-werp-greens-dressing': '/blog/2026-12-22-longman-eagle-simple-greens-salad',
 		'/blog/2026-11-07-detroit-style-pizza': '/blog/2026-11-15-detroit-style-pizza-with-store-bought-dough/#homemade-dough-option',
 		'/blog/2026-10-25-dutch-oven-pork-carnitas': '/blog/2026-11-01-dutch-oven-pork-carnitas',
