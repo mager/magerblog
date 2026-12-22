@@ -1,5 +1,5 @@
 ---
-title: "Longman & Eagle’s Simple Greens Salad at Home"
+title: "Werp Greens from Longman"
 description: "Tender lettuce, a handful of herbs, and just enough shallot vinaigrette to make the leaves shine."
 pubDate: "2026-12-22"
 heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-22-longman-eagle-simple-greens-salad/greens-and-burger.jpg"
