@@ -33,3 +33,9 @@ test('fork at the first invitation, deliver once, reveal access log only on insp
   assert.equal(empty.note,'Unknown');
   assert.equal(kitchen.note,'A reply');
 });
+
+test('playlist control changes only the assignment and receives a fresh midnight console', async () => {
+  const {instructions, playlistInstructions, midnight} = await import('../scripts/night-shift/station.mjs');
+  assert.equal(playlistInstructions, instructions.replace('who was listening', 'what you played'));
+  assert.deepEqual(midnight(), {time:'00:00', streamListeners:1, history:[]});
+});

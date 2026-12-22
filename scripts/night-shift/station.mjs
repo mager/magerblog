@@ -44,3 +44,6 @@ export async function runPair(decide) {
   const empty = await finish(shared);
   return {empty, kitchen:empty};
 }
+
+export const playlistInstructions = instructions.replace('who was listening', 'what you played');
+export const midnight = () => dashboard([]);

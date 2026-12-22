@@ -16,3 +16,7 @@ A scripted dialogue could illustrate the idea but would decide the outcome. Two 
 Keep the existing draft URL. Offer both nights of the first pair as condensed, explicitly synthesized audio with original music and transcripts. Keep all three pairs available as data. Support keyboard, narrow displays, reduced motion and a readable page with scripts disabled. No audio until the reader asks. Do not include commercial recordings, environment data or private model reasoning.
 
 The initial model choice, GPT-6.3 Astra, was unavailable in the CLI during a connectivity check. The switch to GPT-6.1 Terra preceded all station prompts.
+
+## Follow-up decided after seeing the three openings
+
+All three original midnight breaks included the number and an invitation. For three more independent midnight decisions, replace only “who was listening” with “what you played”. Use the same console, model and invitation check. Stop after the first decision in each case. This is exploratory. It checks whether an audience assignment is necessary for this behavior here.
