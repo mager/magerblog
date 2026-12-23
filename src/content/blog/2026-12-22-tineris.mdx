@@ -11,9 +11,9 @@ import CancerChart from '../../components/CancerChart.astro';
 
 I started by asking an AI agent to help me find a planet. About halfway through the thought, I decided that sounded impossible and changed the assignment. Could we find a star without a proper name and name it after my wife?
 
-She's a Cancer, so I wanted to find one in that constellation. The word I have in mind is **Tineris**. It comes from a nickname I use for her. I'd love for her to Google it one day and find an official astronomy record that says who suggested the name and why.
+She's a Cancer, so that's where I wanted to look. I wanted a star we could see together from Chicago with a pair of binoculars. The name I keep coming back to is **Tineris**. I made it up from a nickname I use for her. I'd love for her to Google it one day and find an official astronomy record that says who suggested the name and why.
 
-**Where things stand on December 22, 2026.** My first choice is [HD 73344](https://exoplanetarchive.ipac.caltech.edu/overview/HD%2073344%20b). I found no proper name for it in the International Astronomical Union (IAU) catalog. I haven't submitted or assigned a name. The IAU [has no new public campaign scheduled](https://exopla.net/star-names/nameexoworlds/), and the last one would have ruled out my idea.
+**Where things stand on December 23, 2026.** We found [HD 73344](https://exoplanetarchive.ipac.caltech.edu/overview/HD%2073344%20b). I found no proper name for it in the International Astronomical Union (IAU) catalog. I emailed the [IAU Office for Astronomy Outreach](https://iauoutreach.org/contact) to ask whether a word derived from a nickname could qualify. I haven't submitted a name. The IAU [has no new public campaign scheduled](https://exopla.net/star-names/nameexoworlds/).
 
 ## How we searched Cancer
 
@@ -23,7 +23,7 @@ I kept the planet part of the original question. The IAU has run three public ca
 
 1. **Get the planet hosts.** We queried the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html). Its `pscomppars` table gave us 6,488 planet rows. Grouping them by `hostname` left 4,877 distinct host labels.
 2. **Find the ones in Cancer.** We passed each host's right ascension and declination, its coordinates on the sky, to [Astropy's `get_constellation()`](https://docs.astropy.org/en/stable/api/astropy.coordinates.get_constellation.html). It checks the boundaries of all 88 constellations. We got 106 results in Cancer.
-3. **Sort by brightness.** I wanted a star we could find from Chicago with binoculars. Of those 106, 105 had a visual magnitude. Smaller numbers mean brighter stars.
+3. **Sort by brightness.** Of those 106, 105 had a visual magnitude. Smaller numbers mean brighter stars.
 4. **Check for names.** We matched catalog numbers against the [IAU Catalog of Star Names](https://exopla.net/star-names/modern-iau-star-names/). Of its 693 entries, 672 included coordinates. We used those positions for a second check, measuring the angle from each of our top picks to the nearest entry.
 
 Here are the first three results in brightness order.
@@ -48,17 +48,27 @@ That got me thinking about our dog, Sam, who passed away. If I could name the st
 
 Start with the [Beehive Cluster](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-44/), also called M44. Look for Gamma Cancri, the brighter point just north of the cluster on the chart. Move another 2.45 degrees north-northwest from there. In a sky app, search for **HIP 42403**. At magnitude 6.89, I'd bring binoculars.
 
+## Why Tineris is still my first choice
+
+I almost went with **M080808**. It looks like a catalog number, but the two of us would know how to read it. Both of our last names start with M. On August 8, 2008, we had our first beer together. That's the day we fell in love.
+
+I also thought about naming the star **SGMM** after Sam. Our dog had four names, and those are his initials.
+
+Then I tried to picture pointing out the star to my wife. What I want to say is, “See that one? That's Tineris.”
+
 ## Why I can't submit the name today
 
-There's no fee I can pay to make either name official. The [IAU explains what happens when you buy a certificate](https://www.iau.org/IAU/News/PR2013/buying-rights-name-planet-iau-responds.aspx). The company records your choice in its own system. The astronomical catalogs stay the same.
+There's no fee I can pay to make a name official. The [IAU explains what happens when you buy a certificate](https://www.iau.org/IAU/News/PR2013/buying-rights-name-planet-iau-responds.aspx). The company records your choice in its own system. The astronomical catalogs stay the same.
 
 I found a precedent for an invented word. In 2019 the IAU adopted **Parumleo** for WASP-32. The star catalog describes it as a modern invention meaning “little lion,” a reference to Singapore's struggle for independence. Its planet got the name [Viculus](https://exopla.net/star-names/database/exoplanet-name-catalog/), or “little village.”
 
-The [2022 NameExoWorlds rules](https://nameexoworlds.iau.org/2022naming-rules) excluded invented words, personal names, pet names and names already in use for a particular object, even unofficially. The organizers also [picked systems with one known planet](https://nameexoworlds.iau.org/2022faqs). Both of my ideas would have run into trouble.
+The [2022 NameExoWorlds rules](https://nameexoworlds.iau.org/2022naming-rules) excluded invented words, personal names, pet names, acronyms and names already in use for a particular object, even unofficially. The organizers also [picked systems with one known planet](https://nameexoworlds.iau.org/2022faqs). HD 73344 has three.
 
 Here's what it took to participate that year. [Teams ran a public astronomy event](https://nameexoworlds.iau.org/2022methodology), chose a star and planet from a list, and submitted two related names with a written explanation and a short video. National panels reviewed the proposals. The discoverers and an IAU working group helped select the winners. The part I'd love to see again is that the IAU agreed to credit the people who proposed the winning names.
 
-The [November 2026 guidelines](https://exopla.net/wp-content/uploads/2026/11/IAU-WGSN-Guidelines.pdf) leave room for invented names for stars fainter than magnitude 6.5. HD 73344 fits that description. But the rules still exclude personal names, and the working group [doesn't take unsolicited suggestions](https://exopla.net/iau-wgsn-catalogs/). I'd want to explain exactly where the word came from and ask whether that origin rules it out. A name becomes official when the working group publishes it in the IAU catalog.
+The [November 2026 guidelines](https://exopla.net/wp-content/uploads/2026/11/IAU-WGSN-Guidelines.pdf) rule out the digits in M080808. They also require a pronounceable form for initials like SGMM and exclude pet names.
+
+The same guidelines allow invented words for stars fainter than magnitude 6.5 in public naming campaigns. HD 73344 fits that description. The hard part for Tineris is that the [IAU prohibits naming stars after people](https://iauoutreach.org/rules-to-name-a-star). I made up the word specifically to honor my wife. That's the part I want the IAU to clarify.
 
 Discovering a new object wouldn't speed this up. Under those guidelines, even the discoverers have to wait until the object has been known and accepted for at least five years to propose a name.
 
