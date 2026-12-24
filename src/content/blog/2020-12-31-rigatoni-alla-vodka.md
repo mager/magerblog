@@ -54,9 +54,11 @@ Bring a stockpot of generously salted water to a boil. I use my big Dutch oven f
 
 Heat **2 Tbsp. of extra-virgin olive oil** in the Dutch oven over medium heat. Cook the **1 diced onion** for about **10 minutes**, until translucent. Stir in the **6 minced garlic cloves**, **½ tsp. of crushed red pepper flakes**, salt, and pepper. Cook for another minute, until fragrant.
 
-Squeeze in the whole **4.5-oz. tube of tomato paste**. Spread it across the bottom of the Dutch oven and stir often for **5–10 minutes**, until the paste turns deep brick red.
+Turn the heat down to **low** before you add the whole **4.5-oz. tube of tomato paste**. My Dutch oven holds a lot of heat, so the paste browns fast. Stir constantly with a wooden spoon, scraping the bottom as you go.
 
-Take the Dutch oven off the heat and pour in **2 oz. of vodka**. I like Tito's or Chopin potato vodka. Return the pot to medium heat and scrape up the browned bits with a wooden spoon. Stir for **2–3 minutes**, until most of the liquid has cooked off.
+If the bottom starts to brown before the paste changes color, take the pot off the heat. Stir in **1 Tbsp. of water** to loosen the brown bits. Return the pot to low heat only if the paste needs more time.
+
+As soon as the paste turns **brick red**, take the Dutch oven off the heat and pour in **2 oz. of vodka**. I like Tito's or Chopin potato vodka. Return the pot to medium heat and scrape up the browned bits with a wooden spoon. Stir for **2–3 minutes**, until most of the liquid has cooked off.
 
 Stir in **1 can (14.5 oz.) of crushed tomatoes**. Simmer uncovered for **5–10 minutes**, until the sauce thickens. While it simmers, drop **1 lb. of rigatoni** into the boiling water in the stockpot.
 
