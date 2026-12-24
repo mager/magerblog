@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SimpleList from '../components/SimpleList.astro';
 import SimpleSidebar from '../components/SimpleSidebar.astro';
-import AgentAtlas from '../components/tech/AgentAtlas.astro';
+import TechMasthead from '../components/tech/TechMasthead.astro';
 import { getFeed, entryHref, entryTitle } from '../lib/feed';
 import '../styles/simple.css';
 import '../styles/tech-archive.css';
@@ -29,18 +29,9 @@ const schema = {
     <a class="skip-link" href="#main-content">Skip to content</a>
     <Header homepage themeToggle />
     <main id="main-content" class="site-content-shell simple-home tech-main">
-      <div class="tech-opening">
-        <header class="tech-intro">
-          <h1>Tech<span aria-hidden="true">.</span></h1>
-          <p class="tech-statement">Building<br />with agents.</p>
-          <p class="tech-description">{description}</p>
-          <a class="tech-archive-link" href="#tech-articles">Explore the writing <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a>
-        </header>
-        <AgentAtlas entries={entries} />
-      </div>
-      <div id="tech-articles" class="tech-archive-heading"><h2>The writing</h2><p>{entries.length} posts on software, systems, and making things work.</p></div>
-      <div class="simple-columns">
-        <SimpleList entries={entries} featured heading="More posts" searchLabel="Search tech" />
+      <TechMasthead />
+      <div id="tech-articles" class="simple-columns">
+        <SimpleList entries={entries} featured showAll heading="More posts" searchLabel={`Search ${entries.length} tech posts`} />
         <SimpleSidebar entries={all} />
       </div>
     </main>

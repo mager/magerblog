@@ -178,6 +178,12 @@ test('category leads use publication order, appear once, and remain searchable',
     assert.equal(doc.querySelectorAll('[data-simple-row][hidden]').length, 1);
     assert([...doc.querySelectorAll('[data-simple-row]')].every(row => row.dataset.category === category));
     enhance(dom.window);
+    if (route === 'tech') {
+      const expectedPosts = allRows.filter(row => row.dataset.category === category).map(row => row.dataset.href);
+      const visible = [...doc.querySelectorAll('[data-simple-row]:not([hidden])')];
+      assert.deepEqual([feature.dataset.href, ...visible.map(row => row.dataset.href)], expectedPosts);
+      assert(doc.querySelector('[data-simple-more]').hidden);
+    }
     const input = doc.querySelector('#simple-query');
     input.value = feature.querySelector('h2').textContent;
     input.dispatchEvent(new dom.window.Event('input')); await tick();

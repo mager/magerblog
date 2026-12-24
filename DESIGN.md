@@ -20,12 +20,6 @@ colors:
   dark-red: "oklch(78% 0.11 50)"
   dark-green: "oklch(78% 0.085 140)"
   dark-yellow: "oklch(85% 0.10 88)"
-  # Tech archive only; shared reading surfaces retain publication colors.
-  tech-blue: "#2548f4"
-  tech-signal: "#88b5ff"
-  tech-map: "#080e1c"
-  tech-map-ink: "#edf3ff"
-  tech-map-muted: "#a7b7d6"
   # Life archive only; these do not replace shared publication colors.
   life-coast-sky: "#087fbd"
   life-coast-sea: "#066e96"
@@ -140,7 +134,7 @@ Native scrolling drives travel through the star field. Fast scrolling makes near
 
 Writing and Tech use the newest entry as a compact feature, followed by the remaining dated rows. Notes and Seen also feature their newest entry in a single column. Links uses dated rows and native video disclosures. Features show a short description, publication date, relevant metadata, and an optional image. Category filters feature the newest matching entry and omit it from the rows. Search hides the feature and includes that entry in ranked results; clearing search restores the matching feature. Kitchen uses the dense recipe grid described below.
 
-The Writing and Tech archives have a 252px sidebar with up to four newest links. Links show short commentary and source domains. The Writing and Tech sidebars show the two newest note previews and dates. The sidebar also links to the author’s profiles. At 900px it narrows to 220px and dates move below row titles. At 700px it follows the main list. Shared Archive pages without a sidebar use a column up to 780px wide. Life and Notes use the full 1080px shell without a sidebar.
+Writing and Tech have a sidebar with up to four newest links. Links show short commentary and source domains. The Writing and Tech sidebars show the two newest note previews and dates. The sidebar also links to the author’s profiles. At 900px the Writing sidebar narrows to 220px and dates move below row titles on both pages. At 700px it follows the main list. Shared Archive pages without a sidebar use a column up to 780px wide. Life and Notes use the full 1080px shell without a sidebar.
 
 Every public page uses one shared sticky header and one fixed footer. The mager.co wordmark is always visible and links home. Direct header links appear in this order: Tech, Kitchen, Life, Seen, Notes. Writing stays available at `/blog/` without a main navigation link. Links remains a secondary destination in the shared sidebar. Search uses an icon button with an accessible name; the theme control is separate. At 1000px and below, the wordmark and tools occupy the top row, with horizontally scrolling direct links below. Links remain reachable by keyboard. About and RSS appear in the footer beside the Chicago credit. Measured header and footer heights reserve content and anchor space.
 
@@ -154,13 +148,11 @@ Individual notes use a compact 680px reading column with Space Grotesk headings 
 
 Flat rows use a thin rule, a small optional thumbnail, a title, and a quiet publication date. Links open their sources directly. Hover underlines the title and uses lake blue; focus has a visible outline. Sidebar sections use the same rules and text roles, with two-line previews. There are no card shadows or raised panels. Images have slight corner rounding; controls remain nearly square.
 
-### Tech archive — Agent atlas
+### Tech archive
 
-Only `/tech/` uses the Agent atlas opening, through `src/styles/tech-archive.css`. A cobalt title panel sits beside a dark SVG network with six native HTML article links: Homeport, Eve, tmux, Skills, Evals, and Impeccable. The diagram is an editorial map, not live telemetry. Space Grotesk carries the large Tech heading (up to 96px), the supporting statement, and node labels. Square link surfaces and thin connecting paths define the map; no new fonts or raster assets are required.
+The Tech heading, six-color ribbon and pixel computer share one line at every width. The ribbon stretches to fill the space between the title and the computer. The computer blinks once on arrival and on hover. Reduced motion keeps it still.
 
-The 1240px shell keeps the shared header and footer. The archive below uses shared publication tokens, newest-first SimpleList behavior, search, and the notes/links sidebar. Its larger lead uses a complete image and a 28–40px title. At 700px and below the title and map stack, and the sidebar follows the list. At 420px and below the lead image follows its text. Light remains the default; a saved dark theme uses a black reading surface. The map stays dark in both themes.
-
-Hover and keyboard focus highlight the matching connection and show the real article title. Moving signals have an explicit pause/resume control, stop offscreen or in hidden documents, and are disabled for reduced motion. The unenhanced map stays still with working links. See `.impeccable/tech-surface.md` for the accepted direction and verification evidence.
+The archive uses the shared publication fonts, colors and saved theme. The latest article leads once. All older posts follow in date order. Search shows all matches. The notes and links sidebar uses 26% of the shell and follows the list at 700px and below.
 
 ### Life archive — Cefalù coast
 

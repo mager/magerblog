@@ -41,7 +41,7 @@ if (simpleHome) {
     const feature = !term && tag === 'all' && filtered.length ? features.find(item => item.dataset.href === filtered[0].dataset.href) : undefined;
     features.forEach(item => { item.hidden = item !== feature; });
     const results = filtered.filter(row => row.dataset.href !== feature?.dataset.href);
-    const visible = new Set(results.slice(0, limit));
+    const visible = new Set(simpleHome!.hasAttribute('data-show-all') ? results : results.slice(0, limit));
     rows.forEach(row => {
       row.hidden = !visible.has(row);
       const snippet = row.querySelector<HTMLElement>('.simple-search-snippet')!;
@@ -104,7 +104,7 @@ if (simpleHome) {
       ? category === 'all' ? heading.dataset.defaultHeading! : filterLabel
       : feature && noun === 'post' ? 'More posts' : category === 'all' ? heading.dataset.defaultHeading! : filterLabel;
     empty.hidden = filtered.length > 0 || loading || failed;
-    more.hidden = results.length <= limit;
+    more.hidden = visible.size === results.length;
     clear.hidden = query.value.length === 0;
     retry.hidden = !failed;
     status.textContent = failed ? 'Search could not load. Check your connection and try again.' : loading ? 'Loading full-text search…' : term && index ? `${filtered.length} ${filtered.length === 1 ? 'result' : 'results'} for “${term}”` : '';

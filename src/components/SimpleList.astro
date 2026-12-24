@@ -11,10 +11,11 @@ interface Props {
   filters?: [string, string][];
   filterBy?: 'category' | 'subcategory';
   featured?: boolean;
+  showAll?: boolean;
   videos?: boolean;
   searchLabel?: string;
 }
-const { entries, presentation = 'list', heading = 'All posts', filters = [], filterBy = 'category', featured = false, videos = false, searchLabel = 'Search all posts' } = Astro.props;
+const { entries, showAll, presentation = 'list', heading = 'All posts', filters = [], filterBy = 'category', featured = false, videos = false, searchLabel = 'Search all posts' } = Astro.props;
 const lead = featured ? entries[0] : undefined;
 const notes = presentation === 'notes';
 const listHeading = notes ? (lead ? 'Earlier notes' : 'All notes') : heading;
@@ -26,7 +27,7 @@ const leads = featured ? [...new Set([lead, ...filters.map(([value]) => entries.
     : entryCategory(entry) === value)
 ))].filter((entry): entry is FeedEntry => !!entry))] : [];
 ---
-<section class:list={["simple-posts", { "life-posts": presentation === "life", "notes-posts": notes }]} data-simple-list data-filter-by={filterBy} data-item-name={notes ? itemName : undefined} aria-labelledby="simple-posts-heading">
+<section class:list={["simple-posts", { "life-posts": presentation === "life", "notes-posts": notes }]} data-simple-list data-show-all={showAll || undefined} data-filter-by={filterBy} data-item-name={notes ? itemName : undefined} aria-labelledby="simple-posts-heading">
   <slot name="intro" />
   <div class="simple-controls" hidden>
     {filters.length > 0 && <div class="simple-filters" role="group" aria-label="Filter posts">{filters.map(([value, label]) => <button type="button" data-simple-filter={value} aria-pressed={value === 'all' ? 'true' : 'false'} aria-controls="simple-list">{label}</button>)}</div>}

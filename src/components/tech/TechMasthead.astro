@@ -1,0 +1,40 @@
+---
+const bands = ['#ff5241', '#ff912c', '#ffcd32', '#20b477', '#2976f6', '#8652e2'];
+---
+<header class="tech-masthead">
+  <h1>Tech</h1>
+  <svg class="tech-ribbon" aria-hidden="true" viewBox="0 0 640 140" preserveAspectRatio="none">
+    {bands.map((color, i) => (
+      <path fill={color} transform={`translate(0 ${i * 10})`}
+        d="M0 65H136C215 65 212 5 302 5H355C445 5 442 65 521 65H640V75.5H521C442 75.5 445 15.5 355 15.5H302C212 15.5 215 75.5 136 75.5H0Z" />
+    ))}
+  </svg>
+  <svg class="tech-computer" aria-hidden="true" viewBox="0 0 92 72" shape-rendering="crispEdges">
+    <!-- Compact desktop, with a recessed display and a vented side panel. -->
+    <path fill="#16182d" d="M11 2H67V4H71V6H73V51H71V55H67V58H9V56H7V4H11Z"/>
+    <path fill="#aaa3a0" d="M53 4H66V6H69V8H71V50H69V53H66V55H53Z"/>
+    <path fill="#777484" d="M55 49H71V50H69V53H66V55H55Z"/>
+    {Array.from({length: 5}, (_, i) => <path fill="#454053" d={`M${57+i*3} 10h1v13h-1z`} />)}
+    <path fill="#fff8e3" d="M11 4H53V6H55V52H9V6H11Z"/>
+    <path fill="#ded7c5" d="M11 6H53V50H11Z"/>
+    <path fill="#a29d98" d="M9 50H55V52H9ZM11 52H53V56H11Z"/>
+    <path fill="#827d82" d="M13 9H51V37H13Z"/>
+    <path fill="#fffae8" d="M13 35H49V9H51V37H13Z"/>
+    <path fill="#15192b" d="M17 11H47V13H49V33H47V35H17V33H15V13H17Z"/>
+    <path fill="#2c3449" d="M17 13H30V15H21V17H19V23H17Z"/>
+    <g fill="#73ffba">
+      <path class="tech-eyes" d="M25 17h3v6h-3zM36 17h3v6h-3z"/>
+      <path d="M25 26h3v2h8v-2h3v2h-3v2h-8v-2h-3z"/>
+    </g>
+    <path fill="#29263b" d="M33 42H49V44H33Z"/>
+    {bands.map((color, i) => <rect x="14" y={40+i} width="6" height="1" fill={color} />)}
+    <!-- Mouse cable, keyboard and keycaps. -->
+    <path d="M72 42H79V44H82V47H84V52H82V56H79V60" stroke="currentColor" stroke-width="2" fill="none"/>
+    <path fill="#16182d" d="M6 58H58V60H60V62H62V64H64V70H0V64H2V62H4V60H6ZM74 59H84V61H86V68H84V70H71V68H69V64H71V61H74Z"/>
+    <path fill="#ddd6c6" d="M7 60H57V62H59V64H61V66H3V64H5V62H7ZM74 61H83V63H84V66H71V64H74Z"/>
+    <path fill="#918c91" d="M2 66H62V68H2ZM71 66H84V68H71ZM75 62H82V64H75Z"/>
+    <path stroke="#645f6b" stroke-dasharray="3 1" d="M9 61.5H56M7 63.5H57M5 65.5H18M45 65.5H60"/>
+    <path stroke="#645f6b" d="M20 65.5H43"/>
+    <path fill="currentColor" d="M81 5h2v4h4v2h-4v4h-2v-4h-4V9h4zM87 21h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
+  </svg>
+</header>
