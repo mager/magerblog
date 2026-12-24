@@ -1,0 +1,54 @@
+@media screen {
+  .recipe-page.rigatoni {
+    --news-paper: #fff7e5;
+    --news-ink: #38231c;
+    --news-muted: #70503e;
+    --news-red: #a92b1a;
+    --news-green: #295b39;
+    --news-rule: #d9bda1;
+    --check: rgb(180 28 20 / 44%);
+    --square: clamp(9px, 1.5vw, 26px);
+    background-color: var(--news-paper);
+    background-image:
+      repeating-linear-gradient(90deg, var(--check) 0 var(--square), transparent var(--square) calc(2 * var(--square))),
+      repeating-linear-gradient(var(--check) 0 var(--square), transparent var(--square) calc(2 * var(--square)));
+  }
+
+  html[data-theme="dark"] .recipe-page.rigatoni {
+    --news-red: #ff9d7f;
+    --news-green: #accf91;
+    --check: rgb(203 64 45 / 38%);
+  }
+
+  .recipe-page.rigatoni .recipe-main {
+    --inset: clamp(14px, 3.5vw, 56px);
+    width: min(calc(1136px + 2 * var(--inset)), 100% - 2 * var(--square));
+    padding: 0 var(--inset) 48px;
+    background: var(--news-paper);
+    outline: 3px double var(--news-red);
+    outline-offset: -6px;
+  }
+
+  .rigatoni .recipe-heading { text-align: center; }
+  .rigatoni .recipe-back { margin-bottom: 0; color: var(--news-green); }
+  .rigatoni .recipe-heading h1 {
+    color: var(--news-red);
+    font-size: clamp(44px, 6.2vw, 88px);
+    letter-spacing: -.04em;
+    line-height: .98;
+    max-width: 10ch;
+    margin: 0 auto 18px;
+  }
+  .rigatoni h1::before {
+    content: '';
+    display: block;
+    height: clamp(60px, 6vw, 88px);
+    margin-bottom: 10px;
+    background: url('/images/rigatoni.svg') center / contain no-repeat;
+  }
+  .rigatoni .recipe-description { max-width: 35ch; margin-inline: auto; }
+  .rigatoni .recipe-meta { justify-content: center; color: var(--news-green); }
+  .rigatoni .recipe-photo img { aspect-ratio: 1; border-radius: 0; }
+  .rigatoni .recipe-jumps { border-block: 3px double var(--news-red); }
+  .rigatoni .cooking-content h2 { color: var(--news-red); }
+}

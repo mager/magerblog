@@ -8,6 +8,7 @@ import PhotoViewer from '../components/cooking/PhotoViewer.astro';
 import RecipeArrow from '../components/cooking/RecipeArrow.astro';
 import CelloFlavors from '../components/cooking/CelloFlavors.astro';
 import '../styles/recipe.css';
+import '../styles/rigatoni.css';
 import { prepareRecipe } from '../lib/recipe';
 import { recipeCategoryLabels } from '../lib/cooking';
 
@@ -93,7 +94,7 @@ const nextPost = currentIndex > 0 ? foodPosts[currentIndex - 1] : null;
     <script type="application/ld+json" set:html={JSON.stringify(recipeSchema).replace(/</g, '\\u003c')} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c')} />
   </head>
-  <body class:list={['publication recipe-page', { 'cello-spritz': isCelloSpritz }]} data-category="food">
+  <body class:list={['publication recipe-page', { 'cello-spritz': isCelloSpritz, 'rigatoni': postId === '2020-12-31-rigatoni-alla-vodka' }]} data-category="food">
     <a class="skip-link" href={recipe.hasIngredients ? '#ingredients' : '#recipe-content'}>Skip to recipe</a>
     <Header homepage themeToggle activeSection="/kitchen/" />
     <main id="recipe-content" class="recipe-main">

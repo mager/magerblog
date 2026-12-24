@@ -50,23 +50,21 @@ Finely dice **1 medium onion**, mince **6 garlic cloves**, and grate **8 oz. of 
 
 ![BA's Rigatoni with Easy Vodka Sauce](https://lh3.googleusercontent.com/pw/AP1GczNkwHmBgMIGJF540qefZkD75n_S_xri1H34OVPvxa-xyuUX6M7Cb7uI48a4rHN38vtS7vlo2QRdupmKzo01jfCJPEAhAlheR_N2NMdBqk6j-f94sSMy8wI_7GvtH75soa5V82N11whNko-8QUx0ASXa=w2684-h1714-s-no-gm)
 
-Fill a big stockpot with water and dump a handful of salt in there. Add a little more than you think you're supposed to add.
+Bring a stockpot of generously salted water to a boil. I use my big Dutch oven for the sauce so there's room to toss the whole pound of rigatoni at the end.
 
-Once the water is started, put a dutch oven or large skillet over medium high heat and add **2 Tbsp. of extra-virgin olive oil**. Sauté the onions for about 10 minutes until translucent. Add the garlic and sauté for a few more minutes. At this point you can season with salt, pepper, and **½ tsp. of crushed red pepper flakes**. Once the onions and garlic start to brown a little bit, move on to the next step.
+Heat **2 Tbsp. of extra-virgin olive oil** in the Dutch oven over medium heat. Cook the **1 diced onion** for about **10 minutes**, until translucent. Stir in the **6 minced garlic cloves**, **½ tsp. of crushed red pepper flakes**, salt, and pepper. Cook for another minute, until fragrant.
 
-Now squirt the whole **4.5-oz. tube of tomato paste** into the pan and stir it around for 5-10 minutes until combined. The goal is to dry it out and super-caramelize the onions and tomatoes until it's sweet. You wanna cook down & reduce the paste until it's almost brown. It will look ugly but that's okay.
+Squeeze in the whole **4.5-oz. tube of tomato paste**. Spread it across the bottom of the Dutch oven and stir often for **5–10 minutes**, until the paste turns deep brick red.
 
-Add **2 oz. of vodka** to deglaze and keep stirring for a few minutes; it will evaporate pretty quickly. I prefer Tito's or Chopin potato vodka. Be sure to taste the vodka while you're cooking for a more immersive experience.
+Take the Dutch oven off the heat and pour in **2 oz. of vodka**. I like Tito's or Chopin potato vodka. Return the pot to medium heat and scrape up the browned bits with a wooden spoon. Stir for **2–3 minutes**, until most of the liquid has cooked off.
 
-Drop **1 lb. of rigatoni** into the boiling water. Continue to slowly cook the sauce while the pasta boils.
-
-After the vodka evaporates, add **1 can (14.5 oz.) of crushed tomatoes** and jam it even more for 5-10 minutes until it reduces.
+Stir in **1 can (14.5 oz.) of crushed tomatoes**. Simmer uncovered for **5–10 minutes**, until the sauce thickens. While it simmers, drop **1 lb. of rigatoni** into the boiling water in the stockpot.
 
 When the rigatoni is about **3 minutes** from al dente, reserve **1¼ cups of pasta water**. Drain the pasta.
 
-Turn the heat under the sauce to low. Slowly whisk **¼ cup of the hot pasta water** into **¾ cup of heavy cream or half-and-half** to warm it up. Stir the mixture into the tomato sauce a little at a time. If you're using half-and-half, keep the sauce below a boil so it stays smooth.
+Turn the heat under the Dutch oven to low. Slowly whisk **¼ cup of the hot pasta water** into **¾ cup of heavy cream or half-and-half** to warm it up. Stir the mixture into the tomato sauce a little at a time. If you're using half-and-half, keep the sauce below a boil so it stays smooth.
 
-Toss the rigatoni in the sauce until it's al dente. Stir in **6 oz. of grated Parmesan** a handful at a time. If the sauce gets too thick, add a splash from the **1 cup of pasta water** you have left.
+Add the drained rigatoni to the Dutch oven. Toss it in the sauce over low heat until it's al dente, about **3 minutes**. Turn off the heat. Stir in **6 oz. of grated Parmesan** a handful at a time. If the sauce gets too thick, add a splash from the **1 cup of pasta water** you have left.
 
 At this point you're drooling and ready to eat. Plate or bowl the pasta and top with the remaining **2 oz. of Parmesan** and freshly torn basil (shoutout to Gotham Greens).
 
