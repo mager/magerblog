@@ -1,28 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="72" viewBox="0 0 560 72">
-  <defs>
-    <pattern id="lights" width="6" height="7" patternUnits="userSpaceOnUse">
-      <path stroke="#ffda92" stroke-width="3" d="M2 0v4"/>
-    </pattern>
-    <g id="shop">
-      <path fill="#ad4833" d="M0 72V35h69v37"/>
-      <path fill="#713a2c" d="M-2 32h73v4H-2z"/>
-      <path fill="#ffdf9c" d="M6 40h9v11H6zm16 0h9v11h-9zm16 0h9v11h-9zm16 0h9v11h-9z"/>
-      <path fill="#244b42" d="M5 56h59v16H5z"/>
-      <path stroke="#ffcc7e" stroke-width="3" d="M10 65v7m6-7v7m6-7v7m25-7v7m6-7v7m6-7v7"/>
-      <path fill="#fff5d9" d="M3 54h63l4 9H-1z"/>
-      <path stroke="#208153" stroke-width="8" d="M7 54l-3 9m24-9-1 9m22-9 1 9"/>
-      <path stroke="#e2412b" stroke-width="8" d="M21 54l-1 9m22-9 1 9m19-9 3 9"/>
-    </g>
-    <g id="star"><path fill="#d93929" d="M0-7 2-3 6-4 4 0 6 4 2 3 0 7-2 3-6 4-4 0-6-4-2-3Z"/></g>
-  </defs>
-  <path fill="#88afb1" d="M0 72V48h39V28h20v17h34V32h13v-7h16v17h21v-8h43V20h17v32h18V39h20v9h31v-8h44V24h17v6h8v15h36V29h18v25h12V34h29v9h24V22h14v9h10v19h33V35h25v12h18v25Z"/>
-  <path fill="#39626a" d="M0 72V53h66V42h28v17h19V32h20v17h17V19h9v-6h16v17h9v42zm183 0V34h26v17h26V35h14v37zm140 0V39h36v14h16V36h31v36zm84 0 7-55h19l7 55zm33 0V49h27V35h23v37zm50 0V50h70v22z"/>
-  <path stroke="#35565a" stroke-width="2" d="M162 13V1m10 12V1m244 17V5m15 13V5"/>
-  <path fill="url(#lights)" d="M151 27h5v45h-5zm11-9h12v54h-12zm29 21h14v33h-14zm143 5h20v28h-20zm142-6h10v34h-10z"/>
-  <path stroke="#f7ce86" fill="none" stroke-width="1.6" d="m416 21 17 13-20 15 22 17m-4-45-17 13 20 15-22 17"/>
-  <use href="#shop" x="8" y="7"/><use href="#shop" x="79" y="14"/>
-  <use href="#shop" x="210" y="5"/><use href="#shop" x="281"/>
-  <use href="#shop" x="353" y="13"/><use href="#shop" x="481" y="5"/>
-  <use href="#star" x="247" y="17"/><use href="#star" x="269" y="17"/>
-  <use href="#star" x="291" y="17"/><use href="#star" x="313" y="17"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 52">
+  <path fill="#768d87" d="M0 52v-4h18v-6h9v-8h8v8h12V31h10v7h16V25h6v-5h8v5h6v19h10V29h6v-9h7v-8h12v17h6v10h10v-8h5v-7h11v15h9v-5h19v10h8V27h7v-5h9v5h5v10h8v-5h23v9h6V23h14v16h12V27h9v18h12l5-29h14l5 29h7V30h11v-8h7v8h6v10h13V29h9v13h7v-6h17v9h11v-5h7v8h20v4Z"/>
+  <path stroke="#768d87" stroke-width="1.6" d="M118 13V1m8 12V1m182 16V5m10 12V5"/>
+  <path fill="none" stroke="#fff7e5" stroke-width="1.2" d="m308 18 11 10-14 11 16 10m-3-31-12 10 15 11-17 10"/>
 </svg>

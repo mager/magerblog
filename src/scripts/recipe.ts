@@ -204,3 +204,28 @@ if (jumps && typeof ResizeObserver !== 'undefined') {
     document.documentElement.style.setProperty('--recipe-nav-height', `${entry.target.getBoundingClientRect().height}px`);
   }).observe(jumps);
 }
+
+// Keep the train on the track as the reader scrolls or changes window size.
+if (jumps && document.body.classList.contains('rigatoni')) {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  const updateTrain = () => {
+    frame = 0;
+    const distance = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+    jumps.style.setProperty('--track', jumps.clientWidth + 'px');
+    jumps.style.setProperty('--travel', motion.matches ? '0' : String(progress));
+  };
+  const scheduleTrain = () => {
+    if (!frame) frame = requestAnimationFrame(updateTrain);
+  };
+  const syncMotion = () => {
+    window.removeEventListener('scroll', scheduleTrain);
+    if (!motion.matches) window.addEventListener('scroll', scheduleTrain, { passive: true });
+    scheduleTrain();
+  };
+  motion.addEventListener('change', syncMotion);
+  window.addEventListener('resize', scheduleTrain);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(scheduleTrain).observe(document.body);
+  syncMotion();
+}

@@ -6,7 +6,7 @@
     --news-red: #a92b1a;
     --news-green: #295b39;
     --news-rule: #d9bda1;
-    --check: rgb(180 28 20 / 44%);
+    --check: rgb(180 28 20 / 18%);
     --square: clamp(9px, 1.5vw, 26px);
     background-color: var(--news-paper);
     background-image:
@@ -17,7 +17,7 @@
   html[data-theme="dark"] .recipe-page.rigatoni {
     --news-red: #ff9d7f;
     --news-green: #accf91;
-    --check: rgb(203 64 45 / 38%);
+    --check: rgb(203 64 45 / 19%);
   }
 
   .recipe-page.rigatoni .recipe-main {
@@ -25,7 +25,7 @@
     width: min(calc(1136px + 2 * var(--inset)), 100% - 2 * var(--square));
     padding: 0 var(--inset) 48px;
     background: var(--news-paper);
-    outline: 3px double var(--news-red);
+    outline: 1px solid var(--news-rule);
     outline-offset: -6px;
   }
 
@@ -49,19 +49,17 @@
   .rigatoni .recipe-description { max-width: 35ch; margin-inline: auto; }
   .rigatoni .recipe-meta { justify-content: center; color: var(--news-green); }
   .rigatoni .recipe-photo img { aspect-ratio: 1; border-radius: 0; }
-  .rigatoni .recipe-jumps { border-block: 3px double var(--news-red); }
+  .rigatoni .recipe-jumps { border-bottom: 1px solid var(--news-rule); }
   .rigatoni .cooking-content h2 { color: var(--news-red); }
 }
 
 /* The elevated train follows reading progress along the sticky recipe links. */
 @media screen {
   .rigatoni .recipe-jumps {
-    container-type: inline-size;
-    --skyline: clamp(44px, 7vw, 72px);
-    --train: clamp(84px, 14vw, 120px);
+    --skyline: clamp(36px, 5vw, 50px);
+    --train: clamp(76px, 11vw, 100px);
     padding-top: var(--skyline);
-    border-top: 0;
-    background: var(--news-paper) url('/images/rigatoni-chicago.svg') center top / auto var(--skyline) repeat-x;
+    background: var(--news-paper) url('/images/rigatoni-chicago.svg') center top / auto var(--skyline) no-repeat;
   }
   .rigatoni .recipe-jumps::before,
   .rigatoni .recipe-jumps::after {
@@ -73,12 +71,13 @@
   .rigatoni .recipe-jumps::before {
     top: var(--skyline);
     width: 100%;
-    border-top: 3px solid var(--news-green);
+    border-top: 1px solid var(--news-muted);
   }
   .rigatoni .recipe-jumps::after {
     top: calc(var(--skyline) - var(--train) / 5);
     width: var(--train);
     aspect-ratio: 5;
+    transform: translateX(calc(var(--travel, 0) * (var(--track, 0px) - var(--train))));
     background: url('/images/rigatoni-train.svg') center / contain no-repeat;
   }
 }
@@ -90,18 +89,4 @@
 
 @media screen and (max-width: 760px) {
   .rigatoni .recipe-category-tags { width: auto; padding-block: 0; }
-}
-
-@keyframes rigatoni-express {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(100cqi - 100%)); }
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) and (width: 1cqi) {
-    .rigatoni .recipe-jumps::after {
-      animation: rigatoni-express linear both;
-      animation-timeline: scroll(root);
-    }
-  }
 }
