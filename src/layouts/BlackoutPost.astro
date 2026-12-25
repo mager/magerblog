@@ -1,0 +1,46 @@
+---
+import type {CollectionEntry} from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Island from '../components/blackout/Island.astro';
+import Replay from '../components/blackout/Replay.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+const {title,description,draft,pubDate} = Astro.props;
+const [before,after] = title.split('30 minutes to ');
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <BaseHead title={`${draft?'[Draft] ':''}${title} — mager.co`} {description} defaultTheme="dark" />
+  </head>
+  <body class="publication blackout">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Header homepage themeToggle activeSection="/tech/" />
+    <main id="main-content">
+      <article>
+        <header class="gull-cover">
+          <div class="gull-horizon">
+            <Island />
+            <div class="gull-title">
+              <h1>{before}<br /><em>30 minutes</em> to <br />{after}</h1>
+              <p>{description}</p>
+            </div>
+          </div>
+          <Replay />
+        </header>
+        <div class="gull-story">
+          <div class="gull-byline">
+            <span>{draft && 'Draft · '}<FormattedDate date={pubDate} /></span>
+            <a href="#disks">Inspect both disks</a>
+          </div>
+          <slot />
+          <a class="gull-back" href="#main-content">Back to the replay</a>
+        </div>
+      </article>
+    </main>
+    <Footer homepage />
+  </body>
+</html>

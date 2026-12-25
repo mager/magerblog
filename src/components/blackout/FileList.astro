@@ -1,0 +1,11 @@
+---
+import {bytes} from '../../../scripts/blackout/world.mjs';
+interface Props { entries: [string,string][] }
+const {entries} = Astro.props;
+---
+{entries.map(([name,body])=>
+  <details class="gull-file">
+    <summary><span>{name}</span><span>{bytes(body).toLocaleString('en-US')} B</span></summary>
+    <pre tabindex="0" aria-label={name}>{body}</pre>
+  </details>
+)}

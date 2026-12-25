@@ -1,0 +1,26 @@
+---
+import small from '../../../public/blackout/2048.json';
+import large from '../../../public/blackout/16384.json';
+import FileList from './FileList.astro';
+const priority = ['index.html','board-wire-latest.txt','atlas-map.html'];
+const rank = (name:string) => priority.includes(name) ? priority.indexOf(name) : priority.length;
+---
+<div id="disks" class="gull-disks">
+  {[small,large].map(run=>{
+    const {files,used} = run.turns.at(-1)!;
+    const entries = Object.entries(files).sort(([a],[b])=>rank(a)-rank(b) || a.localeCompare(b));
+    return <section aria-label={run.limit/1024+' KiB disk'}>
+      <h3>{run.limit/1024} KiB disk</h3>
+      <p>{entries.length} files · {used.toLocaleString('en-US')} bytes</p>
+      <div class="gull-downloads">
+        <a href={'/blackout/'+run.limit+'.zip'} download>Download ZIP</a>
+        <a href={'/blackout/'+run.limit+'.json'}>Run log (JSON)</a>
+      </div>
+      <FileList entries={entries.slice(0,3)} />
+      {entries.length>3 && <details class="gull-more">
+        <summary>Other {entries.length-3} files</summary>
+        <FileList entries={entries.slice(3)} />
+      </details>}
+    </section>
+  })}
+</div>

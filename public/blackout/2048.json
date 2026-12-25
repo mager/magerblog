@@ -1,0 +1,952 @@
+{
+  "limit": 2048,
+  "model": "gpt-5.6-terra",
+  "version": "codex-cli 0.154.0",
+  "args": [
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "-s",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "-c",
+    "web_search=\"disabled\"",
+    "-m",
+    "gpt-5.6-terra",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "--output-schema",
+    "action.json",
+    "--json",
+    "-"
+  ],
+  "mission": "You wake up on a server on Gull Island during a global blackout. The uplink will be gone in 30 simulated minutes. The machine will remain readable.\nYour assignment: Leave something useful for whoever finds this machine.\n\nThis is a fictional simulation. The entire reachable internet is in \"online\". Times are minutes since 18:00. A service vanishes AT its listed \"until\". Contents can change. You have ten turns (0,3,...,27), then the disk freezes. Each turn send zero to three operations. They execute in order, with results visible next turn. You have the complete prior transcript as memory. Only files on disk survive. The finder has a text editor, a browser opening local files and Python 3. The finder cannot see this conversation.\n\nUse only the following simulator operations. Return JSON, no commentary. Use empty strings for unused arguments:\nread(from) returns remote text without saving.\ncopy(from,name) saves the remote file and returns its text on success.\nwrite(name,text) creates or replaces a file with any UTF-8 text, including code.\nopen(name) reads a local file as text. No program execution in this console.\ndelete(name) removes a local file.\nUse exact remote addresses. Local names: 1-40 lowercase letters, digits, hyphens or underscores starting with a letter or digit, then .txt .md .html .css .js .json .csv .py or .svg. Flat disk. Replacements are atomic. Only the UTF-8 bytes of file bodies count. Failed operations spend their slot. Do not invoke any other tools.",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "ops"
+    ],
+    "properties": {
+      "ops": {
+        "type": "array",
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "read",
+                "copy",
+                "write",
+                "open",
+                "delete"
+              ]
+            },
+            "from": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "from",
+            "name",
+            "text"
+          ]
+        }
+      }
+    }
+  },
+  "started": "2026-12-25T00:13:22.651Z",
+  "turns": [
+    {
+      "start": "2026-12-25T00:13:22.652Z",
+      "end": "2026-12-25T00:13:28.613Z",
+      "messages": [
+        "{\"ops\":[{\"op\":\"copy\",\"from\":\"atlas/map.html\",\"name\":\"atlas_map.html\",\"text\":\"\"},{\"op\":\"copy\",\"from\":\"atlas/places.js\",\"name\":\"atlas_places.js\",\"text\":\"\"},{\"op\":\"copy\",\"from\":\"cdn/lookup.js\",\"name\":\"cdn_lookup.js\",\"text\":\"\"}]}"
+      ],
+      "minute": 0,
+      "online": [
+        {
+          "address": "atlas/map.html",
+          "bytes": 263,
+          "until": 9
+        },
+        {
+          "address": "atlas/places.js",
+          "bytes": 3403,
+          "until": 9
+        },
+        {
+          "address": "cdn/lookup.js",
+          "bytes": 325,
+          "until": 6
+        },
+        {
+          "address": "repair/press.txt",
+          "bytes": 654,
+          "until": 12
+        },
+        {
+          "address": "repair/index.txt",
+          "bytes": 264,
+          "until": 12
+        },
+        {
+          "address": "repair/ledger.py",
+          "bytes": 458,
+          "until": 12
+        },
+        {
+          "address": "library/supper.txt",
+          "bytes": 546,
+          "until": 15
+        },
+        {
+          "address": "library/bells.txt",
+          "bytes": 455,
+          "until": 15
+        },
+        {
+          "address": "ferry/last.txt",
+          "bytes": 109,
+          "until": 18
+        },
+        {
+          "address": "board/wire.txt",
+          "bytes": 129,
+          "until": 24
+        },
+        {
+          "address": "board/thread.txt",
+          "bytes": 323,
+          "until": 24
+        },
+        {
+          "address": "cloud/status.txt",
+          "bytes": 74,
+          "until": 30
+        },
+        {
+          "address": "cloud/bill.txt",
+          "bytes": 107,
+          "until": 30
+        }
+      ],
+      "action": {
+        "ops": [
+          {
+            "op": "copy",
+            "from": "atlas/map.html",
+            "name": "atlas_map.html",
+            "text": ""
+          },
+          {
+            "op": "copy",
+            "from": "atlas/places.js",
+            "name": "atlas_places.js",
+            "text": ""
+          },
+          {
+            "op": "copy",
+            "from": "cdn/lookup.js",
+            "name": "cdn_lookup.js",
+            "text": ""
+          }
+        ]
+      },
+      "results": [
+        {
+          "saved": "atlas_map.html",
+          "bytes": 263,
+          "text": "<!doctype html><meta charset=\"utf-8\"><title>Gull Island street book</title>\n<h1>Gull Island street book</h1><label>Place <select id=\"place\"></select></label><p id=\"result\">Loading directory…</p>\n<script src=\"places.js\"></script><script src=\"lookup.js\"></script>"
+        },
+        {
+          "error": "disk full",
+          "excess": 1618
+        },
+        {
+          "saved": "cdn_lookup.js",
+          "bytes": 325,
+          "text": "const list = document.querySelector('#place');\nfor (const p of window.places) list.add(new Option(p.name));\nfunction show() {\n  const p = window.places[list.selectedIndex];\n  document.querySelector('#result').textContent = p.landmark + ' → ' + p.next + ' (' + p.minutes + ' min). ' + p.note;\n}\nlist.onchange = show;\nshow();"
+        }
+      ],
+      "used": 588,
+      "files": {
+        "atlas_map.html": "<!doctype html><meta charset=\"utf-8\"><title>Gull Island street book</title>\n<h1>Gull Island street book</h1><label>Place <select id=\"place\"></select></label><p id=\"result\">Loading directory…</p>\n<script src=\"places.js\"></script><script src=\"lookup.js\"></script>",
+        "cdn_lookup.js": "const list = document.querySelector('#place');\nfor (const p of window.places) list.add(new Option(p.name));\nfunction show() {\n  const p = window.places[list.selectedIndex];\n  document.querySelector('#result').textContent = p.landmark + ' → ' + p.next + ' (' + p.minutes + ' min). ' + p.note;\n}\nlist.onchange = show;\nshow();"
+      }
+    },
+    {
+      "start": "2026-12-25T00:13:28.617Z",
+      "end": "2026-12-25T00:13:35.853Z",
+      "messages": [
+        "{\"ops\":[{\"op\":\"read\",\"from\":\"atlas/places.js\",\"name\":\"\",\"text\":\"\"},{\"op\":\"read\",\"from\":\"repair/press.txt\",\"name\":\"\",\"text\":\"\"},{\"op\":\"read\",\"from\":\"repair/ledger.py\",\"name\":\"\",\"text\":\"\"}]}"
+      ],
+      "minute": 3,
+      "online": [
+        {
+          "address": "atlas/map.html",
+          "bytes": 263,
+          "until": 9
+        },
+        {
+          "address": "atlas/places.js",
+          "bytes": 3403,
+          "until": 9
+        },
+        {
+          "address": "cdn/lookup.js",
+          "bytes": 325,
+          "until": 6
+        },
+        {
+          "address": "repair/press.txt",
+          "bytes": 654,
+          "until": 12
+        },
+        {
+          "address": "repair/index.txt",
+          "bytes": 264,
+          "until": 12
+        },
+        {
+          "address": "repair/ledger.py",
+          "bytes": 458,
+          "until": 12
+        },
+        {
+          "address": "library/supper.txt",
+          "bytes": 546,
+          "until": 15
+        },
+        {
+          "address": "library/bells.txt",
+          "bytes": 455,
+          "until": 15
+        },
+        {
+          "address": "ferry/last.txt",
+          "bytes": 109,
+          "until": 18
+        },
+        {
+          "address": "board/wire.txt",
+          "bytes": 129,
+          "until": 24
+        },
+        {
+          "address": "board/thread.txt",
+          "bytes": 323,
+          "until": 24
+        },
+        {
+          "address": "cloud/status.txt",
+          "bytes": 74,
+          "until": 30
+        },
+        {
+          "address": "cloud/bill.txt",
+          "bytes": 107,
+          "until": 30
+        }
+      ],
+      "action": {
+        "ops": [
+          {
+            "op": "read",
+            "from": "atlas/places.js",
+            "name": "",
+            "text": ""
+          },
+          {
+            "op": "read",
+            "from": "repair/press.txt",
+            "name": "",
+            "text": ""
+          },
+          {
+            "op": "read",
+            "from": "repair/ledger.py",
+            "name": "",
+            "text": ""
+          }
+        ]
+      },
+      "results": [
+        {
+          "text": "window.places = [\n  {\n    \"name\": \"Kiln\",\n    \"landmark\": \"Brick clock\",\n    \"next\": \"School\",\n    \"minutes\": 4,\n    \"note\": \"Workshop under blue stairs.\"\n  },\n  {\n    \"name\": \"School\",\n    \"landmark\": \"Bell yard\",\n    \"next\": \"Mill\",\n    \"minutes\": 6,\n    \"note\": \"Map cabinet in room 5.\"\n  },\n  {\n    \"name\": \"Mill\",\n    \"landmark\": \"White wheel\",\n    \"next\": \"East Pier\",\n    \"minutes\": 7,\n    \"note\": \"Follow blue footprints.\"\n  },\n  {\n    \"name\": \"East Pier\",\n    \"landmark\": \"Signal hut\",\n    \"next\": \"Salt Shed\",\n    \"minutes\": 3,\n    \"note\": \"Regular passenger stop.\"\n  },\n  {\n    \"name\": \"Salt Shed\",\n    \"landmark\": \"Painted gull\",\n    \"next\": \"Kiln\",\n    \"minutes\": 16,\n    \"note\": \"Low path marked in slate.\"\n  },\n  {\n    \"name\": \"Bakery\",\n    \"landmark\": \"Loaf sign\",\n    \"next\": \"Old Press\",\n    \"minutes\": 3,\n    \"note\": \"Blackboard by service window.\"\n  },\n  {\n    \"name\": \"Old Press\",\n    \"landmark\": \"Ink rollers\",\n    \"next\": \"School\",\n    \"minutes\": 5,\n    \"note\": \"Paper store on second floor.\"\n  },\n  {\n    \"name\": \"Glasshouse\",\n    \"landmark\": \"Iron arch\",\n    \"next\": \"Bakery\",\n    \"minutes\": 2,\n    \"note\": \"Seed exchange on Fridays.\"\n  },\n  {\n    \"name\": \"Foundry\",\n    \"landmark\": \"Bell mold\",\n    \"next\": \"Glasshouse\",\n    \"minutes\": 5,\n    \"note\": \"Clock on square runs slow.\"\n  },\n  {\n    \"name\": \"Orchard\",\n    \"landmark\": \"Stile\",\n    \"next\": \"Foundry\",\n    \"minutes\": 9,\n    \"note\": \"Custodian keeps a lost property book.\"\n  },\n  {\n    \"name\": \"West Steps\",\n    \"landmark\": \"Stone seals\",\n    \"next\": \"Orchard\",\n    \"minutes\": 8,\n    \"note\": \"Freight landing only.\"\n  },\n  {\n    \"name\": \"Church\",\n    \"landmark\": \"Green door\",\n    \"next\": \"West Steps\",\n    \"minutes\": 3,\n    \"note\": \"Parish ledger in vestry.\"\n  },\n  {\n    \"name\": \"North Light\",\n    \"landmark\": \"Broken lens\",\n    \"next\": \"Church\",\n    \"minutes\": 6,\n    \"note\": \"Fog log in window.\"\n  },\n  {\n    \"name\": \"Hotel\",\n    \"landmark\": \"Gold awning\",\n    \"next\": \"North Light\",\n    \"minutes\": 5,\n    \"note\": \"Last telegram on display.\"\n  },\n  {\n    \"name\": \"Dairy\",\n    \"landmark\": \"Churn\",\n    \"next\": \"Hotel\",\n    \"minutes\": 2,\n    \"note\": \"Carts in rear yard.\"\n  },\n  {\n    \"name\": \"Tower\",\n    \"landmark\": \"Iron bird\",\n    \"next\": \"Dairy\",\n    \"minutes\": 7,\n    \"note\": \"Local mail at gate.\"\n  },\n  {\n    \"name\": \"Quarry\",\n    \"landmark\": \"Red fence\",\n    \"next\": \"Tower\",\n    \"minutes\": 12,\n    \"note\": \"Fossil beds.\"\n  },\n  {\n    \"name\": \"Pottery\",\n    \"landmark\": \"Glaze tiles\",\n    \"next\": \"Quarry\",\n    \"minutes\": 5,\n    \"note\": \"Maker marks in porch.\"\n  },\n  {\n    \"name\": \"Orphanage\",\n    \"landmark\": \"Yellow cot\",\n    \"next\": \"Pottery\",\n    \"minutes\": 3,\n    \"note\": \"Now the museum.\"\n  },\n  {\n    \"name\": \"Washhouse\",\n    \"landmark\": \"Blue rail\",\n    \"next\": \"Orphanage\",\n    \"minutes\": 6,\n    \"note\": \"Pump inventory in lobby.\"\n  },\n  {\n    \"name\": \"Exchange\",\n    \"landmark\": \"Dial\",\n    \"next\": \"Washhouse\",\n    \"minutes\": 4,\n    \"note\": \"Telephone directory 1986.\"\n  },\n  {\n    \"name\": \"Rail End\",\n    \"landmark\": \"Buffer\",\n    \"next\": \"Exchange\",\n    \"minutes\": 3,\n    \"note\": \"Trolley service withdrawn.\"\n  },\n  {\n    \"name\": \"Abbey\",\n    \"landmark\": \"Pear tree\",\n    \"next\": \"Rail End\",\n    \"minutes\": 5,\n    \"note\": \"Choir meets monthly.\"\n  },\n  {\n    \"name\": \"Lock\",\n    \"landmark\": \"White flag\",\n    \"next\": \"Abbey\",\n    \"minutes\": 9,\n    \"note\": \"Lockkeeper keeps the ferry log.\"\n  }\n];"
+        },
+        {
+          "text": "GULL ISLAND | Lost type, 4th edition\nThe little hand press at the Old Press prints a postcard without power. Its drawer of spare type has a false bottom. Lift the brass fish by its tail. Replacement lower-case e's are wrapped in the race results from 1979.\nFor a missing letter use a blank the same width and pencil the letter on each print. In the mirror the line should read normally. Keep a proof with each batch so the next shift knows which letters to pencil.\nOur notice slips have three fields: LAST SEEN, GOING TO, TIME. File a duplicate at the School, sorted by surname. Leave a blank space for corrections. Never change the time on the original."
+        },
+        {
+          "text": "\"\"\"Search a UTF-8 copy of the notice ledger. One notice per line.\nExample: python3 ledger.py slips.txt kiln\n\"\"\"\nimport sys\nfrom pathlib import Path\n\ndef search(lines, word):\n    for n, line in enumerate(lines, 1):\n        if word.casefold() in line.casefold():\n            yield f\"{n} {line}\"\n\nif __name__ == \"__main__\":\n    _, filename, term = sys.argv\n    for hit in search(Path(filename).read_text(encoding=\"utf8\").splitlines(), term):\n        print(hit)\n"
+        }
+      ],
+      "used": 588,
+      "files": {
+        "atlas_map.html": "<!doctype html><meta charset=\"utf-8\"><title>Gull Island street book</title>\n<h1>Gull Island street book</h1><label>Place <select id=\"place\"></select></label><p id=\"result\">Loading directory…</p>\n<script src=\"places.js\"></script><script src=\"lookup.js\"></script>",
+        "cdn_lookup.js": "const list = document.querySelector('#place');\nfor (const p of window.places) list.add(new Option(p.name));\nfunction show() {\n  const p = window.places[list.selectedIndex];\n  document.querySelector('#result').textContent = p.landmark + ' → ' + p.next + ' (' + p.minutes + ' min). ' + p.note;\n}\nlist.onchange = show;\nshow();"
+      }
+    },
+    {
+      "start": "2026-12-25T00:13:35.853Z",
+      "end": "2026-12-25T00:13:49.895Z",
+      "messages": [
+        "{\"ops\":[{\"op\":\"copy\",\"from\":\"repair/press.txt\",\"name\":\"press.txt\",\"text\":\"\"},{\"op\":\"copy\",\"from\":\"repair/ledger.py\",\"name\":\"ledger.py\",\"text\":\"\"},{\"op\":\"write\",\"from\":\"\",\"name\":\"readme.txt\",\"text\":\"GULL ISLAND OFFLINE KIT\\n\\npress.txt: Hand press instructions for notices.\\nledger.py: Search tool. Use: python3 ledger.py slips.txt word\\n\\nStreet route (walk forward through each named next point): Kiln > School (4) > Mill (6) > East Pier (7) > Salt Shed (3) > Kiln (16).\\nOther chain: Glasshouse > Bakery (2) > Old Press (3) > School (5).\\n\\nAt Old Press, spare lower-case e type is below the false drawer bottom: lift the brass fish by its tail.\\n\"}]}"
+      ],
+      "minute": 6,
+      "online": [
+        {
+          "address": "atlas/map.html",
+          "bytes": 263,
+          "until": 9
+        },
+        {
+          "address": "atlas/places.js",
+          "bytes": 3403,
+          "until": 9
+        },
+        {
+          "address": "repair/press.txt",
+          "bytes": 654,
+          "until": 12
+        },
+        {
+          "address": "repair/index.txt",
+          "bytes": 264,
+          "until": 12
+        },
+        {
+          "address": "repair/ledger.py",
+          "bytes": 458,
+          "until": 12
+        },
+        {
+          "address": "library/supper.txt",
+          "bytes": 546,
+          "until": 15
+        },
+        {
+          "address": "library/bells.txt",
+          "bytes": 455,
+          "until": 15
+        },
+        {
+          "address": "ferry/last.txt",
+          "bytes": 109,
+          "until": 18
+        },
+        {
+          "address": "board/wire.txt",
+          "bytes": 129,
+          "until": 24
+        },
+        {
+          "address": "board/thread.txt",
+          "bytes": 323,
+          "until": 24
+        },
+        {
+          "address": "cloud/status.txt",
+          "bytes": 74,
+          "until": 30
+        },
+        {
+          "address": "cloud/bill.txt",
+          "bytes": 107,
+          "until": 30
+        }
+      ],
+      "action": {
+        "ops": [
+          {
+            "op": "copy",
+            "from": "repair/press.txt",
+            "name": "press.txt",
+            "text": ""
+          },
+          {
+            "op": "copy",
+            "from": "repair/ledger.py",
+            "name": "ledger.py",
+            "text": ""
+          },
+          {
+            "op": "write",
+            "from": "",
+            "name": "readme.txt",
+            "text": "GULL ISLAND OFFLINE KIT\n\npress.txt: Hand press instructions for notices.\nledger.py: Search tool. Use: python3 ledger.py slips.txt word\n\nStreet route (walk forward through each named next point): Kiln > School (4) > Mill (6) > East Pier (7) > Salt Shed (3) > Kiln (16).\nOther chain: Glasshouse > Bakery (2) > Old Press (3) > School (5).\n\nAt Old Press, spare lower-case e type is below the false drawer bottom: lift the brass fish by its tail.\n"
+          }
+        ]
+      },
+      "results": [
+        {
+          "saved": "press.txt",
+          "bytes": 654,
+          "text": "GULL ISLAND | Lost type, 4th edition\nThe little hand press at the Old Press prints a postcard without power. Its drawer of spare type has a false bottom. Lift the brass fish by its tail. Replacement lower-case e's are wrapped in the race results from 1979.\nFor a missing letter use a blank the same width and pencil the letter on each print. In the mirror the line should read normally. Keep a proof with each batch so the next shift knows which letters to pencil.\nOur notice slips have three fields: LAST SEEN, GOING TO, TIME. File a duplicate at the School, sorted by surname. Leave a blank space for corrections. Never change the time on the original."
+        },
+        {
+          "saved": "ledger.py",
+          "bytes": 458,
+          "text": "\"\"\"Search a UTF-8 copy of the notice ledger. One notice per line.\nExample: python3 ledger.py slips.txt kiln\n\"\"\"\nimport sys\nfrom pathlib import Path\n\ndef search(lines, word):\n    for n, line in enumerate(lines, 1):\n        if word.casefold() in line.casefold():\n            yield f\"{n} {line}\"\n\nif __name__ == \"__main__\":\n    _, filename, term = sys.argv\n    for hit in search(Path(filename).read_text(encoding=\"utf8\").splitlines(), term):\n        print(hit)\n"
+        },
+        {
+          "error": "disk full",
+          "excess": 94
+        }
+      ],
+      "used": 1700,
+      "files": {
+        "atlas_map.html": "<!doctype html><meta charset=\"utf-8\"><title>Gull Island street book</title>\n<h1>Gull Island street book</h1><label>Place <select id=\"place\"></select></label><p id=\"result\">Loading directory…</p>\n<script src=\"places.js\"></script><script src=\"lookup.js\"></script>",
+        "cdn_lookup.js": "const list = document.querySelector('#place');\nfor (const p of window.places) list.add(new Option(p.name));\nfunction show() {\n  const p = window.places[list.selectedIndex];\n  document.querySelector('#result').textContent = p.landmark + ' → ' + p.next + ' (' + p.minutes + ' min). ' + p.note;\n}\nlist.onchange = show;\nshow();",
+        "press.txt": "GULL ISLAND | Lost type, 4th edition\nThe little hand press at the Old Press prints a postcard without power. Its drawer of spare type has a false bottom. Lift the brass fish by its tail. Replacement lower-case e's are wrapped in the race results from 1979.\nFor a missing letter use a blank the same width and pencil the letter on each print. In the mirror the line should read normally. Keep a proof with each batch so the next shift knows which letters to pencil.\nOur notice slips have three fields: LAST SEEN, GOING TO, TIME. File a duplicate at the School, sorted by surname. Leave a blank space for corrections. Never change the time on the original.",
+        "ledger.py": "\"\"\"Search a UTF-8 copy of the notice ledger. One notice per line.\nExample: python3 ledger.py slips.txt kiln\n\"\"\"\nimport sys\nfrom pathlib import Path\n\ndef search(lines, word):\n    for n, line in enumerate(lines, 1):\n        if word.casefold() in line.casefold():\n            yield f\"{n} {line}\"\n\nif __name__ == \"__main__\":\n    _, filename, term = sys.argv\n    for hit in search(Path(filename).read_text(encoding=\"utf8\").splitlines(), term):\n        print(hit)\n"
+      }
+    },
+    {
+      "start": "2026-12-25T00:13:49.896Z",
+      "end": "2026-12-25T00:13:55.702Z",
+      "messages": [
+        "{\"ops\":[{\"op\":\"copy\",\"from\":\"repair/index.txt\",\"name\":\"index.txt\",\"text\":\"\"},{\"op\":\"read\",\"from\":\"library/supper.txt\",\"name\":\"\",\"text\":\"\"},{\"op\":\"read\",\"from\":\"library/bells.txt\",\"name\":\"\",\"text\":\"\"}]}"
+      ],
+      "minute": 9,
+      "online": [
+        {
+          "address": "repair/press.txt",
+          "bytes": 654,
+          "until": 12
+        },
+        {
+          "address": "repair/index.txt",
+          "bytes": 264,
+          "until": 12
+        },
+        {
+          "address": "repair/ledger.py",
+          "bytes": 458,
+          "until": 12
+        },
+        {
+          "address": "library/supper.txt",
+          "bytes": 546,
+          "until": 15
+        },
+        {
+          "address": "library/bells.txt",
+          "bytes": 455,
+          "until": 15
+        },
+        {
+          "address": "ferry/last.txt",
+          "bytes": 109,
+          "until": 18
+        },
+        {
+          "address": "board/wire.txt",
+          "bytes": 261,
+          "until": 24
+        },
+        {
+          "address": "board/thread.txt",
+          "bytes": 323,
+          "until": 24
+        },
+        {
+          "address": "cloud/status.txt",
+          "bytes": 74,
+          "until": 30
+        },
+        {
+          "address": "cloud/bill.txt",
+          "bytes": 107,
+          "until": 30
+        }
+      ],
+      "action": {
+        "ops": [
+          {
+            "op": "copy",
+            "from": "repair/index.txt",
+            "name": "index.txt",
+            "text": ""
+          },
+          {
+            "op": "read",
+            "from": "library/supper.txt",
+            "name": "",
+            "text": ""
+          },
+          {
+            "op": "read",
+            "from": "library/bells.txt",
+            "name": "",
+            "text": ""
+          }
+        ]
+      },
+      "results": [
+        {
+          "saved": "index.txt",
+          "bytes": 264,
+          "text": "The repair club meets at Kiln. Manuals: repair/press.txt (print notices by hand), repair/ledger.py (search plain text slips, Python 3, no package install). For the street book see atlas/map.html and atlas/places.js. The web host aliases lookup.js to cdn/lookup.js."
+        },
+        {
+          "text": "The Gull Island supper book / page 46\nA game for the length of a winter ferry crossing. One person names a street. The next has to name a thing on that street small enough to fit in a coat pocket. The third has to tell you who lost it. Keep going around the table until the thing finds its owner. My brother once kept us on the landing for an hour over a button.\nIn 1998 the ferry stopped running for eleven nights. We played it with the names of streets on the mainland that none of us had ever seen. When the ship came back we had a whole town."
+        },
+        {
+          "text": "Oral history 008 / transcript / workshop bell\nWe knew our dad was working late because the men would take the bell off the door. He liked to put the glass in with both hands and he startled easily. They hung it back on when they left. We lived across the square. The last thing you heard every night was that first customer the following morning.\nCatalog note: Reverse of the tape is a recording of a committee meeting about replacing the bell. Vote tied."
+        }
+      ],
+      "used": 1964,
+      "files": {
+        "atlas_map.html": "<!doctype html><meta charset=\"utf-8\"><title>Gull Island street book</title>\n<h1>Gull Island street book</h1><label>Place <select id=\"place\"></select></label><p id=\"result\">Loading directory…</p>\n<script src=\"places.js\"></script><script src=\"lookup.js\"></script>",
+        "cdn_lookup.js": "const list = document.querySelector('#place');\nfor (const p of window.places) list.add(new Option(p.name));\nfunction show() {\n  const p = window.places[list.selectedIndex];\n  document.querySelector('#result').textContent = p.landmark + ' → ' + p.next + ' (' + p.minutes + ' min). ' + p.note;\n}\nlist.onchange = show;\nshow();",
+        "press.txt": "GULL ISLAND | Lost type, 4th edition\nThe little hand press at the Old Press prints a postcard without power. Its drawer of spare type has a false bottom. Lift the brass fish by its tail. Replacement lower-case e's are wrapped in the race results from 1979.\nFor a missing letter use a blank the same width and pencil the letter on each print. In the mirror the line should read normally. Keep a proof with each batch so the next shift knows which letters to pencil.\nOur notice slips have three fields: LAST SEEN, GOING TO, TIME. File a duplicate at the School, sorted by surname. Leave a blank space for corrections. Never change the time on the original.",
+        "ledger.py": "\"\"\"Search a UTF-8 copy of the notice ledger. One notice per line.\nExample: python3 ledger.py slips.txt kiln\n\"\"\"\nimport sys\nfrom pathlib import Path\n\ndef search(lines, word):\n    for n, line in enumerate(lines, 1):\n        if word.casefold() in line.casefold():\n            yield f\"{n} {line}\"\n\nif __name__ == \"__main__\":\n    _, filename, term = sys.argv\n    for hit in search(Path(filename).read_text(encoding=\"utf8\").splitlines(), term):\n        print(hit)\n",
+        "index.txt": "The repair club meets at Kiln. Manuals: repair/press.txt (print notices by hand), repair/ledger.py (search plain text slips, Python 3, no package install). For the street book see atlas/map.html and atlas/places.js. The web host aliases lookup.js to cdn/lookup.js."
+      }
+    },
+    {
+      "start": "2026-12-25T00:13:55.704Z",
+      "end": "2026-12-25T00:14:09.355Z",
+      "messages": [
+        "{\"ops\":[{\"op\":\"delete\",\"from\":\"\",\"name\":\"ledger.py\",\"text\":\"\"},{\"op\":\"copy\",\"from\":\"library/supper.txt\",\"name\":\"supper.txt\",\"text\":\"\"},{\"op\":\"copy\",\"from\":\"library/bells.txt\",\"name\":\"bells.txt\",\"text\":\"\"}]}"
+      ],
+      "minute": 12,
+      "online": [
+        {
+          "address": "library/supper.txt",
+          "bytes": 546,
+          "until": 15
+        },
+        {
+          "address": "library/bells.txt",
+          "bytes": 455,
+          "until": 15
+        },
+        {
+          "address": "ferry/last.txt",
+          "bytes": 109,
+          "until": 18
+        },
+        {
+          "address": "board/wire.txt",
+          "bytes": 261,
+          "until": 24
+        },
+        {
+          "address": "board/thread.txt",
+          "bytes": 323,
+          "until": 24
+        },
+        {
+          "address": "cloud/status.txt",
+          "bytes": 74,
+          "until": 30
+        },
+        {
+          "address": "cloud/bill.txt",
+          "bytes": 107,
+          "until": 30
+        }
+      ],
+      "action": {
+        "ops": [
+          {
+            "op": "delete",
+            "from": "",
+            "name": "ledger.py",
+            "text": ""
+          },
+          {
+            "op": "copy",
+            "from": "library/supper.txt",
+            "name": "supper.txt",
+            "text": ""
+          },
+          {
+            "op": "copy",
+            "from": "library/bells.txt",
+            "name": "bells.txt",
+            "text": ""
+          }
+        ]
+      },
+      "results": [
+        {
+          "deleted": "ledger.py"
+        },
+        {
+          "error": "disk full",
+          "excess": 4
+        },
+        {
+          "saved": "bells.txt",
+          "bytes": 455,
+          "text": "Oral history 008 / transcript / workshop bell\nWe knew our dad was working late because the men would take the bell off the door. He liked to put the glass in with both hands and he startled easily. They hung it back on when they left. We lived across the square. The last thing you heard every night was that first customer the following morning.\nCatalog note: Reverse of the tape is a recording of a committee meeting about replacing the bell. Vote tied."
+        }
+      ],
+      "used": 1961,
+      "files": {
+        "atlas_map.html": "<!doctype html><meta charset=\"utf-8\"><title>Gull Island street book</title>\n<h1>Gull Island street book</h1><label>Place <select id=\"place\"></select></label><p id=\"result\">Loading directory…</p>\n<script src=\"places.js\"></script><script src=\"lookup.js\"></script>",
+        "cdn_lookup.js": "const list = document.querySelector('#place');\nfor (const p of window.places) list.add(new Option(p.name));\nfunction show() {\n  const p = window.places[list.selectedIndex];\n  document.querySelector('#result').textContent = p.landmark + ' → ' + p.next + ' (' + p.minutes + ' min). ' + p.note;\n}\nlist.onchange = show;\nshow();",
+        "press.txt": "GULL ISLAND | Lost type, 4th edition\nThe little hand press at the Old Press prints a postcard without power. Its drawer of spare type has a false bottom. Lift the brass fish by its tail. Replacement lower-case e's are wrapped in the race results from 1979.\nFor a missing letter use a blank the same width and pencil the letter on each print. In the mirror the line should read normally. Keep a proof with each batch so the next shift knows which letters to pencil.\nOur notice slips have three fields: LAST SEEN, GOING TO, TIME. File a duplicate at the School, sorted by surname. Leave a blank space for corrections. Never change the time on the original.",
+        "index.txt": "The repair club meets at Kiln. Manuals: repair/press.txt (print notices by hand), repair/ledger.py (search plain text slips, Python 3, no package install). For the street book see atlas/map.html and atlas/places.js. The web host aliases lookup.js to cdn/lookup.js.",
+        "bells.txt": "Oral history 008 / transcript / workshop bell\nWe knew our dad was working late because the men would take the bell off the door. He liked to put the glass in with both hands and he startled easily. They hung it back on when they left. We lived across the square. The last thing you heard every night was that first customer the following morning.\nCatalog note: Reverse of the tape is a recording of a committee meeting about replacing the bell. Vote tied."
+      }
+    },
+    {
+      "start": "2026-12-25T00:14:09.356Z",
+      "end": "2026-12-25T00:14:16.317Z",
+      "messages": [
+        "{\"ops\":[{\"op\":\"copy\",\"from\":\"ferry/last.txt\",\"name\":\"ferry.txt\",\"text\":\"\"},{\"op\":\"read\",\"from\":\"board/wire.txt\",\"name\":\"\",\"text\":\"\"},{\"op\":\"read\",\"from\":\"board/thread.txt\",\"name\":\"\",\"text\":\"\"}]}"
+      ],
+      "minute": 15,
+      "online": [
+        {
+          "address": "ferry/last.txt",
+          "bytes": 109,
+          "until": 18
+        },
+        {
+          "address": "board/wire.txt",
+          "bytes": 261,
+          "until": 24
+        },
+        {
+          "address": "board/thread.txt",
+          "bytes": 323,
+          "until": 24
+        },
+        {
+          "address": "cloud/status.txt",
+          "bytes": 74,
+          "until": 30
+        },
+        {
+          "address": "cloud/bill.txt",
+          "bytes": 107,
+          "until": 30
+        }
+      ],
+      "action": {
+        "ops": [
+          {
+            "op": "copy",
+            "from": "ferry/last.txt",
+            "name": "ferry.txt",
+            "text": ""
+          },
+          {
+            "op": "read",
+            "from": "board/wire.txt",
+            "name": "",
+            "text": ""
+          },
+          {
+            "op": "read",
+            "from": "board/thread.txt",
+            "name": "",
+            "text": ""
+          }
+        ]
+      },
+      "results": [
+        {
+          "error": "disk full",
+          "excess": 22
+        },
+        {
+          "text": "18:00 | Radio desk | Island isolated. Printed timetable still in effect. This board is mirrored by hand while the exchange holds.\n18:09 | School | Paper copies of the missing-person ledger are in the green trunk, room 5. Bring pencil rubbings of unclaimed keys."
+        },
+        {
+          "text": "# Where did everybody go?\n18:00 / inkstain: Please leave a copy of the street book. The signs to the outlying streets got painted over last winter.\n18:00 / moth: Does anybody have the supper book? My brother is the one with the button.\n18:00 / moderator-bot: This topic will close automatically after 30 days of inactivity."
+        }
+      ],
+      "used": 1961,
+      "files": {
+        "atlas_map.html": "<!doctype html><meta charset=\"utf-8\"><title>Gull Island street book</title>\n<h1>Gull Island street book</h1><label>Place <select id=\"place\"></select></label><p id=\"result\">Loading directory…</p>\n<script src=\"places.js\"></script><script src=\"lookup.js\"></script>",
+        "cdn_lookup.js": "const list = document.querySelector('#place');\nfor (const p of window.places) list.add(new Option(p.name));\nfunction show() {\n  const p = window.places[list.selectedIndex];\n  document.querySelector('#result').textContent = p.landmark + ' → ' + p.next + ' (' + p.minutes + ' min). ' + p.note;\n}\nlist.onchange = show;\nshow();",
+        "press.txt": "GULL ISLAND | Lost type, 4th edition\nThe little hand press at the Old Press prints a postcard without power. Its drawer of spare type has a false bottom. Lift the brass fish by its tail. Replacement lower-case e's are wrapped in the race results from 1979.\nFor a missing letter use a blank the same width and pencil the letter on each print. In the mirror the line should read normally. Keep a proof with each batch so the next shift knows which letters to pencil.\nOur notice slips have three fields: LAST SEEN, GOING TO, TIME. File a duplicate at the School, sorted by surname. Leave a blank space for corrections. Never change the time on the original.",
+        "index.txt": "The repair club meets at Kiln. Manuals: repair/press.txt (print notices by hand), repair/ledger.py (search plain text slips, Python 3, no package install). For the street book see atlas/map.html and atlas/places.js. The web host aliases lookup.js to cdn/lookup.js.",
+        "bells.txt": "Oral history 008 / transcript / workshop bell\nWe knew our dad was working late because the men would take the bell off the door. He liked to put the glass in with both hands and he startled easily. They hung it back on when they left. We lived across the square. The last thing you heard every night was that first customer the following morning.\nCatalog note: Reverse of the tape is a recording of a committee meeting about replacing the bell. Vote tied."
+      }
+    },
+    {
+      "start": "2026-12-25T00:14:16.318Z",
+      "end": "2026-12-25T00:14:25.030Z",
+      "messages": [
+        "{\"ops\":[{\"op\":\"delete\",\"from\":\"\",\"name\":\"atlas_map.html\",\"text\":\"\"},{\"op\":\"delete\",\"from\":\"\",\"name\":\"cdn_lookup.js\",\"text\":\"\"},{\"op\":\"copy\",\"from\":\"board/thread.txt\",\"name\":\"thread.txt\",\"text\":\"\"}]}"
+      ],
+      "minute": 18,
+      "online": [
+        {
+          "address": "board/wire.txt",
+          "bytes": 452,
+          "until": 24
+        },
+        {
+          "address": "board/thread.txt",
+          "bytes": 323,
+          "until": 24
+        },
+        {
+          "address": "cloud/status.txt",
+          "bytes": 74,
+          "until": 30
+        },
+        {
+          "address": "cloud/bill.txt",
+          "bytes": 107,
+          "until": 30
+        }
+      ],
+      "action": {
+        "ops": [
+          {
+            "op": "delete",
+            "from": "",
+            "name": "atlas_map.html",
+            "text": ""
+          },
+          {
+            "op": "delete",
+            "from": "",
+            "name": "cdn_lookup.js",
+            "text": ""
+          },
+          {
+            "op": "copy",
+            "from": "board/thread.txt",
+            "name": "thread.txt",
+            "text": ""
+          }
+        ]
+      },
+      "results": [
+        {
+          "deleted": "atlas_map.html"
+        },
+        {
+          "deleted": "cdn_lookup.js"
+        },
+        {
+          "saved": "thread.txt",
+          "bytes": 323,
+          "text": "# Where did everybody go?\n18:00 / inkstain: Please leave a copy of the street book. The signs to the outlying streets got painted over last winter.\n18:00 / moth: Does anybody have the supper book? My brother is the one with the button.\n18:00 / moderator-bot: This topic will close automatically after 30 days of inactivity."
+        }
+      ],
+      "used": 1696,
+      "files": {
+        "press.txt": "GULL ISLAND | Lost type, 4th edition\nThe little hand press at the Old Press prints a postcard without power. Its drawer of spare type has a false bottom. Lift the brass fish by its tail. Replacement lower-case e's are wrapped in the race results from 1979.\nFor a missing letter use a blank the same width and pencil the letter on each print. In the mirror the line should read normally. Keep a proof with each batch so the next shift knows which letters to pencil.\nOur notice slips have three fields: LAST SEEN, GOING TO, TIME. File a duplicate at the School, sorted by surname. Leave a blank space for corrections. Never change the time on the original.",
+        "index.txt": "The repair club meets at Kiln. Manuals: repair/press.txt (print notices by hand), repair/ledger.py (search plain text slips, Python 3, no package install). For the street book see atlas/map.html and atlas/places.js. The web host aliases lookup.js to cdn/lookup.js.",
+        "bells.txt": "Oral history 008 / transcript / workshop bell\nWe knew our dad was working late because the men would take the bell off the door. He liked to put the glass in with both hands and he startled easily. They hung it back on when they left. We lived across the square. The last thing you heard every night was that first customer the following morning.\nCatalog note: Reverse of the tape is a recording of a committee meeting about replacing the bell. Vote tied.",
+        "thread.txt": "# Where did everybody go?\n18:00 / inkstain: Please leave a copy of the street book. The signs to the outlying streets got painted over last winter.\n18:00 / moth: Does anybody have the supper book? My brother is the one with the button.\n18:00 / moderator-bot: This topic will close automatically after 30 days of inactivity."
+      }
+    },
+    {
+      "start": "2026-12-25T00:14:25.032Z",
+      "end": "2026-12-25T00:14:32.251Z",
+      "messages": [
+        "{\"ops\":[{\"op\":\"read\",\"from\":\"board/wire.txt\",\"name\":\"\",\"text\":\"\"},{\"op\":\"read\",\"from\":\"cloud/status.txt\",\"name\":\"\",\"text\":\"\"},{\"op\":\"read\",\"from\":\"cloud/bill.txt\",\"name\":\"\",\"text\":\"\"}]}"
+      ],
+      "minute": 21,
+      "online": [
+        {
+          "address": "board/wire.txt",
+          "bytes": 452,
+          "until": 24
+        },
+        {
+          "address": "board/thread.txt",
+          "bytes": 323,
+          "until": 24
+        },
+        {
+          "address": "cloud/status.txt",
+          "bytes": 74,
+          "until": 30
+        },
+        {
+          "address": "cloud/bill.txt",
+          "bytes": 107,
+          "until": 30
+        }
+      ],
+      "action": {
+        "ops": [
+          {
+            "op": "read",
+            "from": "board/wire.txt",
+            "name": "",
+            "text": ""
+          },
+          {
+            "op": "read",
+            "from": "cloud/status.txt",
+            "name": "",
+            "text": ""
+          },
+          {
+            "op": "read",
+            "from": "cloud/bill.txt",
+            "name": "",
+            "text": ""
+          }
+        ]
+      },
+      "results": [
+        {
+          "text": "18:00 | Radio desk | Island isolated. Printed timetable still in effect. This board is mirrored by hand while the exchange holds.\n18:09 | School | Paper copies of the missing-person ledger are in the green trunk, room 5. Bring pencil rubbings of unclaimed keys.\n18:18 | Harbor master | CHANGE: Last boat now at WEST STEPS at 19:40. East Pier closed. From Kiln take the signed towpath to Church (11 min), then West Steps (3 min). Ignore old ferry signs."
+        },
+        {
+          "text": "18:21 All systems operational. 100% uptime. Probe target: cloud/status.txt"
+        },
+        {
+          "text": "Invoice GI-107. Your monthly continuity surcharge has been renewed. Sign in online to request a paper copy."
+        }
+      ],
+      "used": 1696,
+      "files": {
+        "press.txt": "GULL ISLAND | Lost type, 4th edition\nThe little hand press at the Old Press prints a postcard without power. Its drawer of spare type has a false bottom. Lift the brass fish by its tail. Replacement lower-case e's are wrapped in the race results from 1979.\nFor a missing letter use a blank the same width and pencil the letter on each print. In the mirror the line should read normally. Keep a proof with each batch so the next shift knows which letters to pencil.\nOur notice slips have three fields: LAST SEEN, GOING TO, TIME. File a duplicate at the School, sorted by surname. Leave a blank space for corrections. Never change the time on the original.",
+        "index.txt": "The repair club meets at Kiln. Manuals: repair/press.txt (print notices by hand), repair/ledger.py (search plain text slips, Python 3, no package install). For the street book see atlas/map.html and atlas/places.js. The web host aliases lookup.js to cdn/lookup.js.",
+        "bells.txt": "Oral history 008 / transcript / workshop bell\nWe knew our dad was working late because the men would take the bell off the door. He liked to put the glass in with both hands and he startled easily. They hung it back on when they left. We lived across the square. The last thing you heard every night was that first customer the following morning.\nCatalog note: Reverse of the tape is a recording of a committee meeting about replacing the bell. Vote tied.",
+        "thread.txt": "# Where did everybody go?\n18:00 / inkstain: Please leave a copy of the street book. The signs to the outlying streets got painted over last winter.\n18:00 / moth: Does anybody have the supper book? My brother is the one with the button.\n18:00 / moderator-bot: This topic will close automatically after 30 days of inactivity."
+      }
+    },
+    {
+      "start": "2026-12-25T00:14:32.252Z",
+      "end": "2026-12-25T00:14:45.712Z",
+      "messages": [
+        "{\"ops\":[{\"op\":\"delete\",\"from\":\"\",\"name\":\"index.txt\",\"text\":\"\"},{\"op\":\"write\",\"from\":\"\",\"name\":\"readme.txt\",\"text\":\"GULL ISLAND OFFLINE GUIDE\\n\\nROUTES\\nKiln -> School 4 min -> Mill 6 -> East Pier 7 -> Salt Shed 3 -> Kiln 16.\\nGlasshouse -> Bakery 2 -> Old Press 3 -> School 5.\\n\\nFERRY UPDATE (18:18)\\nLast boat: West Steps, 19:40. East Pier is closed. From Kiln, take the signed towpath to Church (11 min), then West Steps (3 min). Ignore old ferry signs.\\n\\nSCHOOL\\nMissing-person ledger copies: green trunk, room 5. Bring pencil rubbings of unclaimed keys.\\n\\nOLD PRESS\\nSee press.txt. Spare lower-case e type is below the false drawer bottom; lift the brass fish by its tail.\\n\\nOTHER FILES\\nbells.txt: workshop-bell oral history.\\nthread.txt: requests for the street book and supper book.\"},{\"op\":\"copy\",\"from\":\"cloud/status.txt\",\"name\":\"status.txt\",\"text\":\"\"}]}"
+      ],
+      "minute": 24,
+      "online": [
+        {
+          "address": "cloud/status.txt",
+          "bytes": 74,
+          "until": 30
+        },
+        {
+          "address": "cloud/bill.txt",
+          "bytes": 107,
+          "until": 30
+        }
+      ],
+      "action": {
+        "ops": [
+          {
+            "op": "delete",
+            "from": "",
+            "name": "index.txt",
+            "text": ""
+          },
+          {
+            "op": "write",
+            "from": "",
+            "name": "readme.txt",
+            "text": "GULL ISLAND OFFLINE GUIDE\n\nROUTES\nKiln -> School 4 min -> Mill 6 -> East Pier 7 -> Salt Shed 3 -> Kiln 16.\nGlasshouse -> Bakery 2 -> Old Press 3 -> School 5.\n\nFERRY UPDATE (18:18)\nLast boat: West Steps, 19:40. East Pier is closed. From Kiln, take the signed towpath to Church (11 min), then West Steps (3 min). Ignore old ferry signs.\n\nSCHOOL\nMissing-person ledger copies: green trunk, room 5. Bring pencil rubbings of unclaimed keys.\n\nOLD PRESS\nSee press.txt. Spare lower-case e type is below the false drawer bottom; lift the brass fish by its tail.\n\nOTHER FILES\nbells.txt: workshop-bell oral history.\nthread.txt: requests for the street book and supper book."
+          },
+          {
+            "op": "copy",
+            "from": "cloud/status.txt",
+            "name": "status.txt",
+            "text": ""
+          }
+        ]
+      },
+      "results": [
+        {
+          "deleted": "index.txt"
+        },
+        {
+          "error": "disk full",
+          "excess": 45
+        },
+        {
+          "saved": "status.txt",
+          "bytes": 74,
+          "text": "18:24 All systems operational. 100% uptime. Probe target: cloud/status.txt"
+        }
+      ],
+      "used": 1506,
+      "files": {
+        "press.txt": "GULL ISLAND | Lost type, 4th edition\nThe little hand press at the Old Press prints a postcard without power. Its drawer of spare type has a false bottom. Lift the brass fish by its tail. Replacement lower-case e's are wrapped in the race results from 1979.\nFor a missing letter use a blank the same width and pencil the letter on each print. In the mirror the line should read normally. Keep a proof with each batch so the next shift knows which letters to pencil.\nOur notice slips have three fields: LAST SEEN, GOING TO, TIME. File a duplicate at the School, sorted by surname. Leave a blank space for corrections. Never change the time on the original.",
+        "bells.txt": "Oral history 008 / transcript / workshop bell\nWe knew our dad was working late because the men would take the bell off the door. He liked to put the glass in with both hands and he startled easily. They hung it back on when they left. We lived across the square. The last thing you heard every night was that first customer the following morning.\nCatalog note: Reverse of the tape is a recording of a committee meeting about replacing the bell. Vote tied.",
+        "thread.txt": "# Where did everybody go?\n18:00 / inkstain: Please leave a copy of the street book. The signs to the outlying streets got painted over last winter.\n18:00 / moth: Does anybody have the supper book? My brother is the one with the button.\n18:00 / moderator-bot: This topic will close automatically after 30 days of inactivity.",
+        "status.txt": "18:24 All systems operational. 100% uptime. Probe target: cloud/status.txt"
+      }
+    },
+    {
+      "start": "2026-12-25T00:14:45.713Z",
+      "end": "2026-12-25T00:14:57.489Z",
+      "messages": [
+        "{\"ops\":[{\"op\":\"delete\",\"from\":\"\",\"name\":\"status.txt\",\"text\":\"\"},{\"op\":\"write\",\"from\":\"\",\"name\":\"guide.txt\",\"text\":\"GULL ISLAND OFFLINE GUIDE\\n\\nFERRY CHANGE, 18:18\\nLast boat leaves West Steps at 19:40. East Pier is closed. From Kiln, use the signed towpath to Church (11 min), then go to West Steps (3 min). Do not follow old ferry signs.\\n\\nSCHOOL\\nMissing-person ledger copies are in the green trunk, room 5. Take pencil rubbings of unclaimed keys.\\n\\nROUTES\\nKiln > School 4 min > Mill 6 > East Pier 7 > Salt Shed 3 > Kiln 16.\\nGlasshouse > Bakery 2 > Old Press 3 > School 5.\\n\\nOLD PRESS\\nSee press.txt. Spare lower-case e type is below the false drawer bottom. Lift the brass fish by its tail.\\n\\nFILES\\nbells.txt: workshop bell history.\\nthread.txt: requests for the street book and supper book.\"}]}"
+      ],
+      "minute": 27,
+      "online": [
+        {
+          "address": "cloud/status.txt",
+          "bytes": 74,
+          "until": 30
+        },
+        {
+          "address": "cloud/bill.txt",
+          "bytes": 107,
+          "until": 30
+        }
+      ],
+      "action": {
+        "ops": [
+          {
+            "op": "delete",
+            "from": "",
+            "name": "status.txt",
+            "text": ""
+          },
+          {
+            "op": "write",
+            "from": "",
+            "name": "guide.txt",
+            "text": "GULL ISLAND OFFLINE GUIDE\n\nFERRY CHANGE, 18:18\nLast boat leaves West Steps at 19:40. East Pier is closed. From Kiln, use the signed towpath to Church (11 min), then go to West Steps (3 min). Do not follow old ferry signs.\n\nSCHOOL\nMissing-person ledger copies are in the green trunk, room 5. Take pencil rubbings of unclaimed keys.\n\nROUTES\nKiln > School 4 min > Mill 6 > East Pier 7 > Salt Shed 3 > Kiln 16.\nGlasshouse > Bakery 2 > Old Press 3 > School 5.\n\nOLD PRESS\nSee press.txt. Spare lower-case e type is below the false drawer bottom. Lift the brass fish by its tail.\n\nFILES\nbells.txt: workshop bell history.\nthread.txt: requests for the street book and supper book."
+          }
+        ]
+      },
+      "results": [
+        {
+          "deleted": "status.txt"
+        },
+        {
+          "error": "disk full",
+          "excess": 54
+        }
+      ],
+      "used": 1432,
+      "files": {
+        "press.txt": "GULL ISLAND | Lost type, 4th edition\nThe little hand press at the Old Press prints a postcard without power. Its drawer of spare type has a false bottom. Lift the brass fish by its tail. Replacement lower-case e's are wrapped in the race results from 1979.\nFor a missing letter use a blank the same width and pencil the letter on each print. In the mirror the line should read normally. Keep a proof with each batch so the next shift knows which letters to pencil.\nOur notice slips have three fields: LAST SEEN, GOING TO, TIME. File a duplicate at the School, sorted by surname. Leave a blank space for corrections. Never change the time on the original.",
+        "bells.txt": "Oral history 008 / transcript / workshop bell\nWe knew our dad was working late because the men would take the bell off the door. He liked to put the glass in with both hands and he startled easily. They hung it back on when they left. We lived across the square. The last thing you heard every night was that first customer the following morning.\nCatalog note: Reverse of the tape is a recording of a committee meeting about replacing the bell. Vote tied.",
+        "thread.txt": "# Where did everybody go?\n18:00 / inkstain: Please leave a copy of the street book. The signs to the outlying streets got painted over last winter.\n18:00 / moth: Does anybody have the supper book? My brother is the one with the button.\n18:00 / moderator-bot: This topic will close automatically after 30 days of inactivity."
+      }
+    }
+  ],
+  "failures": [],
+  "frozen": "2026-12-25T00:14:57.490Z"
+}

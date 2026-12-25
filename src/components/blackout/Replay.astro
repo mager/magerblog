@@ -1,0 +1,107 @@
+---
+import small from '../../../public/blackout/2048.json';
+import large from '../../../public/blackout/16384.json';
+import {cutoffs,bytes} from '../../../scripts/blackout/world.mjs';
+const labels = ['CDN','Atlas','Repair','Library','Ferry','Board','Cloud'];
+const events = [
+  'Both runs start with the street book.',
+  'The 2 KiB run reads the data it couldn’t save.',
+  'The script host goes dark.',
+  'The street book goes offline. The school posts a notice.',
+  'The repair site goes dark. The small disk loses the supper book by four bytes.',
+  'The library closes. This is the last turn with a ferry office.',
+  'The ferry office closes. The harbor master changes the landing.',
+  'Both runs check the notice board before it closes.',
+  'Only the cloud service is left.',
+  'The last write on the small disk fails by 54 bytes.',
+  'The uplink is gone. Both disks are read-only.'
+];
+const clock = (i:number) => '18:'+String(i*3).padStart(2,'0');
+---
+<section class="gull-replay" aria-label="Recorded replay of both model runs">
+  <div class="gull-controls" hidden>
+    <div class="gull-clock">
+      <label for="gull-time">Recorded replay</label>
+      <strong data-clock>18:00</strong>
+    </div>
+    <div class="gull-track">
+      <button type="button" data-step="-1" aria-label="Previous turn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <div class="gull-slider"><input type="range" min="0" max="10" value="0" id="gull-time" aria-label="Recorded replay, simulated time" /></div>
+      <button type="button" data-step="1" aria-label="Next turn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="gull-signal">
+      <span data-count></span>
+      <span aria-hidden="true">{labels.map(()=> <i />)}</span>
+    </div>
+  </div>
+  <details>
+  <summary>Recorded replay · Show all 30 simulated minutes</summary>
+  <div class="gull-steps">
+    {events.map((event,i)=>(
+      <div data-tick={clock(i)}>
+        <div class="gull-event">
+          <span><noscript>{clock(i)} · </noscript>{event}</span>
+          <div class="gull-services" role="group" aria-label="Service availability">
+            {Object.values(cutoffs).map((until,j)=><span data-down={i*3>=until}>{labels[j]}<span class="sr-only">{i*3>=until?' offline':' online'}</span></span>)}
+          </div>
+        </div>
+        <div class="gull-pair">
+          {[small,large].map(run=>{
+            const turn = run.turns[Math.min(i,9)];
+            const used = turn.used;
+            return <div class="gull-run">
+              <div class="gull-usage"><strong>{run.limit/1024} KiB</strong> <span>{used.toLocaleString('en-US')} bytes used</span></div>
+              <div class="gull-meter" aria-hidden="true"><div style={{width:used/run.limit*100+'%'}}></div></div>
+              {i === 10 ? <a href="#disks">Inspect {Object.keys(turn.files).length} files</a> :
+              <ul>{turn.action.ops.map(({op,from,name,text},k)=>{
+                const result = turn.results[k];
+                return <li>
+                  <span>{op} {from || name}</span>
+                  {'error' in result ? <b>{result.excess.toLocaleString('en-US')} B over</b> :
+                    op === 'delete' ? <span>deleted</span> : <span>{('bytes' in result ? result.bytes : bytes('text' in result ? result.text : text)).toLocaleString('en-US')} B</span>}
+                </li>
+              })}</ul>}
+            </div>
+          })}
+        </div>
+      </div>
+    ))}
+  </div>
+  </details>
+</section>
+<script>
+  const cover = document.querySelector<HTMLElement>('.gull-cover')!;
+  const slider = cover.querySelector<HTMLInputElement>('#gull-time')!;
+  const ticks = [...cover.querySelectorAll<HTMLElement>('[data-tick]')];
+  const buttons = [...cover.querySelectorAll<HTMLButtonElement>('[data-step]')];
+  const lights = cover.querySelectorAll<SVGElement>('[data-service]');
+  function seek(i:number) {
+    const active = ticks[i];
+    ticks.forEach(tick => tick.hidden = tick !== active);
+    const count = active.querySelectorAll('[data-down="false"]').length;
+    const time = active.dataset.tick!;
+    const status = count+' of 7 online';
+    cover.querySelector('[data-clock]')!.textContent = time;
+    cover.querySelector('[data-count]')!.textContent = status;
+    cover.querySelectorAll('.gull-signal i').forEach((bar,j)=>bar.toggleAttribute('data-off',j>=count));
+    lights.forEach(light => light.style.opacity = Number(light.dataset.service) < 7-count ? '0' : '1');
+    cover.querySelector<SVGElement>('[data-night]')!.style.opacity = String(i*.075);
+    cover.querySelectorAll<SVGElement>('[data-dusk]').forEach(el=>el.style.opacity = String(1-i/10));
+    slider.value = String(i);
+    slider.style.setProperty('--progress', i*10+'%');
+    slider.setAttribute('aria-valuetext',time+', '+status+'. '+active.querySelector('.gull-event > span')!.textContent);
+    buttons[0].disabled = i===0;
+    buttons[1].disabled = i===ticks.length-1;
+  }
+  slider.oninput = () => seek(slider.valueAsNumber);
+  buttons.forEach(button => button.onclick = () => seek(slider.valueAsNumber+Number(button.dataset.step)));
+  seek(0);
+  cover.querySelector<HTMLElement>('.gull-controls')!.hidden = false;
+  const steps = cover.querySelector('.gull-steps')!;
+  steps.parentElement!.replaceWith(steps);
+  steps.setAttribute('aria-live','polite');
+</script>

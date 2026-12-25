@@ -1,0 +1,120 @@
+---
+// One pixel grid for the harbor, including wavelets, reefs and lit windows.
+let seed = 1986;
+const random = (n: number) => Math.floor(((seed = seed * 16807 % 2147483647) / 2147483647) * n);
+const block = (x:number,y:number,w=1,h=1) => `M${x} ${y}h${w}v${h}h-${w}Z`;
+let stars = '', ripples = '', glints = '', sunset = '', pines = '', brush = '';
+const windows = Array<string>(7).fill('');
+for (let i=0; i<225; i++) stars+=block(random(640),random(119));
+for (let y=-32; y<=32; y++) {
+  const w = Math.round(Math.sqrt(1024-y*y));
+  if (y!==19 && y!==26 && y!==27) sunset+=block(414-w,142+y,w*2);
+}
+for (let i=0; i<640; i++) {
+  const x=random(640), y=random(50);
+  ripples+=block(x,187+y,2+random(11));
+  if(i%3===0) glints+=block(412+random(y+22)-random(y+22),187+y,2+random(12));
+}
+function ridge(base:number, peaks:number[]) {
+  let d='';
+  for(let x=0; x<640; x+=3) {
+    const k=x*(peaks.length-1)/640, i=Math.floor(k);
+    const h=Math.round(peaks[i]+(peaks[i+1]-peaks[i])*(k-i))+random(3);
+    d+=block(x,base-h,3,h+1);
+  }
+  return d;
+}
+const peaks = ridge(180,[38,29,39,23,10,24,18,27,32,18,14,23,12,7,1,4,10,34,23,31,17,25]);
+const hills = ridge(185,[30,18,19,9,12,18,5,9,6,17,5,10,6,1,4,2,8,11,26,9,18,21]);
+const town = [];
+for(let x=0; x<340; ) {
+  const w=5+random(12), h=4+random(9);
+  town.push({x,w,h});
+  for(let j=1; j<w-1; j+=3) for(let l=2;l<h;l+=3) {
+    if(random(3)) windows[Math.floor(x/50)]+=block(x+j,185-l,2);
+  }
+  x+=w+random(3);
+}
+for(let i=0;i<30;i++){
+  const x=555+random(85), y=169-random(10)-Math.floor((x-550)/3);
+  const h=14+random(28);
+  for(let j=0; j<h; j+=2) {
+    const r=Math.floor(j/5)+random(2);
+    pines+=block(x-r,y-h+j,2*r+1,3);
+  }
+  pines+=block(x-1,y-h,2,h+12);
+}
+for(let i=0;i<140;i++){
+  const x=random(216);
+  brush+=block(x,208+Math.floor(x/6)-random(11),random(3)+1,12+random(8));
+}
+---
+<svg class="gull-art" aria-hidden="true" viewBox="0 0 640 240" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gull-sky" x2="0" y2="1">
+      <stop stop-color="#0b112b"/><stop offset=".32" stop-color="#1c2859"/>
+      <stop offset=".57" stop-color="#544b95"/><stop offset=".76" stop-color="#bb668e"/>
+      <stop offset=".92" stop-color="#fa8968"/><stop offset="1" stop-color="#ffbb70"/>
+    </linearGradient>
+    <linearGradient id="gull-sea" x2="0" y2="1">
+      <stop stop-color="#b66a87"/><stop offset=".16" stop-color="#614e88"/>
+      <stop offset=".49" stop-color="#243264"/><stop offset="1" stop-color="#0b1228"/>
+    </linearGradient>
+    <linearGradient id="gull-beam">
+      <stop stop-color="#ffe4a0" stop-opacity="0"/><stop offset="1" stop-color="#ffdc81" stop-opacity=".67"/>
+    </linearGradient>
+    <linearGradient id="gull-west">
+      <stop stop-color="#0b112b"/><stop offset=".5" stop-color="#0b112b" stop-opacity=".74"/><stop offset="1" stop-color="#182457" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#gull-sky)" d="M0 0h640v187H0z"/>
+  <path d={stars} fill="#e5e7fe" opacity=".6"/>
+  <path fill="#ffebc4" d="M359 56h1v5h-1zM357 58h5v1h-5zM581 31h1v5h-1zM579 33h5v1h-5zM463 17h1v3h-1zM462 18h3v1h-3z"/>
+  <g data-dusk>
+    <path d={sunset} fill="#ffdc8b"/>
+    <path fill="#544780" d="M640 72h-29v4h-18v4h-9v4h-22v3h-6v2h84zM640 94h-71v2h71zM470 104h-20v-3h-12v-5h-19v2h-7v5h-27v3h85zM373 102h-22v2h22zM318 114h35v3h22v3h-57z"/>
+    <path fill="#ff9c89" d="M322 129h49v2h-49zM348 132h36v3h16v2h-48zM395 145h66v2h-66zM431 140h21v2h-21zM565 127h40v-5h35v9h-75zM492 115h81v2h-81z"/>
+    <path fill="#ffd08e" d="M340 158h71v1h-71zM449 163h54v2h-54zM367 151h18v1h-18zM333 161h39v2h-39z"/>
+  </g>
+  <path d={peaks} fill="#945173"/><path d={hills} fill="#4a3969"/>
+  <path d="M0 0h371v178H0z" fill="url(#gull-west)"/>
+  <path fill="url(#gull-sea)" d="M0 186h640v54H0z"/>
+  <path fill="#ada0cb" opacity=".32" d={ripples}/>
+  <path fill="#ffb376" d={glints} data-dusk/>
+  <path fill="#141b3f" d="M0 184h344v2h9v2H0z"/>
+  {town.map(({x,w,h})=><path fill="#141b3f" d={`M${x} 185v-${h}h2v-2h${w-4}v2h2v${h}z`}/>)}
+  <!-- Seven groups of lights, one per service in cutoff order. -->
+  {windows.map((d,i)=><path d={d} fill="#ffcf72" data-service={i}/>)}
+  <path d="M0 0h640v240H0z" fill="#090f2b" opacity="0" data-night/>
+  <g fill="#101733">
+    <path d="M365 119h3v1h2v2h1v-2h2v-2h3v1h-2v2h-2v2h-3v-2h-2v-1h-2zM381 112h2v1h2v1h1v-2h2v-1h2v2h-2v1h-1v2h-3v-2h-3zM369 102h3v1h2v1h1v-2h3v1h-2v3h-3v-1h-2v-2h-2z"/>
+    <!-- Harbor ferry and its wake -->
+    <path d="M357 197h36l-5 6h-26zM363 192h22v6h-22zM368 188h11v5h-11zM371 182h1v7h-1zM382 188h2v6h-2z"/>
+    <path fill="#ffd48d" d="M365 194h3v1h-3zM370 194h3v1h-3zM375 194h3v1h-3zM380 194h3v1h-3zM370 189h7v1h-7z"/>
+    <path fill="#c58291" d="M322 203h39v1h-39zM345 205h42v1h-42zM360 208h11v1h-11z"/>
+  </g>
+  <!-- Granite headland, keeper's cottage and lantern room -->
+  <path fill="#191b42" d="M640 120h-18v12h-23v5h-20v9h-14v8h-27v6h-42v5h-12v9h-8v5h-7v11h-15v6h-9v6h195z"/>
+  <path fill="#583958" d="M479 174h9v-7h22v4h-15v6h-8v7h-5v-5h-3zM464 191h18v-4h7v4h-4v4h-21zM504 177h19v4h-12v5h-12v-4h5z"/>
+  <path fill="#0d152f" d={pines}/>
+  <path fill="#131633" d="M494 162l5-90h18l5 90zM493 68h30v5h-30zM497 51h22v18h-22zM494 51v-3h4v-3h5v-3h4v-9h2v9h4v3h5v3h4v3z"/>
+  <path fill="#645780" d="M500 74h15l4 86h-24z"/>
+  <path fill="#f9b783" d="M500 74h6l-2 86h-9z"/>
+  <path fill="#ab574e" d="M499 90h17l1 15h-19zM497 124h21l1 16h-23z"/>
+  <path fill="#f5754a" d="M499 90h7l-1 15h-7zM497 124h8v16h-9z"/>
+  <path fill="#171935" d="M508 79h3v6h-3zM508 110h3v6h-3zM505 147h6v13h-6zM491 158h34v6h-34zM491 62h34v1h-34zM491 62h1v9h-1zM524 62h1v9h-1z"/>
+  <path fill="#f29457" d="M499 53h18v11h-18z"/>
+  <g data-service="6">
+    <path fill="url(#gull-beam)" d="M314 25l194 30v6L314 91z"/>
+    <path fill="#fff5ab" d="M501 53h14v10h-14zM498 55h19v6h-19zM507 32h2v3h-2z"/>
+  </g>
+  <path fill="#171935" d="M501 52h1v14h-1zM514 52h1v14h-1zM522 157v-18l10-10h24l10 10v18zM549 135v-10h5v10z"/>
+  <path fill="#ad7775" d="M524 156v-16l8-8 8 8v16z"/>
+  <path fill="#ffcf76" data-service="4" d="M530 143h4v6h-4zM544 143h4v6h-4zM554 143h4v6h-4z"/>
+  <g fill="#0b1228">
+    <path d="M640 146h-32v12h-48v8h-24v12h-9v10h-16v8h-8v7h-24v6h-15v5h-30v7h-12v9h-44v10h262zM0 203l218 35h182v2H0z"/>
+    <path d={brush}/>
+    <path d="M35 113h4v110h-4zM24 120h26v3H24zM28 127h18v2H28zM137 167h3v67h-3zM130 171h17v2h-17zM200 186h2v46h-2zM195 189h12v2h-12z"/>
+    <path d="M-5 133Q24 129 37 121Q87 171 138 172Q168 193 201 190L271 213M-5 143Q24 138 37 128Q87 181 138 175Q168 200 201 192L271 217" fill="none" stroke="#0b1228"/>
+  </g>
+</svg>

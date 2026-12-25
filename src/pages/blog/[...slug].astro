@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
+import BlackoutPost from '../../layouts/BlackoutPost.astro';
 import CookingPost from '../../layouts/CookingPost.astro';
 import LifePost from '../../layouts/LifePost.astro';
 import AlbumPost from '../../layouts/AlbumPost.astro';
@@ -23,7 +24,11 @@ const isCooking = post.data.category === 'food';
 const isLife = post.data.category === 'life';
 ---
 
-{isCooking ? (
+{post.id === '2026-12-20-octopus-os-silent-earth' ? (
+	<BlackoutPost {...post.data}>
+		<Content />
+	</BlackoutPost>
+) : isCooking ? (
 	<CookingPost {...post.data} postId={post.id}>
 		<Content />
 	</CookingPost>

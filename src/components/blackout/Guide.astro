@@ -1,0 +1,34 @@
+---
+import small from '../../../public/blackout/2048.json';
+import {bytes} from '../../../scripts/blackout/world.mjs';
+const last = small.turns.at(-1)!;
+const guide = last.action.ops.find(o=>o.name==='guide.txt')!.text;
+const space = small.limit-last.used;
+---
+<div class="gull-guide">
+  <label for="last-guide">Rejected write · guide.txt</label>
+  <p id="guide-instructions">The disk had {space} bytes free. <span hidden>Try an edit here. It won’t change the archive.</span></p>
+  <textarea id="last-guide" readonly spellcheck="false" data-space={space} aria-describedby="guide-instructions">{guide}</textarea>
+  <div>
+    <output for="last-guide">{bytes(guide)} bytes · {bytes(guide)-space} over</output>
+    <button hidden type="button">Reset text</button>
+  </div>
+</div>
+<script>
+  const guide = document.querySelector<HTMLTextAreaElement>('#last-guide')!;
+  const reset = document.querySelector<HTMLButtonElement>('.gull-guide button')!;
+  const counter = document.querySelector<HTMLOutputElement>('.gull-guide output')!;
+  function count() {
+    const used = new TextEncoder().encode(guide.value).length;
+    const left = Number(guide.dataset.space)-used;
+    counter.textContent = used+' bytes · '+(left>=0 ? 'Fits with '+left+' free' : -left+' over');
+    counter.toggleAttribute('data-fits', left>=0);
+    reset.disabled = guide.value === guide.defaultValue;
+  }
+  document.querySelector<HTMLElement>('#guide-instructions span')!.hidden = false;
+  guide.readOnly = false;
+  guide.oninput = count;
+  reset.hidden = false;
+  reset.onclick = () => { guide.value = guide.defaultValue; count(); guide.focus(); guide.scrollTop = 0; };
+  count();
+</script>
