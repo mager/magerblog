@@ -2,73 +2,71 @@
 layout: "../../layouts/BlogPost.astro"
 title: "Slow-Cooked Pork Roast"
 pubDate: "2025-11-27"
-updatedDate: "2026-01-25"
-description: "A beautifully tender pork roast, slow-cooked in savory aromatics with an incredible crust. Works great with pork shoulder or bone-in pork chops."
+updatedDate: "2026-12-25"
+description: "A 2 lb bone-in pork loin with a crisp fat cap and juicy slices. Roast at 325°F convection, then turn the oven up to 450°F for the reverse sear."
 category: "food"
 subcategory: "pork"
 recipeCategories: ["pork"]
-tags: ["pork","roasting","dutch-oven","sunday-dinner","holiday","fall","comfort-food","slow-cooked"]
+tags: ["pork","roasting","convection","reverse-sear","sunday-dinner","holiday","fall","comfort-food","slow-cooked"]
 keyword: "pork roast"
 heroImage: "https://lh3.googleusercontent.com/pw/AP1GczOmjKACxJ9LoomNGVw4PCc32139qFV9Qca3hd7PjhRk-ocMErk_1INTEuG1KlFgV_K0DdxMemUtt9gIrKytruwoN4EjT9sLmqj8ruqXXogb2AAV0XNbF_Gn7zw2-MsgiyE-RmM5OVkRzUIHucT9XBinCg=w2026-h1520-s-no-gm"
-prepTime: 30
-cookTime: 300
+prepTime: 15
+cookTime: 50
 ---
 
 <div class="recipe-intro">
 
-This recipe works beautifully with either a boneless pork shoulder or a bone-in pork chop roast. The shoulder is ideal for a crowd and shreds wonderfully, while chops give you nice individual portions. Either way, the slow braise with aromatics produces incredibly tender, flavorful meat with a fantastic crust.
+I pat the pork dry the night before and leave it uncovered in the fridge. The next day I do the whole reverse sear in the convection oven. The roast stays on the same rack, fat side up, and I turn up the heat near the end to crisp the top.
+
+Use a **bone-in pork loin**, also sold as a rib roast or chop roast. For fall-apart shoulder, I use my [Dutch Oven Pulled Pork](/blog/2025-04-27-pulled-pork/) recipe.
+
+With **two hours until dinner**, I leave the pork in the fridge while I prep the vegetables. I start preheating 90 minutes before dinner and put the roast in with about 75 minutes to go. Allow **40–60 minutes in the oven** and **10–15 minutes to rest**. A thick roast can take longer.
 
 </div>
 
 <div class="recipe-body">
 <div class="recipe-ingredients">
 
-#### For the Roast
+#### Pork and dry rub
 
-- 3.5-4 lb pork roast (boneless pork shoulder or bone-in pork chops)
-- 2 tbsp neutral oil (canola or vegetable) for searing
+- 1 whole 2 lb bone-in pork loin roast, skin off, with a thin fat cap
+- 2½ tsp Diamond Crystal kosher salt or 1½ tsp Morton kosher salt (about 7 g)
+- ½ tsp black pepper
+- ½ tsp garlic powder
+- ½ tsp onion powder
+- 1 tsp sweet or smoked paprika
+- 2 tsp neutral oil, such as avocado or canola
 
-#### Dry Rub (apply 4 hours ahead or overnight)
+#### Vegetables and broth
 
-- 2 tsp coarse kosher salt
-- 1 tsp black pepper
-- 1.5 tsp garlic powder
-- 1 tsp onion powder
-- 1 tbsp paprika (sweet or smoked)
-- 1-2 tbsp brown sugar
-
-#### Aromatics & Braising Liquid
-
-- 1 large yellow onion, roughly sliced
-- 1 cup large-cut carrots (or 2-3 large carrots, roughly chopped)
-- 4-6 cloves garlic, smashed or roughly chopped
-- Fresh herbs: a few sprigs of rosemary and thyme, plus a couple sage leaves
-- 1 to 1.5 cups low-sodium chicken broth
-- 1 tsp Worcestershire sauce (optional)
-
-#### Optional - For Mashed Potatoes
-
-- 1 lb baby yellow potatoes, halved
+- 1 small yellow onion, thinly sliced
+- 1 cup carrots, cut into ¼-inch rounds
+- 3 garlic cloves, smashed
+- 1 sprig rosemary
+- 2 sprigs thyme
+- 1 cup low-sodium chicken broth
+- ½ tsp Worcestershire sauce (optional)
+- ½ lb baby yellow potatoes, quartered (optional)
 
 </div>
 
 <div class="recipe-instructions">
 
-**Season ahead:** Combine all the dry rub ingredients and pat it liberally onto all surfaces of the roast, pressing it into the meat. Place uncovered in the fridge for at least 4 hours, or overnight for best results.
+**Salt the pork.** Pat the **2 lb bone-in loin** dry. Rub all over with **2½ tsp Diamond Crystal or 1½ tsp Morton kosher salt (about 7 g)**. Set it on a rack over a rimmed pan and refrigerate uncovered overnight if you can. If you dried it overnight without salt, salt it while you prep the vegetables. If you already salted it, skip the extra salt.
 
-**Sear:** Heat the neutral oil in a large Dutch oven or oven-safe pot over medium-high heat until shimmering. Sear the roast on all sides until deeply browned, about 8-10 minutes total. Take your time here—good browning builds flavor. Remove the roast and set it aside.
+**Season and roast.** Heat the oven to **325°F convection**. Blot away any surface moisture and rub the pork with **2 tsp neutral oil**. Mix **½ tsp black pepper, ½ tsp garlic powder, ½ tsp onion powder and 1 tsp paprika**. Rub the spices over the meaty sides, keeping the fat cap free of spices so they won’t scorch. Set the loin bone side down, fat side up, on an oven-safe rack in a shallow metal roasting pan. Roast uncovered with no liquid in the pan.
 
-**Build the braise:** Add the sliced onions, carrots, and fresh herbs to the Dutch oven and sauté them in the rendered pork fat and oil for 3-5 minutes until the veggies begin to soften and the herbs get fragrant. Add the chicken broth, scraping up all the flavorful browned bits (*fond*) from the bottom of the pan with a wooden spoon. Add the smashed garlic and Worcestershire sauce (if using).
+**Simmer the vegetables.** While the pork roasts, put **1 sliced onion, 1 cup sliced carrots, 3 smashed garlic cloves, 1 sprig rosemary, 2 sprigs thyme and 1 cup chicken broth** in a small saucepan. Add **½ tsp Worcestershire sauce** and **½ lb quartered baby potatoes** if using. Cover and simmer gently until the vegetables are fork-tender, about 20–30 minutes. Discard the herb stems and keep warm.
 
-**Slow cook:** Preheat your oven to 250ºF. Place the seared roast on top of the vegetables in the braising liquid. Cover the Dutch oven tightly with a lid or heavy-duty aluminum foil. Transfer the pot to the oven and cook covered for 4-5 hours. The low and slow approach is key—covering traps steam and ensures the meat becomes incredibly tender.
+**Check the center.** Start checking after **30 minutes**. Insert a thermometer from the side into the thickest part of the loin, clear of the bone.
 
-**Add potatoes (optional):** With about 1-1.5 hours left, nestle the halved baby potatoes around the roast in the braising liquid. Cover and continue cooking. They'll absorb all that porky, herby goodness.
+**Reverse sear in the oven.** When the center reaches **130–135°F**, leave the pork in place and turn the oven up to **450°F convection**. Watch the fat cap as it browns and check the center every **2–3 minutes**, even while the oven heats up.
 
-The roast is done when it's fork-tender and the internal temperature registers 195ºF to 205ºF. For pork shoulder, you want it to shred easily.
+**Finish at 145°F.** Check a couple of spots away from the bone. Take the pork out as soon as the coolest spot reaches [145°F](https://www.foodsafety.gov/food-safety-charts/meat-poultry-charts), even if the oven is still heating. If the crust gets dark first, turn the oven back down to **325°F convection** and finish cooking to **145°F**.
 
 ![Veggies in the braise](https://lh3.googleusercontent.com/pw/AP1GczO3Zbq3WIp9wz7IPGMt29RoAX9pGTHkzz56kthNpB5JKBwEXJe0Yroq05-vdn9h6krvUg_N9ZicxXIfiUDtxymJDLvc5dP9EGksucSKEBuKf_9ZMhA17zBAvKUIl49B3JYJnnUgD_Y--JBSS1gBdPPOIw=w2026-h1520-s-no-gm)
 
-**Rest and serve:** Remove the roast from the oven, transfer it to a cutting board, and cover it loosely with foil. Let it rest for at least 15-20 minutes. For shoulder, shred with two forks. For chops, slice between the bones. Serve with the pan sauce and braised vegetables. If you added potatoes, fish them out, add a knob of butter, and mash for the most flavorful mashed potatoes ever.
+**Rest and carve.** Rest the pork uncovered on a clean cutting board for **10–15 minutes**. Slice between the ribs for thick chops, or cut the loin away from the bones and slice it thinly across the grain. Spoon the vegetables and their broth onto each plate and lay the pork on top, crisp side up.
 
 </div>
 </div>
