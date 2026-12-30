@@ -7,6 +7,15 @@ const slug = '2026-12-30-how-gpus-work';
 const read = path => readFileSync('dist/' + path, 'utf8');
 const doc = new JSDOM(read('blog/' + slug + '/index.html')).window.document;
 
+test('the GPU draft keeps its equations readable and copyable as plain text', () => {
+  assert.ok(doc.querySelector('template[data-code-tools]'));
+  const equations = [...doc.querySelectorAll('pre[data-language="math"] code')];
+  assert.deepEqual(equations.map(node => node.textContent), [
+    '(2 × 4) + (1 × 2) + (3 × 1) = 13',
+    '32,768 × (128 + 128) × 2 = 16,777,216 bytes',
+  ]);
+});
+
 test('the six-pixel figure explains the default calculation without JavaScript', () => {
   const figure = doc.querySelector('[data-six-pixels]');
   assert.ok(figure);

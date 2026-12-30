@@ -10,6 +10,7 @@ draft: true
 ---
 
 import SixPixels from '../../components/gpu/SixPixels.astro';
+import CodeTools from '../../components/CodeTools.astro';
 
 I wanted to design the next GPU on paper. Before I could change anything, I needed to understand what a graphics card does when there's nothing to draw.
 
@@ -33,9 +34,9 @@ The whole top row gets brighter. The bottom row stays exactly the same. To see w
 
 The blue numbers are *weights*. They tell us how much of each input to use. Take the blue row and the orange column, multiply the matching numbers and add them up.
 
-```text
-(2 × 4) + (1 × 2) + (3 × 1) = 13
-```
+<CodeTools />
+
+<pre data-language="math"><code>(<b>2</b> × <i>4</i>) + (<b>1</b> × <i>2</i>) + (<b>3</b> × <i>1</i>) = <strong>13</strong></code></pre>
 
 That's a **dot product**. The graphics card stores the answer as a very dark red, `rgb(13, 0, 0)`. I can read back the 13 and use it in the next calculation.
 
@@ -236,9 +237,7 @@ The keys and values for the cookbook stay the same as the answer grows. We save 
 
 Suppose one head has 32,768 earlier tokens to consider. Give each token a key with 128 numbers and a value with another 128. Store each number in two bytes.
 
-```text
-32,768 × (128 + 128) × 2 = 16,777,216 bytes
-```
+<pre data-language="math"><code><span>32,768 × (128 + 128) × 2</span> <span>= <strong>16,777,216 bytes</strong></span></code></pre>
 
 That's **16 MiB of stored keys and values**. If I'm already moving as many bytes per second as the hardware allows, adding arithmetic units won't help. I've run out of *memory bandwidth*.
 

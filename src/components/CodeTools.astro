@@ -1,0 +1,122 @@
+<template data-code-tools>
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g class="copy-sheets">
+      <rect x="8" y="8" width="12.5" height="13" rx="2.5" />
+      <path d="M15.5 5v-.25a2 2 0 0 0-2-2H5.25a2 2 0 0 0-2 2V13a2 2 0 0 0 2 2H5.5" />
+    </g>
+    <path class="copy-check" d="m4.5 12.5 4.75 4.75L20 6.5" />
+  </svg>
+  <span class="copy-label" aria-hidden="true">Copy</span>
+</template>
+
+<style is:global>
+  .reading-prose .compact-code {
+    position: relative;
+    margin-block: 1.35em;
+    border: 1px solid color-mix(in oklch, var(--news-rule) 72%, var(--news-paper));
+    border-radius: 9px;
+    background: color-mix(in oklab, var(--news-surface) 55%, var(--news-paper));
+    overflow: visible;
+    min-width: 0;
+  }
+  .compact-code .reading-code-toolbar {
+    background: transparent;
+    padding: 0 6px 0 18px;
+    min-height: 0;
+    align-items: center;
+    border: 0;
+  }
+  .compact-code .code-language {
+    margin-right: auto;
+    font: 600 11px/1.3 var(--news-mono);
+    color: var(--news-blue);
+    text-transform: uppercase;
+    letter-spacing: .075em;
+  }
+  .reading-prose .compact-code pre {
+    min-width: 0;
+    margin: 0;
+    padding: 2px 18px 17px;
+    font-size: 13px;
+    line-height: 1.65;
+    border-radius: 7px;
+  }
+  html .reading-page .reading-prose .compact-code .astro-code,
+  html .reading-page .reading-prose .compact-code .astro-code span { background-color: transparent !important; }
+  .compact-code.is-single {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .compact-code.is-single pre { grid-area: 1 / 1; padding: 15px 6px 15px 16px; }
+  .compact-code.is-single .reading-code-toolbar { grid-area: 1 / 2; padding: 0 4px; }
+  .compact-code .copy-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    gap: 6px;
+    padding: 0 10px;
+    color: var(--news-muted);
+    font: 600 13px/1 var(--news-ui);
+    border-radius: 7px;
+    touch-action: manipulation;
+  }
+  .compact-code.is-single .copy-code { padding: 0; }
+  .compact-code .copy-code:focus-visible { outline-offset: -3px; }
+  .compact-code .copy-code:active { background-color: var(--code-bg); }
+  .compact-code .copy-code[data-state="copied"] { color: var(--news-green); }
+  .compact-code .copy-code[data-state="copied"] :is(.copy-sheets, .copy-label),
+  .compact-code .copy-code:not([data-state="copied"]) .copy-check,
+  .compact-code.is-single .copy-label { display: none; }
+  .compact-code .copy-code[data-state="copied"]::after { content: "Copied"; }
+  .compact-code .copy-code[data-state="blocked"]::after { content: "Copy manually"; }
+  .compact-code .copy-code[data-state="blocked"]::after,
+  .compact-code.is-single .copy-code[data-state]::after {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 5px);
+    border-radius: 5px;
+    color: var(--news-paper);
+    background: var(--news-ink);
+    padding: 7px 10px;
+    white-space: nowrap;
+    font: 500 13px/1 var(--news-ui);
+    pointer-events: none;
+  }
+
+  /* Equations use the same blue weights, orange inputs and green result as the figure. */
+  .reading-prose .is-equation {
+    background: transparent;
+    border-inline: 0;
+    border-block-color: var(--news-rule);
+    border-radius: 0;
+  }
+  .reading-prose pre[data-language="math"] {
+    background: transparent;
+    color: var(--news-ink);
+    padding: 15px 0;
+    font: 500 clamp(16px, 4.7vw, 22px)/1.55 var(--news-serif);
+    text-align: center;
+    font-variant-numeric: lining-nums;
+    white-space: pre-wrap;
+    text-wrap: balance;
+  }
+  .reading-prose pre[data-language="math"] b { color: var(--news-blue); }
+  .reading-prose pre[data-language="math"] i { color: var(--news-red); font-style: normal; font-weight: 700; }
+  .reading-prose pre[data-language="math"] strong { color: var(--news-green); font-weight: 700; }
+  .reading-prose pre[data-language="math"] span { display: inline-block; }
+  .compact-code.is-equation .reading-code-toolbar { padding-right: 0; }
+  @media screen and (min-width: 370px) {
+    .compact-code.is-equation pre { padding-inline-start: 44px; }
+  }
+  @media (max-width: 540px) {
+    .compact-code .reading-code-toolbar { padding-left: 14px; }
+    .reading-prose .compact-code:not(.is-equation) pre { padding-inline: 14px; }
+  }
+  @media print {
+    .compact-code.is-single { display: block; }
+    .compact-code .reading-code-toolbar { display: none; }
+  }
+</style>
