@@ -24,9 +24,22 @@ So I built a tiny experiment you can run in your browser. We'll use the GPU to c
 
 In 2004, Kyoung-Su Oh and Keechul Jung [used a Radeon 9700 Pro to find text in photos](https://gwern.net/doc/ai/scaling/hardware/2004-oh.pdf). To search one image, they had the graphics card draw another. That second image was a table of numbers the neural network needed for its next calculation.
 
-I tried their trick with six numbers. In JavaScript I might store them in an array with two rows and three columns. Here I drew a rectangle three pixels wide and two pixels tall. **Each pixel gave me a place to save one number.**
+I tried their trick with six numbers. Here's how I'd store the six results from the demo below in a JavaScript array with two rows and three columns.
 
-In my rectangle, each pixel has a number for red, one for green, and one for blue. If a calculation comes out to 13, I set red to 13 and leave green and blue at zero. Display that pixel and you see a very dark red. Read its red value in code and you get **13** back.
+<CodeTools />
+
+```javascript
+const grid = [
+  [5, 13, 8],
+  [4,  8, 1],
+];
+
+console.log(grid[0][1]); // 13
+```
+
+JavaScript starts counting at zero, so `grid[0][1]` gives me the second number in the first row. Now picture a rectangle three pixels wide and two pixels tall. That same position is the **top middle pixel**.
+
+Each pixel has a number for red, one for green, and one for blue. To store the 13, I set red to 13 and leave green and blue at zero. Display that pixel and you see a very dark red. Read its red value in code and you get **13** back.
 
 Why bother drawing? The GPU can run the same little program for all six pixels in parallel, with different inputs at each position. One draw call gives me six results.
 
@@ -37,8 +50,6 @@ Look at the six red squares below the slider. Which ones get brighter when you m
 The whole top row gets brighter. The bottom row stays exactly the same. To see why, hit Reset and look at the **13** in the middle of the top row.
 
 Each column of inputs represents a small patch of a photo. The blue numbers are *weights*. They tell us how much of each input to use. Take the blue row and the orange column, multiply the matching numbers and add them up.
-
-<CodeTools />
 
 <pre data-language="math"><code>(<b>2</b> × <i>4</i>) + (<b>1</b> × <i>2</i>) + (<b>3</b> × <i>1</i>) = <strong>13</strong></code></pre>
 
