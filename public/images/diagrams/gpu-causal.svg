@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 334" role="img" aria-labelledby="title desc">
+  <title id="title">Four predictions from one sentence</title>
+  <desc id="desc">In a training example, each row may use its current word and the words to the left. The target for each row is the next word.</desc>
+  <defs>
+    <g id="row"><rect x="0" width="84" height="44" rx="3"/><rect x="88" width="84" height="44" rx="3"/><rect x="176" width="84" height="44" rx="3"/><rect x="264" width="84" height="44" rx="3"/></g>
+  </defs>
+  <rect width="540" height="334" rx="6" fill="#f6f5ee"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-size="19" fill="#172e39">
+    <text x="199" y="37" font-weight="bold">Visible to this position</text><text x="461" y="37" font-weight="bold">Target</text>
+    <path d="M391 17v251" stroke="#b1bfbd"/>
+    <g transform="translate(25 57)" fill="#dbe8f1">
+      <use href="#row"/><use href="#row" y="54"/><use href="#row" y="108"/><use href="#row" y="162"/>
+      <path fill="#e6e5df" d="M88 0h260v44H88zM176 54h172v44H176zM264 108h84v44H264z"/>
+      <path d="M174 0v44M262 0v98" stroke="#f6f5ee" stroke-width="4"/>
+    </g>
+    <g fill="#104976">
+      <text x="67" y="86">Preheat</text>
+      <text x="67" y="140">Preheat</text><text x="155" y="140">the</text>
+      <text x="67" y="194">Preheat</text><text x="155" y="194">the</text><text x="243" y="194">oven</text>
+      <text x="67" y="248">Preheat</text><text x="155" y="248">the</text><text x="243" y="248">oven</text><text x="331" y="248">to</text>
+    </g>
+    <g fill="#677778" font-size="25">
+      <text x="155" y="88">×</text><text x="243" y="88">×</text><text x="331" y="88">×</text>
+      <text x="243" y="142">×</text><text x="331" y="142">×</text><text x="331" y="196">×</text>
+    </g>
+    <g fill="#126349" font-weight="bold">
+      <text x="461" y="86">the</text><text x="461" y="140">oven</text><text x="461" y="194">to</text><text x="461" y="248">350</text>
+    </g>
+    <text x="270" y="307" fill="#425c62">×  Hidden by the causal mask</text>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {JSDOM} from 'jsdom';
+
+const slug = '2026-12-30-how-gpus-work';
+const read = path => readFileSync('dist/' + path, 'utf8');
+const doc = new JSDOM(read('blog/' + slug + '/index.html')).window.document;
+
+test('the six-pixel figure explains the default calculation without JavaScript', () => {
+  const figure = doc.querySelector('[data-six-pixels]');
+  assert.ok(figure);
+  assert.equal(figure.querySelector('[data-controls]').hidden, true);
+  assert.deepEqual(Array.from(figure.querySelectorAll('[data-cell]'), node => Number(node.textContent)), [5,13,8,4,8,1]);
+  assert.equal(figure.querySelector('[data-total]').textContent, '13');
+  assert.match(figure.querySelector('figcaption').textContent, /middle/i);
+});
+
+test('the JavaScript path recomputes both rows for every selectable weight', async () => {
+  const {multiply} = await import('../public/examples/six-pixels.js');
+  for (let w = 0; w <= 4; w++) {
+    assert.deepEqual([...multiply(w)], [2*w+1, 4*w+5, w+6, 4, 8, 1]);
+  }
+});
+
+test('the GPU article includes its figures and runnable examples in the build', () => {
+  for (const path of ['examples/six-pixels.js','examples/gpu-attention.py']) assert.ok(read(path).length);
+  for (const image of doc.querySelectorAll('.reading-prose figure img')) {
+    assert.ok(image.alt);
+    assert.ok(read(image.getAttribute('src').slice(1)).includes('<svg'));
+  }
+  assert.ok(doc.querySelector('img[src$="gpu-neurons.svg"]'));
+  assert.ok(doc.querySelector('img[src$="gpu-warp.svg"]'));
+  assert.ok(doc.querySelector('img[src$="gpu-causal.svg"]'));
+  for (const link of doc.querySelectorAll('.reading-prose a[href^="#"], .reading-contents a')) {
+    assert.ok(doc.getElementById(link.hash.slice(1)), link.hash);
+  }
+});

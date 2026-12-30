@@ -18,7 +18,7 @@
     <g transform="translate(36 54)">
       <rect width="192" height="162" fill="#eaece6" rx="4"/>
       <g font-weight="bold" fill="#155987">
-        <text x="28" y="34">2</text><text x="28" y="72">1</text><text x="28" y="110">3</text>
+        <text data-weight="" x="28" y="34">2</text><text x="28" y="72">1</text><text x="28" y="110">3</text>
       </g>
       <g font-weight="bold" fill="#934422">
         <text x="92" y="34">4</text><text x="92" y="72">2</text><text x="92" y="110">1</text>
@@ -27,9 +27,9 @@
         <text x="60" y="34">×</text><text x="60" y="72">×</text><text x="60" y="110">×</text>
         <text x="124" y="34">=</text><text x="124" y="72">=</text><text x="124" y="110">=</text>
       </g>
-      <text x="160" y="34">8</text><text x="160" y="72">2</text><text x="160" y="110">3</text>
+      <text data-product="" x="160" y="34">8</text><text x="160" y="72">2</text><text x="160" y="110">3</text>
       <path d="M16 121h160" stroke="#98a7a5"/>
-      <text x="153" y="150" font-weight="bold" fill="#126349">13</text>
+      <text data-total="" x="153" y="150" font-weight="bold" fill="#126349">13</text>
       <text x="16" y="148" font-family="Arial, sans-serif" text-anchor="start" font-size="18">Sum</text>
     </g>
     <g transform="translate(312 54)">
@@ -49,7 +49,7 @@
       <use href="#grid"/>
       <rect width="192" height="54" fill="none" stroke="#155987" stroke-width="2"/>
       <g font-weight="bold" fill="#104976">
-        <text x="32" y="36">2</text><text x="96" y="36">1</text><text x="160" y="36">3</text>
+        <text data-weight="" x="32" y="36">2</text><text x="96" y="36">1</text><text x="160" y="36">3</text>
       </g>
       <text x="32" y="90">1</text><text x="96" y="90">2</text><text x="160" y="90">0</text>
     </g>
@@ -57,8 +57,8 @@
       <rect width="192" height="108" fill="white"/>
       <use href="#grid"/>
       <rect x="64" width="64" height="54" fill="#126349"/>
-      <text x="32" y="36">5</text><text x="96" y="36" fill="white" font-weight="bold">13</text><text x="160" y="36">8</text>
-      <text x="32" y="90">4</text><text x="96" y="90">8</text><text x="160" y="90">1</text>
+      <text data-cell="" x="32" y="36">5</text><text data-cell="" x="96" y="36" fill="white" font-weight="bold">13</text><text data-cell="" x="160" y="36">8</text>
+      <text data-cell="" x="32" y="90">4</text><text data-cell="" x="96" y="90">8</text><text data-cell="" x="160" y="90">1</text>
     </g>
   </g>
   <g stroke-width="3" stroke-linejoin="round" fill="none">
