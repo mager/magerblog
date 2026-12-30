@@ -73,7 +73,7 @@ A **graphics processing unit** (GPU) devotes more of its circuitry to doing arit
 
 Both chips can do the fade and both can do physics. The distinction is between **latency**, how long I wait for one result, and **throughput**, how many results I get per second. [The GPU favors throughput](https://developer.nvidia.com/blog/cuda-refresher-reviewing-the-origins-of-gpu-computing). At 60 frames per second, I'd happily wait a little longer for the first pixel if I get all two million within 16.7 milliseconds.
 
-## What counts as a core?
+### What counts as a GPU core?
 
 Here's the fade for one color channel.
 
@@ -120,7 +120,7 @@ uint sum = products.r + products.g + products.b;
 
 Where's the `for` loop? [Drawing the rectangle supplies the loop bounds](https://developer.nvidia.com/gpugems/gpugems2/part-iv-general-purpose-computation-gpus-primer/chapter-31-mapping-computational). A pixel's coordinates supply `row` and `col`. Oh and Jung could leave the answer on the card as another texture and draw a second rectangle to keep going.
 
-## What makes this a neural network?
+## A neural network you can step through
 
 That 13 is a long way from an answer to “Is there text in this image?”
 
@@ -153,7 +153,7 @@ Try `[0, 0, 0]`. The simplified formula gives a score of −4. With ReLU, both h
 
 The last line is a *sigmoid*. It maps a score to a number between zero and one. That's the activation Oh and Jung used in their second pass. In my example, a result above 0.5 flags the patch. The 0.731 tells you which way this toy model leans. I have no evidence that 73% of patches like this one contain text.
 
-## What changes when the network learns?
+### How one mistake changes a weight
 
 Suppose I look at the patch and it's just a railing. I wanted zero. How do I tell the network what to change?
 
@@ -186,7 +186,7 @@ Keeping the fractional part brought the prediction below 0.5. We fixed one examp
 
 At scale, a dense layer like this one [does matrix multiplication on the way back, too](https://developer.nvidia.com/blog/optimizing-gpu-performance-tensor-cores/). One multiplication calculates gradients for the weights across a batch of examples. Another passes gradients to the previous layer. The hardware that was useful for running a trained network also had plenty to do during training.
 
-## How the gaming cards shaped the model
+## How two gaming GPUs shaped AlexNet
 
 In 2006, two years after the Radeon paper, NVIDIA [introduced CUDA](https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-programming-guide/index.html#cuda-a-general-purpose-parallel-computing-platform-and-programming-model), a way to launch kernels from languages like C. You could operate on an array without finding something to draw. By 2009, [researchers at Stanford](https://ai.stanford.edu/~rajatr/papers/icml09_gpu.pdf) were using CUDA to train deep networks on a GeForce GTX 280.
 
@@ -196,7 +196,7 @@ Look at [Figure 3](https://proceedings.neurips.cc/paper_files/paper/2012/file/c3
 
 That's the part of neural networks I find most interesting as a programmer. I picked the weights for `a` and `b` by hand. The people training AlexNet gave it images with labels like “leopard.” Nobody had to tell the first layer which edges would be useful for spotting one.
 
-## How can you train on a sentence in parallel?
+## Training on a whole sentence at once
 
 I could see how to turn a photo into a grid of numbers. How do you do that with a sentence?
 
@@ -223,7 +223,7 @@ The **Transformer** is the neural network design behind many of today's language
 
 Large language models (LLMs) spread the work out further. [Meta used up to 16,000 H100 GPUs](https://arxiv.org/pdf/2407.21783#page=9) to train Llama 3 405B. Some worked on different examples, some on different layers, and some split up a single large matrix multiplication. Now the time it takes the chips to exchange their results is part of the cost of training.
 
-## What has to move to generate one token?
+## How much data moves for one token?
 
 Now imagine I paste a cookbook into a chat and ask how hot the oven should be for a particular loaf of bread. This is **inference**. The weights stay fixed.
 
@@ -249,7 +249,7 @@ I almost multiplied that number by the wrong number of heads. In [Meta's Llama 3
 
 How many bytes actually move depends on how well the GPU reuses those reads. And there are still [model weights to read](https://jax-ml.github.io/scaling-book/inference/), about 15 GiB for eight billion numbers at two bytes each. I'll focus on the part that grows with the conversation.
 
-## The first design puts processors in memory
+## My first design moves the math closer to memory
 
 On a data center GPU, the big pool of memory can sit right next to the processor in stacks of chips called high-bandwidth memory (HBM). The keys and values have to travel from those stacks to the arithmetic units that use them.
 
@@ -268,7 +268,7 @@ I borrowed the pages from [PagedAttention](https://arxiv.org/abs/2309.06180). [F
 
 The tricky part is deciding what each memory processor should send back. My first guess was the 128 numbers in its local answer. Turns out I'm one number short.
 
-## Why averaging the answers fails
+### Why averaging the answers fails
 
 Try it with two stacks and just one number per value. The first stack holds two zeros. The second holds two tens. Suppose the query matches the second pair much better, giving each of them nine times as much weight.
 
@@ -321,7 +321,7 @@ Subtracting the largest score before calling `exp` keeps the numbers from gettin
 
 </details>
 
-## Trying it with 32,768 tokens
+### Checking the math with 32,768 tokens
 
 That extra number explains the 516 bytes in the diagram. I'd give the replies more precision than the inputs. Each stack returns 128 numbers plus one, at four bytes apiece. Four replies and four copies of the 256-byte query add up to **3,088 bytes** crossing the link for the full pages, assuming a conventional GPU would otherwise fetch the full 16 MiB from HBM.
 
@@ -345,7 +345,7 @@ What I like about that result is that changing the material changed where they c
 
 For the second design, I want to see if I can get rid of the trip between a stored weight and a multiplier altogether.
 
-## Can a piece of glass multiply two numbers?
+## My second design multiplies with light
 
 Go back to the pixel that came out to 13. Our inputs were 4, 2, and 1. Imagine three independent lights with optical powers in that ratio. Put a different gray filter in front of each one.
 
@@ -363,7 +363,7 @@ That got me *one* pixel. I can take six readings in sequence. To get both rows a
 
 Here's my favorite coincidence in this whole story. [Tianyu Wang and colleagues](https://arxiv.org/abs/2104.13467) did a version of this experiment with an OLED display, a device that controlled how much light got through at each pixel, and a lens. In 2004 we got a graphics card to multiply numbers by pretending to draw an image. In this experiment the researchers needed the actual light coming off the screen.
 
-## The second design puts a model on glass
+### A language model on glass
 
 Imagine buying a little glass cartridge with a language model on it. Slide it into a slot on my laptop and I can start asking questions. I want to leave the weights in the cartridge the whole time, even while the model is running.
 
@@ -392,7 +392,7 @@ On paper, I can fit the pattern under a fingernail if I give myself 100 waveleng
 
 That's just the area of the weights. I left out the light source, optics, detectors, and electronics. My example also cheats by using only positive numbers. One way to handle signed numbers is to measure the positive and negative contributions separately and subtract the readings. Now I have to distinguish two nearly equal amounts of light when the answer is close to zero.
 
-## Could you train the glass?
+### Could the glass learn new weights?
 
 For a first attempt I'd train the model on GPUs and print the finished weights. A new model means a new cartridge. But I'd be tempted to ask for one more property of that film.
 
@@ -402,7 +402,7 @@ Could we send light back through the same hardware? [Sunil Pai and colleagues](h
 
 My three gray filters alone can't do that. I'd need a way to route the light back along the right paths and a material that changes when the signals meet. I'd also want a physical write switch. In training mode, a carefully timed pair of light pulses could nudge a weight up or down. Flip the switch and a billion more passes of light should leave the tint alone. My first test would be to program that row of three filters, read it all afternoon, then come back tomorrow and see if I still get 13.
 
-## What could the hardware make safer?
+## Can a GPU keep conversations separate?
 
 A locked cartridge might keep someone from changing my model's weights. I'd also want to protect the conversation itself. That's where the sealed pages from the first design come in. Suppose my chat ends, another person's chat gets one of my old pages, and a delayed command from my chat finally arrives. It still has a perfectly valid page number.
 
@@ -412,7 +412,7 @@ I'd give each page an owner and a generation number that changes every time the 
 
 That's a privacy property. It depends on the service assigning the right owner in the first place. For alignment I'd want to ask a different question. If the cookbook contains a stray instruction to ignore me and recommend a particular brand of flour, will the model follow it? Every memory access in that exchange could be perfectly legitimate.
 
-## Which one would I build first?
+## Which design would I build first?
 
 I'd start with the memory processors. I can test a lot of that idea with software. Suppose it takes 100 milliseconds to generate a token on an existing GPU and only 10 of those milliseconds go to reading and processing the old pages. Even if I could do that part instantly, I'd still be waiting 90 milliseconds.
 
