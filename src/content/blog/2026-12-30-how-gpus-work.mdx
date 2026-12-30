@@ -1,6 +1,6 @@
 ---
 title: "I drew six pixels to understand how a GPU works"
-description: "How did a chip built for video games get so good at training language models? I wanted to understand the connection well enough to design a better GPU."
+description: "How a chip built for video games ended up training language models, and why I’d try building one that does some of its math with light."
 pubDate: 2026-12-30
 category: tech
 heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-30-how-gpus-work/spectral-circuit.jpg"
@@ -11,19 +11,13 @@ draft: true
 
 import SixPixels from '../../components/gpu/SixPixels.astro';
 
-Pick a pixel on the road behind the left taillight. How red should it be?
+I wanted to design the next GPU on paper. Before I could change anything, I needed to understand what a graphics card does when there's nothing to draw.
 
-If I were writing a racing game, I could fake that reflection by mixing 80% of the road color with 20% of the light from the car. That's the kind of math I'd expect a graphics processing unit (GPU) to do a few million times a frame.
+In a racing game, I can picture the work. Look at the red glow behind the car's left taillight. The game has to decide how much red to put in each pixel of the road. A graphics processing unit (GPU) can work on thousands of those pixels at once.
 
-I had a harder time picturing the GPU's job when I [fine-tuned a language model to sort GitHub issues](/blog/2026-10-10-fine-tuning-with-trl/). One of my training examples was “Saving my profile returns a 500 error.” The answer I wanted was `{"label":"bug"}`.
+What I couldn't picture was how that helped a computer learn to finish a sentence.
 
-**What does a graphics card do with a bug report?**
-
-The model turns pieces of the sentence into numbers. Once it does, the same arithmetic that blended the taillight into the road helps it predict `bug`.
-
-If you can read a `for` loop, you can trace the connection yourself. We'll draw six pixels in your browser, use two of them to [make a prediction](#what-makes-this-a-neural-network), then teach a tiny neural network what it got wrong. You'll see why a GPU can train on a whole sentence in parallel and why twice as many cores might barely speed up the reply.
-
-That last part changed what I'd build if I got to design the next GPU. One of my sketches [moves the math closer to memory](#the-first-design-puts-processors-in-memory). The other [does it with light](#can-a-piece-of-glass-multiply-two-numbers).
+So I built a tiny experiment to make the connection visible. We'll draw six pixels in your browser. Then we'll take the numbers that set the colors of two of those pixels, use them to make a prediction, and watch a neural network learn from a mistake.
 
 ## Six pixels you can do by hand
 
@@ -45,7 +39,7 @@ The blue numbers are *weights*. They tell us how much of each input to use. Take
 
 That's a **dot product**. The graphics card stores the answer as a very dark red, `rgb(13, 0, 0)`. I can read back the 13 and use it in the next calculation.
 
-Remember the taillight? Let's work in shades of red and give the road a value of 5 and the reflected light a value of 45. Our 80/20 mix is another dot product, `0.8 × 5 + 0.2 × 45 = 13`. I picked those numbers so we'd get the exact same pixel. Even if you saw it on the screen, you couldn't tell which calculation put it there.
+Remember the taillight? I could fake that reflection by mixing 80% of the road color with 20% of the light from the car. Let's work in shades of red and give the road a value of 5 and the reflected light a value of 45. The blend is another dot product, `0.8 × 5 + 0.2 × 45 = 13`. I picked those numbers so we'd get the exact same pixel. Even if you saw it on the screen, you couldn't tell which calculation put it there.
 
 In the demo, when you move the first weight from 2 to 3, you get one extra copy of the 4. That's why 13 becomes 17. The same weight appears in all three calculations across the top row. The bottom row uses a different set of weights.
 
@@ -199,7 +193,9 @@ That's the part of neural networks I find most interesting as a programmer. I pi
 
 ## How can you train on a sentence in parallel?
 
-Back to the bug report. How do I get from “Saving my profile returns a 500 error” to a grid of numbers a GPU can multiply?
+I could see how to turn a photo into a grid of numbers. How do you do that with a sentence?
+
+When I trained a language model to sort GitHub issues, one of my examples was “Saving my profile returns a 500 error.” I wanted the model to reply `{"label":"bug"}`.
 
 My model first breaks the text into *tokens*. A token can be a word, part of a word, or a punctuation mark. Each token has an ID that the model uses to look up a list of learned numbers called an *embedding*. Put those lists side by side and there's our input matrix. Each column now represents a piece of the bug report.
 
