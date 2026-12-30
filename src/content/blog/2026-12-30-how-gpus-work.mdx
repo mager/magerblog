@@ -6,11 +6,13 @@ category: tech
 heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-30-how-gpus-work/spectral-circuit.jpg"
 heroImageAlt: "A red sports car races toward six glass panes on a rainbow road that loops into the sky and breaks up into points of light."
 tags: [gpu, computer-architecture, machine-learning, language-models, cuda, photonics, webgl]
-draft: true
+draft: false
 ---
 
 import SixPixels from '../../components/gpu/SixPixels.astro';
 import PixelGrid from '../../components/gpu/PixelGrid.astro';
+import TrainingStep from '../../components/gpu/TrainingStep.astro';
+import RecipeAttention from '../../components/gpu/RecipeAttention.astro';
 import CodeTools from '../../components/CodeTools.astro';
 
 I wanted to design a better graphics processing unit (GPU). If you'd handed me a billion extra transistors, I couldn't have told you where to put them.
@@ -207,9 +209,11 @@ Working backward to find those slopes is **backpropagation**. A machine learning
 
 The [optimizer](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html) actually moves the slider. The `0.1` in `w -= 0.1 * gradient` is the *learning rate*. It controls the step size.
 
-Our railing now scores 0.458, below the cutoff. We'd need to check other photos to see if we improved the detector.
+<TrainingStep />
 
-Now try storing the new weight in my browser demo. It only holds whole numbers. Round 1.708 to the nearest integer and I'm back at 2. **The entire training step disappears.**
+The railing now scores 0.458. I'd check other photos before calling that an improvement.
+
+There's a catch. My six-pixel demo only stores whole numbers. Round 1.708 to the nearest integer and I'm back at 2. **The entire training step disappears.**
 
 ## How two gaming GPUs shaped AlexNet
 
@@ -258,7 +262,9 @@ An attention *head* uses learned weights to turn each position's numbers into th
 - Each position has a **key**. Its dot product with the query gives a match score, scaled down by the square root of the number of entries in the key.
 - Each position also has a **value**, the information it can contribute. Softmax turns the match scores into shares. The head blends the values in those proportions.
 
-A position near “450°F” might get a bigger share than one near “two teaspoons.” Several heads do this in parallel, each forming its own query.
+<RecipeAttention />
+
+Several heads do this in parallel, each forming its own query.
 
 The cookbook's keys and values stay the same as the answer grows. A [key-value (KV) cache](https://huggingface.co/docs/transformers/en/cache_explanation) lets us compute them once. With full attention we still have to **read them for every new token**.
 
@@ -388,6 +394,11 @@ The tint stores the weight. Passing light through it performs the multiplication
 ### A language model on glass
 
 Imagine sliding a little glass cartridge into your laptop and asking it a question. The weights stay in the glass while the model runs.
+
+<figure>
+  <img src="https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-30-how-gpus-work/glass-cartridge.jpg" alt="Green light crosses six glass cells in a cartridge slotted into a laptop." width="1600" height="900" loading="lazy" decoding="async" />
+  <figcaption>Concept illustration of the six-pixel cartridge.</figcaption>
+</figure>
 
 I'd invent a film that holds a shade of gray at each point without power. **The pattern is visible at just one wavelength.** At every other wavelength the film is transparent.
 

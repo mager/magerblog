@@ -1,0 +1,93 @@
+---
+const phrases = ['450°F', '30 minutes', 'two teaspoons'];
+// Invented, already scaled match scores. Only the query changes between views.
+const questions = [
+  { topic: 'Heat', question: 'How hot should the oven be?', scores: [2, 1, 0] },
+  { topic: 'Time', question: 'How long should I bake the loaf?', scores: [1, 2.5, 0] },
+  { topic: 'Salt', question: 'How much salt should I use?', scores: [0, 0, 2.5] },
+];
+function softmax(scores: number[]) {
+  const weights = scores.map(score => Math.exp(score));
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  return weights.map(weight => weight / total);
+}
+---
+<figure id="recipe-attention" data-recipe-attention>
+  <div class="demo" role="radiogroup" aria-label="Ask about the recipe">
+    {questions.map(({ topic, question, scores }, index) => {
+      const shares = softmax(scores);
+      const id = `recipe-${topic.toLowerCase()}`;
+      return (
+        <>
+          <input type="radio" name="recipe-query" id={id} aria-controls={id + '-result'} checked={index === 0} />
+          <label for={id}>{topic}</label>
+          <div class="view" id={id + '-result'}>
+            <div class="question">{question}</div>
+            <div class="excerpt">
+              Mix in <span class:list={{high: index === 2}}>{phrases[2]}</span> of salt.
+              Bake at <span class:list={{high: index === 0}}>{phrases[0]}</span> for <span class:list={{high: index === 1}}>{phrases[1]}</span>.
+            </div>
+            {phrases.map((phrase, i) => (
+              <div class="row">
+                <span>{phrase}</span>
+                <div class="bar" aria-hidden="true">
+                  <div class:list={{best: index === i}} style={`width:${shares[i] * 100}%`}></div>
+                </div>
+                <span data-share>{Math.round(shares[i] * 100)}%</span>
+              </div>
+            ))}
+          </div>
+        </>
+      );
+    })}
+  </div>
+  <figcaption>I made up match scores for three phrases. Switch questions to see how softmax divides up the attention.</figcaption>
+</figure>
+
+<style>
+  figure[data-recipe-attention] { max-width: 540px; margin-inline: auto; scroll-margin-top: 130px; }
+  figcaption { padding-top: 10px; }
+  .demo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 6px;
+    padding: 15px 5% 18px;
+    background: #f6f5ee;
+    color: #172e39;
+    font: 500 15px/1.4 var(--news-ui);
+    border-radius: 6px;
+  }
+  input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  label {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    color: #155987;
+    font-weight: 650;
+    border: 1px solid #8eabbc;
+    border-radius: 5px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  label:hover { background: #e5eef4; }
+  input:checked + label { color: white; background: #155987; border-color: #155987; }
+  input:focus-visible + label { outline: 2px solid #155987; outline-offset: 2px; }
+  .view { display: none; grid-column: 1 / -1; grid-row: 2; }
+  input:checked + label + .view { display: block; }
+  .question { margin-top: 16px; font-size: clamp(16px, 4.5vw, 19px); font-weight: 700; }
+  .excerpt { font: 18px/1.55 var(--news-serif); margin: 8px 0 18px; text-wrap: pretty; }
+  .excerpt span { white-space: nowrap; }
+  .high { background: #bce4d1; color: #104f40; box-shadow: 0 0 0 2px #bce4d1; }
+  .row {
+    display: grid;
+    grid-template-columns: 8em 1fr 3em;
+    align-items: center;
+    column-gap: 6px;
+    min-height: 30px;
+    font-size: 14px;
+  }
+  [data-share] { text-align: right; font: 600 14px/1.3 var(--news-mono); }
+  .bar { background: #e0e6e2; }
+  .bar div { height: 10px; background: #5e849b; }
+  .bar .best { background: #09644d; }
+</style>

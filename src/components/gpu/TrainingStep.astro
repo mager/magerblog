@@ -1,0 +1,110 @@
+---
+// The same middle patch and label (no text) as predict(4, 2, 1) in the post.
+function predict(weight: number) {
+  const a = Math.max(0, weight * 4 + 2 + 3 - 10);
+  const b = Math.max(0, 4 + 2 * 2 - 7);
+  const prediction = 1 / (1 + Math.exp(-(a - b - 1)));
+  return { weight, prediction, loss: -Math.log(1 - prediction) };
+}
+const before = predict(2);
+const gradient = (before.prediction - 0) * 4;
+const after = predict(before.weight - 0.1 * gradient);
+---
+<figure id="training-step" data-training-step>
+  <div class="demo" style={`--before:${before.prediction * 100}%; --after:${after.prediction * 100}%`}>
+    <div class="heading">
+      <span>Does it see text?</span>
+      <button type="button" hidden>Train once</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {[before, after].map(({ weight, prediction, loss }, index) => (
+        <div data-step hidden={index === 1}>
+          <div class="result">
+            <span data-prediction>{prediction.toFixed(3)}</span>
+            <span>{prediction > 0.5 ? 'Text detected' : 'No text detected'}</span>
+          </div>
+          <div class="numbers">
+            <span>Weight <b data-weight>{weight.toFixed(3)}</b></span>
+            <span>Loss <b data-loss>{loss.toFixed(3)}</b></span>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="scale" aria-hidden="true">
+      <div class="track"><span></span></div>
+      <div class="ticks"><span>0</span><span>0.5 cutoff</span><span>1</span></div>
+    </div>
+  </div>
+  <figcaption>One step takes the railing below the 0.5 cutoff. Only the first weight changes.</figcaption>
+</figure>
+
+<style>
+  figure[data-training-step] { max-width: 540px; margin-inline: auto; scroll-margin-top: 130px; }
+  figcaption { padding-top: 10px; }
+  .demo {
+    --accent: #99421e;
+    --position: var(--before);
+    padding: 14px 5% 18px;
+    font: 500 15px/1.4 var(--news-ui);
+    color: #172e39;
+    background: #f6f5ee;
+    border-radius: 6px;
+  }
+  .demo.trained { --position: var(--after); --accent: #09644d; }
+  .heading, .result, .numbers, .ticks { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .heading { font-size: clamp(16px, 4.2vw, 19px); font-weight: 700; min-height: 44px; }
+  button {
+    flex: none;
+    min-height: 44px;
+    min-width: 96px;
+    background: #155987;
+    color: white;
+    font: 600 15px/1 var(--news-ui);
+    border-radius: 5px;
+    padding-inline: 10px;
+    border: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:hover { background: #10456a; }
+  button:focus-visible { outline: 2px solid #155987; outline-offset: 3px; }
+  .result { color: var(--accent); font-weight: 650; text-align: right; margin-block: 18px 10px; }
+  [data-prediction] { font: 600 clamp(27px, 7.8vw, 36px)/1.1 var(--news-mono); letter-spacing: -.045em; }
+  .numbers { font-size: 14px; color: #435760; }
+  .numbers b { font: 600 14px/1.5 var(--news-mono); color: #172e39; }
+  .scale { margin-top: 22px; }
+  .track { position: relative; background: linear-gradient(90deg, #b5dfce 50%, #f4c3a5 50%); height: 9px; border-radius: 2px; }
+  .track::after { content: ''; position: absolute; left: 50%; top: -5px; bottom: -5px; width: 1px; background: #172e39; }
+  .track span {
+    position: absolute;
+    left: var(--position);
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #f6f5ee;
+    box-shadow: 0 0 0 1px var(--accent);
+    transform: translate(-50%,-50%);
+  }
+  .ticks { margin-top: 10px; font-size: 13px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .track span { transition: left 350ms ease, background-color 250ms ease; }
+  }
+  @media (max-width: 380px) {
+    .numbers, .numbers b { font-size: 13px; }
+  }
+</style>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('[data-training-step] .demo')!;
+  const button = panel.querySelector('button')!;
+  const [before, after] = panel.querySelectorAll<HTMLElement>('[data-step]');
+  button.addEventListener('click', () => {
+    const trained = panel.classList.toggle('trained');
+    before.hidden = trained;
+    after.hidden = !trained;
+    button.textContent = trained ? 'Reset' : 'Train once';
+  });
+  button.hidden = false;
+</script>
