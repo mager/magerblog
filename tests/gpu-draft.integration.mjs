@@ -7,6 +7,25 @@ const slug = '2026-12-30-how-gpus-work';
 const read = path => readFileSync('dist/' + path, 'utf8');
 const doc = new JSDOM(read('blog/' + slug + '/index.html')).window.document;
 
+test('the array maps directly to a three-by-two image before the shader demo', async () => {
+  const figure = doc.querySelector('[data-pixel-grid]');
+  assert.ok(figure);
+  const {multiply} = await import('../public/examples/six-pixels.js');
+  const expected = [...multiply(2)];
+  const example = doc.querySelector('pre[data-language="javascript"]');
+  assert.ok(example.compareDocumentPosition(figure) & doc.defaultView.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.ok(figure.compareDocumentPosition(doc.querySelector('[data-six-pixels]')) & doc.defaultView.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.deepEqual(example.textContent.split('\n').slice(1,3).flatMap(row => row.match(/\d+/g).map(Number)), expected);
+  const canvas = figure.querySelector('canvas');
+  assert.deepEqual([canvas.width, canvas.height], [3, 2]);
+  const cells = [...figure.querySelectorAll('[data-pixel]')];
+  assert.deepEqual(cells.map(cell => Number(cell.textContent)), expected);
+  assert.equal(cells[1].getAttribute('aria-pressed'), 'true');
+  assert.equal(figure.querySelector('[data-address]').textContent, 'grid[0][1]');
+  assert.equal(figure.querySelector('[data-rgb]').textContent, 'rgb(13, 0, 0)');
+  assert.ok(figure.querySelector('[data-gain-control]').hidden);
+});
+
 test('the GPU draft keeps its equations readable and copyable as plain text', () => {
   assert.ok(doc.querySelector('template[data-code-tools]'));
   const equations = [...doc.querySelectorAll('pre[data-language="math"] code')];

@@ -1,9 +1,7 @@
 ---
 import { readFileSync } from 'node:fs';
+import { initial, gain } from './pixels';
 const matrix = readFileSync('public/images/diagrams/gpu-matrix.svg', 'utf8');
-const initial = [5, 13, 8, 4, 8, 1];
-// At the slider's maximum the largest red value is 21. 12 × 21 fits in a byte.
-const gain = 12;
 ---
 <figure data-six-pixels>
   <div class="panel">

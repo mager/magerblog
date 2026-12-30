@@ -10,6 +10,7 @@ draft: true
 ---
 
 import SixPixels from '../../components/gpu/SixPixels.astro';
+import PixelGrid from '../../components/gpu/PixelGrid.astro';
 import CodeTools from '../../components/CodeTools.astro';
 
 I wanted to design the next GPU on paper. Before I could change anything, I needed to understand what a graphics card does when there's nothing to draw.
@@ -37,11 +38,33 @@ const grid = [
 console.log(grid[0][1]); // 13
 ```
 
-JavaScript starts counting at zero, so `grid[0][1]` gives me the second number in the first row. Now picture a rectangle three pixels wide and two pixels tall. That same position is the **top middle pixel**.
+JavaScript starts counting at zero, so `grid[0][1]` gives me the second number in the first row. Here's that same grid drawn as an image. I've enlarged it so you can see all six pixels.
 
-Each pixel has a number for red, one for green, and one for blue. To store the 13, I set red to 13 and leave green and blue at zero. Display that pixel and you see a very dark red. Read its red value in code and you get **13** back.
+<PixelGrid />
 
-Why bother drawing? The GPU can run the same little program for all six pixels in parallel, with different inputs at each position. One draw call gives me six results.
+Start with the **top middle pixel**. Its color is `rgb(13, 0, 0)`. That's 13 for red, zero for green and zero for blue. Turn off **Brighten 12×** and you'll see how close to black that really is.
+
+Try selecting the two 8s, one after the other. The address changes from `grid[0][2]` to `grid[1][1]`, but the color stays the same. If I read the red value at either address, I get an 8 back.
+
+<details>
+<summary>Read a pixel yourself in the browser console</summary>
+
+The rectangle above is an HTML canvas. Open the developer console on this page and try this.
+
+```javascript
+const image = document.querySelector('#pixel-grid canvas');
+const ctx = image.getContext('2d');
+const pixel = ctx.getImageData(1, 0, 1, 1);
+console.log([...pixel.data]); // [13, 0, 0, 255]
+```
+
+The array takes the row first. The canvas takes the column first, so `grid[0][1]` is at `x = 1`, `y = 0`. The last two arguments ask for an area one pixel wide and one pixel tall. The fourth number in the result is opacity. A value of 255 means fully opaque.
+
+Try it with **Brighten 12×** on and off. You'll read back 13 both times.
+
+</details>
+
+So far I've supplied all six numbers. What made the 2004 trick useful was that the graphics card could **calculate** those numbers as it drew the rectangle. It could work on all six at once.
 
 Look at the six red squares below the slider. Which ones get brighter when you move it one step to the right?
 
@@ -64,7 +87,7 @@ A grid of numbers is a *matrix*. Take the dot product of every row of weights wi
 Now imagine the slider is hooked up to a function that decides whether a photo contains text. You show it a photo, it gets the answer wrong, and you want to know which way to move the slider. A **neural network** is a function with lots of adjustable numbers like that one. Training figures out which ones to move and by how much.
 
 <details>
-<summary>What actually ran in my browser?</summary>
+<summary>How the slider runs the calculation in your browser</summary>
 
 [The demo](/examples/six-pixels.js) asks WebGL 2 to draw two triangles that form a rectangle. It reads the six answers from the pixels' red channels and checks them against a JavaScript loop. If WebGL is unavailable, the loop supplies the numbers. A browser can also run WebGL in software, so this won't tell you how fast your graphics card is.
 
