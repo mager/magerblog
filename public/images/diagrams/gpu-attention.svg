@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 464" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to read the same 16 MiB cache</title>
+  <desc id="desc">With attention on the GPU, four stacks send all keys and values across the link. With processors in memory, each stack receives one 256-byte query and sends back a 516-byte partial answer.</desc>
+  <defs>
+    <g id="banks" stroke="#215774" stroke-width="1.4">
+      <path d="M0 0h42v20H0zM49 0h42v20H49zM0 34h42v20H0zM49 34h42v20H49z" fill="#d0e6f2"/>
+      <path d="M0 6h42M0 13h42M49 6h42M49 13h42M0 40h42M0 47h42M49 40h42M49 47h42"/>
+    </g>
+    <g id="gpu">
+      <path d="M-6 10h103M-6 24h103M-6 38h103M-6 52h103M10-6v74M24-6v74M38-6v74M52-6v74M66-6v74M80-6v74" stroke="#375267" stroke-width="4"/>
+      <rect width="91" height="62" rx="4" fill="#19394e"/>
+      <text x="45.5" y="39" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="22" fill="white">GPU</text>
+    </g>
+  </defs>
+  <rect width="540" height="464" rx="6" fill="#f6f5ee"/>
+  <g font-family="Arial, sans-serif" fill="#172e39">
+    <g font-size="24" font-weight="bold">
+      <text x="28" y="42">Attention on the GPU</text>
+      <text x="28" y="261">Attention split across memory stacks</text>
+    </g>
+    <use href="#banks" x="32" y="92"/>
+    <use href="#gpu" x="416" y="88"/>
+    <path d="M146 108h225V97l24 22-24 22v-11H146z" fill="#22658e"/>
+    <g text-anchor="middle" font-size="20">
+      <text x="269" y="88" font-weight="bold" fill="#155987">16 MiB</text>
+      <text x="269" y="160" fill="#155987">Keys and values</text>
+      <text x="78" y="189">4 stacks</text>
+      <text x="462" y="189">Compute</text>
+    </g>
+    <path d="M28 216h484" stroke="#b5c1c0"/>
+    <use href="#banks" x="32" y="318"/>
+    <path d="M32 343h42m7 0h42m-91 34h42m7 0h42" stroke="#126349" stroke-width="7"/>
+    <use href="#gpu" x="416" y="318"/>
+    <g stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M393 330H147m10-9-10 9 10 9" stroke="#a95026"/>
+      <path d="M147 368h246m-10-9 10 9-10 9" stroke="#126349"/>
+    </g>
+    <g text-anchor="middle" font-size="20">
+      <text x="270" y="310" fill="#934422" font-weight="bold">4 × 256 B queries</text>
+      <text x="270" y="402" fill="#126349" font-weight="bold">4 × 516 B replies</text>
+      <text x="78" y="430" fill="#126349">Compute</text>
+      <text x="462" y="430">Merge</text>
+    </g>
+  </g>
+</svg>
