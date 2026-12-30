@@ -18,27 +18,31 @@ In a racing game, I can picture the work. Look at the red glow behind the car's 
 
 What I couldn't picture was how that helped a computer learn to finish a sentence.
 
-So I built a tiny experiment to make the connection visible. We'll draw six pixels in your browser. Then we'll take the numbers that set the colors of two of those pixels, use them to make a prediction, and watch a neural network learn from a mistake.
+So I built a tiny experiment you can run in your browser. We'll use the GPU to calculate six numbers, feed two of them into a neural network, and watch it learn from a mistake.
 
 ## Six pixels you can do by hand
 
-In 2004, Kyoung-Su Oh and Keechul Jung [used a Radeon 9700 Pro to find text in photos](https://gwern.net/doc/ai/scaling/hardware/2004-oh.pdf). Their neural network needed to do the same calculation with lots of different inputs. Their graphics card already knew how to fill a rectangle with color.
+In 2004, Kyoung-Su Oh and Keechul Jung [used a Radeon 9700 Pro to find text in photos](https://gwern.net/doc/ai/scaling/hardware/2004-oh.pdf). To search one image, they had the graphics card draw another. That second image was a table of numbers the neural network needed for its next calculation.
 
-So they gave each pixel one calculation. **The color of the pixel was the answer.**
+I tried their trick with six numbers. In JavaScript I might store them in an array with two rows and three columns. Here I drew a rectangle three pixels wide and two pixels tall. **Each pixel gave me a place to save one number.**
 
-I tried their trick with a rectangle three pixels wide and two pixels tall. Look at the six red squares below the slider. Which ones get brighter when you move it one step to the right?
+In my rectangle, each pixel has a number for red, one for green, and one for blue. If a calculation comes out to 13, I set red to 13 and leave green and blue at zero. Display that pixel and you see a very dark red. Read its red value in code and you get **13** back.
+
+Why bother drawing? The GPU can run the same little program for all six pixels in parallel, with different inputs at each position. One draw call gives me six results.
+
+Look at the six red squares below the slider. Which ones get brighter when you move it one step to the right?
 
 <SixPixels />
 
 The whole top row gets brighter. The bottom row stays exactly the same. To see why, hit Reset and look at the **13** in the middle of the top row.
 
-The blue numbers are *weights*. They tell us how much of each input to use. Take the blue row and the orange column, multiply the matching numbers and add them up.
+Each column of inputs represents a small patch of a photo. The blue numbers are *weights*. They tell us how much of each input to use. Take the blue row and the orange column, multiply the matching numbers and add them up.
 
 <CodeTools />
 
 <pre data-language="math"><code>(<b>2</b> × <i>4</i>) + (<b>1</b> × <i>2</i>) + (<b>3</b> × <i>1</i>) = <strong>13</strong></code></pre>
 
-That's a **dot product**. The graphics card stores the answer as a very dark red, `rgb(13, 0, 0)`. I can read back the 13 and use it in the next calculation.
+That's a **dot product**. Now we know why the top middle pixel holds `rgb(13, 0, 0)`. The 13 is one intermediate result. Later we'll use it and the 8 just below it to predict whether a patch of the photo contains text.
 
 Remember the taillight? I could fake that reflection by mixing 80% of the road color with 20% of the light from the car. Let's work in shades of red and give the road a value of 5 and the reflected light a value of 45. The blend is another dot product, `0.8 × 5 + 0.2 × 45 = 13`. I picked those numbers so we'd get the exact same pixel. Even if you saw it on the screen, you couldn't tell which calculation put it there.
 
