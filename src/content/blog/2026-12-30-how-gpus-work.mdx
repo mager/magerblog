@@ -1,43 +1,70 @@
 ---
 title: "I drew six pixels to understand how a GPU works"
-description: "A graphics trick from 2004, a neural network small enough to trace by hand, and two ideas for what might come after today’s GPUs."
+description: "How did a chip built for video games get so good at training language models? I wanted to understand the connection well enough to design a better GPU."
 pubDate: 2026-12-30
 category: tech
-heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-30-how-gpus-work/six-pixels-glass.jpg"
-heroImageAlt: "Rainbow curves pass through six glass pixels in two rows of three. Each pixel holds a different pattern of waves, dots or spirals."
+heroImage: "https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-12-30-how-gpus-work/spectral-circuit.jpg"
+heroImageAlt: "A red sports car races toward six glass panes on a rainbow road that loops into the sky and breaks up into points of light."
 tags: [gpu, computer-architecture, machine-learning, language-models, cuda, photonics, webgl]
 draft: true
 ---
 
 import SixPixels from '../../components/gpu/SixPixels.astro';
 
-In 2004, Kyoung-Su Oh and Keechul Jung [ran a neural network on a Radeon 9700 Pro](https://gwern.net/doc/ai/scaling/hardware/2004-oh.pdf) to find text in images. To get the graphics card to do the math, they drew a rectangle.
+Pick a pixel on the road behind the left taillight. How red should it be?
 
-You might picture a box around a word. Their rectangle covered the *entire screen*.
+If I were writing a racing game, I could fake that reflection by mixing 80% of the road color with 20% of the light from the car. That's the kind of math I'd expect a graphics processing unit (GPU) to do a few million times a frame.
 
-I was trying to figure out what I'd change about a GPU if I could design the next one. I got as far as “more cores” before I realized I couldn't explain what one core did. So I tried the rectangle trick myself, with a screen three pixels wide and two pixels tall.
+I had a harder time picturing the GPU's job when I [fine-tuned a language model to sort GitHub issues](/blog/2026-10-10-fine-tuning-with-trl/). One of my training examples was “Saving my profile returns a 500 error.” The answer I wanted was `{"label":"bug"}`.
+
+**What does a graphics card do with a bug report?**
+
+The model turns pieces of the sentence into numbers. Once it does, the same arithmetic that blended the taillight into the road helps it predict `bug`.
+
+If you can read a `for` loop, you can trace the connection yourself. We'll draw six pixels in your browser, use two of them to [make a prediction](#what-makes-this-a-neural-network), then teach a tiny neural network what it got wrong. You'll see why a GPU can train on a whole sentence in parallel and why twice as many cores might barely speed up the reply.
+
+That last part changed what I'd build if I got to design the next GPU. One of my sketches [moves the math closer to memory](#the-first-design-puts-processors-in-memory). The other [does it with light](#can-a-piece-of-glass-multiply-two-numbers).
+
+## Six pixels you can do by hand
+
+In 2004, Kyoung-Su Oh and Keechul Jung [used a Radeon 9700 Pro to find text in photos](https://gwern.net/doc/ai/scaling/hardware/2004-oh.pdf). Their neural network needed to do the same calculation with lots of different inputs. Their graphics card already knew how to fill a rectangle with color.
+
+So they gave each pixel one calculation. **The color of the pixel was the answer.**
+
+I tried their trick with a rectangle three pixels wide and two pixels tall. Look at the six red squares below the slider. Which ones get brighter when you move it one step to the right?
 
 <SixPixels />
 
-At the default setting, look at the green **13**. To get the top middle pixel, take the top row in blue and the middle column in orange. Multiply the matching numbers and add them up.
+The whole top row gets brighter. The bottom row stays exactly the same. To see why, hit Reset and look at the **13** in the middle of the top row.
+
+The blue numbers are *weights*. They tell us how much of each input to use. Take the blue row and the orange column, multiply the matching numbers and add them up.
 
 ```text
 (2 × 4) + (1 × 2) + (3 × 1) = 13
 ```
 
-That's a **dot product**. A matrix is a grid of numbers. Take a dot product for every pairing of a row from the first matrix and a column from the second, and you've multiplied two matrices.
+That's a **dot product**. The graphics card stores the answer as a very dark red, `rgb(13, 0, 0)`. I can read back the 13 and use it in the next calculation.
 
-Try changing the first blue number from 2 to 3. The top row goes from `5, 13, 8` to `7, 17, 9`. The difference is `2, 4, 1`, exactly the first row of the input grid. The same weight participates in three calculations. All three can happen at once.
+Remember the taillight? Let's work in shades of red and give the road a value of 5 and the reflected light a value of 45. Our 80/20 mix is another dot product, `0.8 × 5 + 0.2 × 45 = 13`. I picked those numbers so we'd get the exact same pixel. Even if you saw it on the screen, you couldn't tell which calculation put it there.
+
+In the demo, when you move the first weight from 2 to 3, you get one extra copy of the 4. That's why 13 becomes 17. The same weight appears in all three calculations across the top row. The bottom row uses a different set of weights.
+
+A grid of numbers is a *matrix*. Take the dot product of every row of weights with every column of inputs and you've just done **matrix multiplication**. None of the six pixels needs to know the answer for any other pixel. All six calculations can run at once.
+
+Now imagine the slider is hooked up to a function that decides whether a photo contains text. You show it a photo, it gets the answer wrong, and you want to know which way to move the slider. A **neural network** is a function with lots of adjustable numbers like that one. Training figures out which ones to move and by how much.
+
+<details>
+<summary>What actually ran in my browser?</summary>
 
 [The demo](/examples/six-pixels.js) asks WebGL 2 to draw two triangles that form a rectangle. It reads the six answers from the pixels' red channels and checks them against a JavaScript loop. If WebGL is unavailable, the loop supplies the numbers. A browser can also run WebGL in software, so this won't tell you how fast your graphics card is.
 
-That slider is one way to think about a **neural network**. It's a function with a lot of adjustable numbers. Training is how we get the computer to figure out which sliders to move, in which direction, and by how much.
+</details>
 
-I'll follow the 13 through [a tiny network](#what-makes-this-a-neural-network), then try two ways to improve the hardware. One involves [moving a processor a few millimeters](#the-first-design-puts-processors-in-memory). The other involves [inventing a material](#the-second-design-puts-a-model-on-glass).
+For six pixels, I'd expect my CPU to finish the math in less time than it takes to ask the graphics card to draw anything. How much work would it take to make the GPU worthwhile?
 
 ## Why does my computer have a CPU and a GPU?
 
-Imagine I'm playing a racing game and I hit a patch of ice. How much grip the tires have affects where the car ends up, which affects what the camera can see. There's an order to those calculations.
+Go back to the car. Say I hit a patch of ice on that bend. How much grip the tires have affects where the car ends up, which affects what the camera can see. There's an order to those calculations.
 
 Now say the screen fades to black after I hit the guardrail. Halfway through the fade, I can halve the red, green, and blue values of every pixel. I can start anywhere. At 1920 × 1080, that's just over two million independent jobs.
 
@@ -172,7 +199,11 @@ That's the part of neural networks I find most interesting as a programmer. I pi
 
 ## How can you train on a sentence in parallel?
 
-When I tested [the little language model I fine-tuned to label GitHub issues](/blog/2026-10-10-fine-tuning-with-trl/), it generated its answer one token at a time. A token can be a word, part of a word, or a punctuation mark. How can the GPU work on the second token if the model hasn't picked the first one yet?
+Back to the bug report. How do I get from “Saving my profile returns a 500 error” to a grid of numbers a GPU can multiply?
+
+My model first breaks the text into *tokens*. A token can be a word, part of a word, or a punctuation mark. Each token has an ID that the model uses to look up a list of learned numbers called an *embedding*. Put those lists side by side and there's our input matrix. Each column now represents a piece of the bug report.
+
+When I tested the model, it generated the JSON answer one token at a time. How can the GPU work on the second token if the model hasn't picked the first one yet?
 
 During training I already have the sentence. Say it's “Preheat the oven to 350” and each word or number is one token.
 
@@ -183,7 +214,9 @@ During training I already have the sentence. Say it's “Preheat the oven to 350
 
 I feed in the sequence once. A **causal mask** blocks each position from looking ahead. The position containing “the” has to predict “oven” without seeing it, even as the GPU works on the prediction after “oven” in the same layer.
 
-Now picture the six-pixel diagram again. Replace each patch of an image with a column of numbers representing a token. A layer can multiply all those columns by the same learned weights in one go. At the end, the model assigns probabilities to possible next tokens at every position. The less probability it gives the actual next tokens, the higher the loss.
+Now picture the six-pixel diagram again. A layer can multiply all the token columns by the same learned weights in one go. At the end, the model assigns probabilities to possible next tokens at every position. The less probability it gives the actual next tokens we're grading, the higher the loss.
+
+In my [fine-tuning experiment](/blog/2026-10-10-fine-tuning-with-trl/), I supplied the bug report and the correct JSON together. I only graded the model on the answer. By the time it had to predict the label, it could use the whole bug report and the opening of the JSON. It couldn't peek at `bug`.
 
 The **Transformer** is the neural network design behind many of today's language models. The authors of the [original paper](https://arxiv.org/pdf/1706.03762#page=4) used this trick to train a translation model on eight NVIDIA P100s. In 2017, the same year the paper came out, NVIDIA introduced [Tensor Cores in the V100](https://developer.nvidia.com/blog/programming-tensor-cores-cuda-9/). Those circuits could multiply small four-by-four matrices and add the result to another matrix. A GPU can break a big multiplication into little tiles that fit those circuits. Thirty-five years after the Geometry Engine, there's that four-by-four grid again.
 

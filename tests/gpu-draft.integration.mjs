@@ -23,6 +23,15 @@ test('the JavaScript path recomputes both rows for every selectable weight', asy
   }
 });
 
+test('the magnified red pixels show the same six values as the output grid', () => {
+  const figure = doc.querySelector('[data-six-pixels]');
+  const values = Array.from(figure.querySelectorAll('[data-cell]'), node => Number(node.textContent));
+  const pixels = Array.from(figure.querySelectorAll('[data-red-pixel]'));
+  assert.equal(pixels.length, 6);
+  assert.deepEqual(pixels.map(pixel => pixel.style.backgroundColor), values.map(v => `rgb(${12 * v}, 0, 0)`));
+  assert.match(figure.textContent, /12×/);
+});
+
 test('the GPU article includes its figures and runnable examples in the build', () => {
   for (const path of ['examples/six-pixels.js','examples/gpu-attention.py']) assert.ok(read(path).length);
   for (const image of doc.querySelectorAll('.reading-prose figure img')) {

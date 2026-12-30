@@ -1,6 +1,9 @@
 ---
 import { readFileSync } from 'node:fs';
 const matrix = readFileSync('public/images/diagrams/gpu-matrix.svg', 'utf8');
+const initial = [5, 13, 8, 4, 8, 1];
+// At the slider's maximum the largest red value is 21. 12 × 21 fits in a byte.
+const gain = 12;
 ---
 <figure data-six-pixels>
   <div class="panel">
@@ -12,23 +15,38 @@ const matrix = readFileSync('public/images/diagrams/gpu-matrix.svg', 'utf8');
         <span data-current>2</span>
         <button type="button">Reset</button>
       </div>
-      <output for="first-weight" aria-live="polite"></output>
-      <span class="engine" data-engine></span>
     </div>
+    <div class="readout" data-gain={gain}>
+      <div class="pixels" aria-hidden="true">
+        {initial.map(red => <span data-red-pixel style={`background-color:rgb(${red * gain}, 0, 0)`}></span>)}
+      </div>
+      <div>
+        <div class="preview-label">Red amplified {gain}×</div>
+        <output for="first-weight" aria-live="polite">
+          <span data-row>Top [{initial.slice(0, 3).join(', ')}]</span>
+          <span data-row>Bottom [{initial.slice(3).join(', ')}]</span>
+        </output>
+      </div>
+    </div>
+    <div class="engine" data-engine></div>
   </div>
-  <figcaption>Each input column represents one patch of an image. The first weight affects the top middle pixel and its two neighbors. The bottom row stays put.</figcaption>
+  <figcaption>Each column of inputs represents a small patch of an image. The top middle pixel starts with a red value of 13 out of 255. I brightened the preview so you can see the differences.</figcaption>
 </figure>
 <style>
   figure { max-width: 540px; margin-inline: auto !important; }
   .panel { background: #f6f5ee; color: #172e39; border-radius: 6px; font: 16px/1.4 var(--news-ui); }
   .panel :global(svg) { width: 100%; display: block; }
-  [data-controls] { margin: 0 6%; padding: 8px 0 18px; border-top: 1px solid #bac8c2; }
+  [data-controls] { margin: 0 6%; padding: 4px 0; border-top: 1px solid #bac8c2; }
   .control { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
   .control input { flex: 1; min-width: 50px; width: 50px; height: 44px; accent-color: #155987; cursor: pointer; }
   .control button { min-height: 44px; background: transparent; border: 0; color: #155987; padding: 0 4px; text-decoration: underline; font: inherit; cursor: pointer; }
   .control :focus-visible { outline: 2px solid #155987; outline-offset: 1px; }
-  output { display: block; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .engine { color: #45605e; font-size: 13px; }
+  .readout { display: flex; gap: 6%; align-items: center; margin: 0 6%; padding: 14px 0; border-top: 1px solid #bac8c2; }
+  .pixels { display: grid; grid-template-columns: repeat(3, 1fr); width: 31%; max-width: 120px; aspect-ratio: 3 / 2; }
+  .preview-label { font-size: 14px; color: #45605e; }
+  output { display: grid; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .engine { color: #45605e; font-size: 13px; padding: 0 6% 14px; }
+  .engine:empty { display: none; }
   figcaption { padding-top: 10px; }
 </style>
 <script type="module" is:inline>
@@ -36,6 +54,7 @@ const matrix = readFileSync('public/images/diagrams/gpu-matrix.svg', 'utf8');
   const figure = document.querySelector('[data-six-pixels]');
   const find = selector => figure.querySelector(selector);
   const slider = find('input');
+  const gain = Number(find('[data-gain]').dataset.gain);
   let render;
   try {
     render = makeRenderer(document.createElement('canvas'));
@@ -59,8 +78,11 @@ const matrix = readFileSync('public/images/diagrams/gpu-matrix.svg', 'utf8');
     find('[data-product]').textContent = 4*w;
     find('[data-total]').textContent = pixels[1];
     figure.querySelectorAll('[data-cell]').forEach((el, i) => el.textContent = pixels[i]);
-    find('output').textContent = 'Top [' + pixels.slice(0, 3).join(', ') + '] · Bottom [' + pixels.slice(3).join(', ') + ']';
-    find('desc').textContent = 'First weight ' + w + '. Top middle pixel equals ' + pixels[1] + '. ' + find('output').textContent;
+    figure.querySelectorAll('[data-red-pixel]').forEach((el, i) => el.style.backgroundColor = `rgb(${pixels[i] * gain}, 0, 0)`);
+    const [top, bottom] = figure.querySelectorAll('[data-row]');
+    top.textContent = 'Top [' + pixels.slice(0, 3).join(', ') + ']';
+    bottom.textContent = 'Bottom [' + pixels.slice(3).join(', ') + ']';
+    find('desc').textContent = 'First weight ' + w + '. Top middle pixel equals ' + pixels[1] + '. ' + top.textContent + '. ' + bottom.textContent;
   }
   slider.addEventListener('input', draw);
   find('button').addEventListener('click', () => { slider.value = '2'; draw(); });
