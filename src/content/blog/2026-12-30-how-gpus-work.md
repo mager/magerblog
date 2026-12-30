@@ -1,9 +1,9 @@
 ---
-title: "How GPUs went from drawing triangles to training language models"
-description: "What a GPU core does, how a graphics card ran a neural network in 2004, and a design I'd try for long conversations with an LLM."
+title: "How GPUs went from gaming to AI, and what might come next"
+description: "What a GPU core does, how graphics cards learned to train language models, and a thought experiment about putting eight billion weights on a piece of glass."
 pubDate: 2026-12-30
 category: tech
-tags: [gpu, computer-architecture, machine-learning, language-models, cuda]
+tags: [gpu, computer-architecture, machine-learning, language-models, cuda, photonics]
 draft: true
 ---
 
@@ -13,7 +13,7 @@ Then I came across a [four-page paper from 2004](https://gwern.net/doc/ai/scalin
 
 You might picture a box around a word. Their rectangle covered the *entire screen*. They were using it to multiply two matrices.
 
-I wanted to understand that trick well enough to come up with one of my own.
+I wanted to understand that trick well enough to come up with one of my own. I ended up sketching two machines. For the first one I gave myself permission to rearrange the parts of a GPU. For the second I got to invent a material.
 
 ## Why does my computer need two kinds of processors?
 
@@ -142,13 +142,13 @@ That's 16 MiB for one head in one layer, to help produce one token. Double the l
 
 For a short prompt, [reading the model weights can be the bigger expense](https://jax-ml.github.io/scaling-book/inference/). I'm going to focus on the long document.
 
-## The GPU I'd try to build
+## The first design puts processors in memory
 
 On a data center GPU, the big pool of memory can sit right next to the processor in stacks of chips called high-bandwidth memory (HBM). The keys and values have to travel from those stacks to the arithmetic units that use them.
 
 What if I could send the query in the other direction? It's only 128 numbers, or 256 bytes. I'd give each stack a small processor at its base and ask it to do the attention calculation on the keys and values it already holds.
 
-At this point in my attempt to invent a GPU, I discovered I'd stumbled into an active area of computer architecture research. [AttAcc](https://github.com/scale-snu/attacc_simulator) proposes doing attention in memory alongside a conventional processor. [TokenStack](https://arxiv.org/abs/2605.05639) explores which layers of a memory stack are worth equipping with that extra circuitry.
+I had some catching up to do. The researchers behind [AttAcc](https://github.com/scale-snu/attacc_simulator) have already built a simulator for a system that does attention in memory alongside a conventional processor. [TokenStack](https://arxiv.org/abs/2605.05639) explores which layers of a memory stack are worth equipping with that extra circuitry.
 
 Here's the variation I'd try. Divide the cache into pages of 256 tokens and deal them out to four stacks like playing cards. The GPU handles the page that's still growing. When a page fills up, mark it read-only and let its stack take over. That way the little processors never have to coordinate with a writer in the middle of a read. The GPU combines their answers with its own result for the unfinished page.
 
@@ -219,9 +219,76 @@ Across the 128 numbers in the answer, the largest absolute difference I saw was 
 
 That's a check on the math and the message format. The calculations themselves use Python's floating-point arithmetic. I haven't measured a speedup. The stacks still have to read all 16 MiB internally. If the little processors can't get at those bytes any faster than the GPU can, I might have just made a more expensive graphics card.
 
+## Could we do better than silicon?
+
+GPUs and CPUs both use silicon. It's a semiconductor, which means we can control how well it conducts electricity. In a [transistor](https://download.intel.com/newsroom/2024/tech101/transistor/manufacturing-101-the-transistor-explained.pdf), a voltage at a tiny gate controls whether current can flow through a channel. Wire enough of those switches together and you can build a circuit that adds two numbers.
+
+If I could invent a new element that made every switch twice as fast, the first design would still have 16 MiB to read. So what property would I ask for instead?
+
+One answer I didn't expect was *a lower manufacturing temperature*. In 2017, [a team at Stanford and MIT](https://news.mit.edu/2017/new-3-d-chip-combines-computing-and-data-storage-0705) built transistors out of tiny tubes of carbon. They could make the transistors and memory cells at temperatures below 200°C, cool enough to build them directly on top of finished circuitry without ruining it. They stacked sensors, memory, and logic on the same chip and used it to identify gases.
+
+What I like about that result is that changing the material changed where they could put a transistor. For my GPU, I'd love to put a little arithmetic circuit directly above the numbers it needs. I'd still have to figure out how to get the heat out once I turned it on.
+
+For the second design, I want to see if I can get rid of the trip between a stored weight and a multiplier altogether.
+
+## Can a piece of glass multiply two numbers?
+
+Go back to the pixel that came out to 13. Our inputs were 4, 2, and 1. Imagine three little lights set to those brightnesses. Put a different gray filter in front of each one.
+
+| Light in | Filter | Light out |
+| ---: | ---: | ---: |
+| 4 | ½ | 2 |
+| 2 | ¼ | 0.5 |
+| 1 | ¾ | 0.75 |
+
+Use a lens to collect all three spots on one detector. It measures 3.25 units of light. I divided the original weights of 2, 1, and 3 by four so the filters could do the job just by dimming the lights. Multiply the reading by four and there's our **13**.
+
+The tint of each filter stores a number. Passing light through it performs the multiplication. Collecting the light does the addition.
+
+Here's my favorite coincidence in this whole story. [Tianyu Wang and colleagues](https://arxiv.org/abs/2104.13467) did a version of this experiment with an OLED display, a device that controlled how much light got through at each pixel, and a lens. In 2004 we got a graphics card to multiply numbers by pretending to draw an image. In this experiment the researchers needed the actual light coming off the screen.
+
+## The second design puts a model on glass
+
+Imagine buying a little glass cartridge with a language model on it. Slide it into a slot on my laptop and I can start asking questions. I want to leave the weights in the cartridge the whole time, even while the model is running.
+
+Here's the material I'd invent. It's a film that can hold a different shade of gray at every point, indefinitely, without power. The unusual part is that **the pattern is visible at just one wavelength of light**. At every other wavelength the film might as well be an open window.
+
+Stack three sheets together. Shine green light through the stack and only the middle sheet does math. Change the light to red and the same input goes through a different set of weights. The color of the light is a memory address.
+
+<figure>
+  <img src="/images/diagrams/gpu-glass.svg" alt="Three green beams carry 4, 2 and 1 units of light. The blue and red sheets let green pass. The green sheet transmits half, a quarter and three quarters, leaving 2, 0.5 and 0.75 units." width="540" height="344" loading="lazy" />
+  <figcaption>One row of weights on the green sheet. In this idealized version the other two sheets have no effect on the beams.</figcaption>
+</figure>
+
+There's a real experiment surprisingly close to one part of this idea. [Ikuo Hoshi and colleagues](https://www.nature.com/articles/s44335-026-00096-y) used holographic optical elements to process red, green, and blue separately and reconstruct an image through a diffuser. I'm imagining a much denser stack with enough precision to hold a language model.
+
+I'd use the glass for the big matrices that stay put across conversations. The GPU would turn a token's numbers into a pattern of light, select a sheet, and read back a set of dot products. It would handle the steps between those multiplications and keep the changing KV cache in electronic memory. The two designs could work together.
+
+How big would the cartridge be? Give each weight a square one micrometer on a side. Eight billion weights would cover 8,000 square millimeters. Cut that area into equal squares and stack them. If each inactive sheet lets 99% of the light through, how much light survives the trip through all the inactive sheets?
+
+| Sheets | Width | Light left |
+| ---: | ---: | ---: |
+| 1 | 89 mm | 100% |
+| 10 | 28 mm | 91% |
+| 100 | 9 mm | 37% |
+
+On paper, I can fit the pattern under a fingernail if I give myself 100 wavelengths. I also lose almost two thirds of the light before I account for the sheet doing the work. That's `0.99` multiplied by itself 99 times. Get each sheet to pass 99.9% and suddenly 91% makes it through.
+
+That's just the area of the weights. I left out the light source, optics, detectors, and electronics. My example also cheats by using only positive numbers. One way to handle signed numbers is to measure the positive and negative contributions separately and subtract the readings. Now I have to distinguish two nearly equal amounts of light when the answer is close to zero.
+
+## Could you train the glass?
+
+For a first attempt I'd train the model on GPUs and print the finished weights. A new model means a new cartridge. But I'd be tempted to ask for one more property of that film.
+
+Earlier I mentioned that training does matrix multiplication on the way back. For our six-pixel example, the forward calculation reads the weights across each row. Sending the error back to the inputs uses the same weights down each column. That's called the *transpose*.
+
+Could we send light back through the same hardware? [Sunil Pai and colleagues](https://arxiv.org/abs/2205.08501) actually sent light in both directions through a programmable photonic chip to measure gradients while training small networks. And back in [1987, Kelvin Wagner and Demetri Psaltis](https://opg.optica.org/ao/abstract.cfm?uri=ao-26-23-5061) proposed a way to use interfering light beams to update a hologram inside a crystal.
+
+My three gray filters alone can't do that. I'd need a way to route the light back along the right paths and a material that changes when the signals meet. I'd also want a physical write switch. In training mode, a carefully timed pair of light pulses could nudge a weight up or down. Flip the switch and a billion more passes of light should leave the tint alone. My first test would be to program that row of three filters, read it all afternoon, then come back tomorrow and see if I still get 13.
+
 ## What could the hardware make safer?
 
-Sealing a page gives me a specific safety rule I'd want to enforce. Suppose my chat ends, another person's chat gets one of my old pages, and a delayed command from my chat finally arrives. It still has a perfectly valid page number.
+A locked cartridge might keep someone from changing my model's weights. I'd also want to protect the conversation itself. That's where the sealed pages from the first design come in. Suppose my chat ends, another person's chat gets one of my old pages, and a delayed command from my chat finally arrives. It still has a perfectly valid page number.
 
 I'd give each page an owner and a generation number that changes every time the page is reused. A trusted runtime would assign the chat identity. The memory processor would check both fields before reading, reject a stale command, and keep the page assigned until any work already in progress finishes. I'd clear the old contents before handing the page to someone else.
 
@@ -229,14 +296,14 @@ I'd give each page an owner and a generation number that changes every time the 
 
 That's a privacy property. It depends on the service assigning the right owner in the first place. For alignment I'd want to ask a different question. If the cookbook contains a stray instruction to ignore me and recommend a particular brand of flour, will the model follow it? Every memory access in that exchange could be perfectly legitimate.
 
-## How I'd decide whether to build it
+## Which one would I build first?
 
-Before drawing up a chip, I'd time a whole request on an existing GPU. Suppose it takes 100 milliseconds to generate a token and only 10 of those milliseconds go to reading and processing the old pages. Even if I could do that part instantly, I'd still be waiting 90 milliseconds.
+I'd start with the memory processors. I can test a lot of that idea with software. Suppose it takes 100 milliseconds to generate a token on an existing GPU and only 10 of those milliseconds go to reading and processing the old pages. Even if I could do that part instantly, I'd still be waiting 90 milliseconds.
 
 If the profile looks promising, I'd replay those requests in a hardware simulator. I'd vary the length of the prompt and the number of people generating text at once. I'd compare the attention results within a stated rounding tolerance, then measure energy per generated token and the 95th percentile of the time between tokens. I'd include the cost of filling pages, clearing them, and waiting for the busiest stack. The two designs would have to fit the same power budget. Extra logic under a stack of memory gives me more heat to get rid of.
 
 The result I'd most want to see is where the two designs cross over. For a short GitHub issue, I'd expect to leave the whole job on the GPU. For a cookbook, the extra processors might pay for themselves. If they only win on documents longer than anyone actually sends me, I'd keep the software version.
 
-There's one more decision I'd want to revisit before committing the design to silicon. Should those little processors know how to do attention, or should I be able to send them a small program that reads a page and returns a result?
+For the glass, my first prototype would fit on a desk. I'd put the six-pixel example on the green sheet and measure the energy it takes to get all six answers, including the electricity to run the display and read the detector.
 
-I was leaning toward hardwiring the math until I thought about what a reasonable graphics card designer might have left out in 2004. Who would ever need to draw a rectangle nobody was going to look at?
+Then I'd change every weight on the red sheet and run the green calculation again. If that 13 changes, I'd work on getting two sheets to ignore each other before I tried to stack another 98.

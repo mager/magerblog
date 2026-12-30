@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 344" role="img" aria-labelledby="title desc">
+  <title id="title">Selecting a set of weights with green light</title>
+  <desc id="desc">Light travels from left to right. Only the green sheet changes these three beams. Their powers go from 4, 2 and 1 to 2, 0.5 and 0.75. The sum is 3.25.</desc>
+  <defs>
+    <g id="sheet">
+      <rect x="-31" y="63" width="62" height="201" rx="5" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M-31 130h62M-31 197h62" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 3"/>
+    </g>
+  </defs>
+  <rect width="540" height="344" rx="6" fill="#f6f5ee"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-weight="bold">
+    <g fill="#172e39" font-size="19">
+      <text x="41" y="40">In</text>
+      <text x="144" y="40" fill="#155987">Blue</text>
+      <text x="260" y="40" fill="#126349">Green</text>
+      <text x="376" y="40" fill="#a33832">Red</text>
+      <text x="484" y="40">Out</text>
+    </g>
+    <use href="#sheet" x="144" color="#39779e"/>
+    <use href="#sheet" x="376" color="#b84b41"/>
+    <g fill="none" stroke="#188259">
+      <path d="M65 97H229" stroke-width="24"/>
+      <path d="M65 164H229M291 97H442" stroke-width="12"/>
+      <path d="M65 231H229" stroke-width="6"/>
+      <path d="M291 164H442" stroke-width="3"/>
+      <path d="M291 231H442" stroke-width="4.5"/>
+    </g>
+    <path d="M439 86l13 11-13 11zM439 157l11 7-11 7zM439 224l11 7-11 7z" fill="#188259"/>
+    <rect x="229" y="63" width="62" height="201" rx="5" fill="#216b54"/>
+    <path d="M229 130h62v67h-62z" fill="#104436"/>
+    <path d="M229 197h62v62q0 5-5 5h-52q-5 0-5-5z" fill="#a5d6bc"/>
+    <g font-size="25" fill="white">
+      <text x="260" y="105">½</text>
+      <text x="260" y="172">¼</text>
+      <text x="260" y="239" fill="#103e32">¾</text>
+    </g>
+    <g font-size="23" fill="#172e39">
+      <text x="41" y="105">4</text><text x="41" y="172">2</text><text x="41" y="239">1</text>
+      <text x="484" y="105">2</text><text x="484" y="172">0.5</text><text x="484" y="239">0.75</text>
+    </g>
+    <path d="M25 285h490" stroke="#bec9c2"/>
+    <text x="270" y="322" font-size="22" fill="#126349">2 + 0.5 + 0.75 = 3.25</text>
+  </g>
+</svg>
