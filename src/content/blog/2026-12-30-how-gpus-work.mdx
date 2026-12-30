@@ -13,19 +13,17 @@ import SixPixels from '../../components/gpu/SixPixels.astro';
 import PixelGrid from '../../components/gpu/PixelGrid.astro';
 import CodeTools from '../../components/CodeTools.astro';
 
-I wanted to design the next GPU on paper. Before I could change anything, I needed to understand what a graphics card does when there's nothing to draw.
+I wanted to design a better graphics processing unit (GPU). If you'd handed me a billion extra transistors, I couldn't have told you where to put them.
 
-In a racing game, I can picture the work. Look at the red glow behind the car's left taillight. The game has to decide how much red to put in each pixel of the road. A graphics processing unit (GPU) can work on thousands of those pixels at once.
+I could picture my graphics card drawing the glow of a taillight on wet asphalt in a racing game. Why was that same chip so good at training a language model to finish a sentence?
 
-What I couldn't picture was how that helped a computer learn to finish a sentence.
-
-So I built a tiny experiment you can run in your browser. We'll use the GPU to calculate six numbers, feed two of them into a neural network, and watch it learn from a mistake.
+To find out, I asked it to draw a picture three pixels wide and two pixels tall. You can run the experiment below. We'll follow one number through a neural network, then try to get the same answer with three lights and a lens.
 
 ## Six pixels you can do by hand
 
-In 2004, Kyoung-Su Oh and Keechul Jung [used a Radeon 9700 Pro to find text in photos](https://gwern.net/doc/ai/scaling/hardware/2004-oh.pdf). To search one image, they had the graphics card draw another. If you opened that second image hoping to see letters, you'd be disappointed. It held a table of numbers their text detector needed for its next calculation.
+In 2004, Kyoung-Su Oh and Keechul Jung [used a Radeon 9700 Pro to find text in photos](https://gwern.net/doc/ai/scaling/hardware/2004-oh.pdf). To search one image, they had the graphics card draw another. That second image held a table of numbers their text detector needed.
 
-I tried their trick with six numbers. Here's how I'd store the six results from the demo below in a JavaScript array with two rows and three columns.
+Here's my six-pixel version as a JavaScript array.
 
 <CodeTools />
 
@@ -38,18 +36,16 @@ const grid = [
 console.log(grid[0][1]); // 13
 ```
 
-JavaScript starts counting at zero, so `grid[0][1]` gives me the second number in the first row. Here's that same grid drawn as an image. I've enlarged it so you can see all six pixels.
+Here's the same array magnified, with each number stored in a pixel's red channel.
 
 <PixelGrid />
 
-Start with the **top middle pixel**. Its color is `rgb(13, 0, 0)`. That's 13 for red, zero for green and zero for blue. Turn off **Brighten 12×** and you'll see how close to black that really is.
-
-Try selecting the two 8s, one after the other. The address changes from `grid[0][2]` to `grid[1][1]`, but the color stays the same. If I read the red value at either address, I get an 8 back.
+The top middle pixel, `grid[0][1]`, is `rgb(13, 0, 0)`. That's 13 for red, zero for green and zero for blue. Turn off **Brighten 12×** to see how close to black it is. Try selecting the two 8s. Different addresses, identical colors.
 
 <details>
 <summary>Read a pixel yourself in the browser console</summary>
 
-The rectangle above is an HTML canvas. Open the developer console on this page and try this.
+Open the developer console on this page and try this with **Brighten 12×** on and off.
 
 ```javascript
 const image = document.querySelector('#pixel-grid canvas');
@@ -58,60 +54,46 @@ const pixel = ctx.getImageData(1, 0, 1, 1);
 console.log([...pixel.data]); // [13, 0, 0, 255]
 ```
 
-The array takes the row first. The canvas takes the column first, so `grid[0][1]` is at `x = 1`, `y = 0`. The last two arguments ask for an area one pixel wide and one pixel tall. The fourth number in the result is opacity. A value of 255 means fully opaque.
-
-Try it with **Brighten 12×** on and off. You'll read back 13 both times.
+The array takes the row first. The canvas takes the column first, so `grid[0][1]` is at `x = 1`, `y = 0`. We read one pixel. The last number is opacity. The first is 13 either way.
 
 </details>
 
-So far I've supplied all six numbers. What made the 2004 trick useful was that the graphics card could **calculate** those numbers as it drew the rectangle. It could work on all six at once.
-
-Look at the six red squares below the slider. Which ones get brighter when you move it one step to the right?
+I supplied those six numbers. Now let's have the GPU **calculate them as it draws the rectangle**. Move the slider one step to the right. Which pixels get brighter?
 
 <SixPixels />
 
-The whole top row gets brighter. The bottom row stays exactly the same. To see why, hit Reset and look at the **13** in the middle of the top row.
+The entire top row changes. Hit Reset and let's work out where the **13** came from.
 
-Each column of inputs holds three brightness readings from a little patch of a photo. Each row on the left gives us a different way to combine those readings. The numbers in that row are called *weights*. To get the 13, take the blue row and the orange column, multiply the matching numbers and add them up.
+Each column of inputs holds three brightness readings from a patch of a photo. Each row of *weights* tells us how much of each reading to use. Take the blue row and the orange column, multiply the matching numbers and add them up.
 
 <div role="math" aria-label="Two times four, plus one times two, plus three times one, equals thirteen.">(<b>2</b> × <i>4</i>) + (<b>1</b> × <i>2</i>) + (<b>3</b> × <i>1</i>) = <strong>13</strong></div>
 
-That's a **dot product**. Now we know why the top middle pixel holds `rgb(13, 0, 0)`. The 13 is one intermediate result. Later we'll use it and the 8 just below it to predict whether a patch of the photo contains text.
+That's a **dot product**. Moving the first weight from 2 to 3 adds one more copy of the 4, so 13 becomes 17. All three pixels in the top row use that weight. The bottom row has its own weights.
 
-Remember the taillight? I could fake that reflection by mixing 80% of the road color with 20% of the light from the car. Let's work in shades of red and give the road a value of 5 and the reflected light a value of 45. The blend is another dot product, `0.8 × 5 + 0.2 × 45 = 13`. I picked those numbers so we'd get the exact same pixel. Even if you saw it on the screen, you couldn't tell which calculation put it there.
+A grid of numbers is a *matrix*. Take the dot product of every row of weights with every column of inputs and you've done **matrix multiplication**. Two rows, three columns, six independent calculations.
 
-In the demo, when you move the first weight from 2 to 3, you get one extra copy of the 4. That's why 13 becomes 17. The same weight appears in all three calculations across the top row. The bottom row uses a different set of weights.
-
-A grid of numbers is a *matrix*. Take the dot product of every row of weights with every column of inputs and you've just done **matrix multiplication**. Two rows of weights times three patches give us six results. None of the six depends on any of the others, so the GPU can calculate them in parallel.
-
-Now imagine wiring that slider into a function called `containsText`. You show it a picture of a railing and it thinks it sees a row of lowercase Ls. Which way should you move the slider?
-
-A **neural network** is a function built out of layers of calculations like the one we just did. As a programmer, I write the code for those layers. **Training** uses examples with known answers to adjust the numbers in them. We'll work through the railing mistake in Python in a minute.
+I could blend 80% road with 20% taillight in the racing game. Give them red values of 5 and 45 and the dot product is `0.8 × 5 + 0.2 × 45 = 13`. Looking at that pixel, you couldn't tell which calculation put it there.
 
 <details>
 <summary>How the slider runs the calculation in your browser</summary>
 
-[The demo](/examples/six-pixels.js) asks WebGL 2 to draw two triangles that form a rectangle. It reads the six answers from the pixels' red channels and checks them against a JavaScript loop. If WebGL is unavailable, the loop supplies the numbers. A browser can also run WebGL in software, so this won't tell you how fast your graphics card is.
+[The demo](/examples/six-pixels.js) uses WebGL 2 to draw two triangles forming a rectangle. A JavaScript loop checks the six results and supplies them if WebGL is unavailable. WebGL can also run in software.
 
 </details>
 
-For six pixels, I'd expect my CPU to finish the math in less time than it takes to ask the graphics card to draw anything. How much work would it take to make the GPU worthwhile?
-
 ## Why does my computer have a CPU and a GPU?
 
-Go back to the car. Say I hit a patch of ice on that bend. How much grip the tires have affects where the car ends up, which affects what the camera can see. There's an order to those calculations.
+For six pixels, my CPU could probably finish the math before I got the GPU started. Let's crash the car.
 
-Now say the screen fades to black after I hit the guardrail. Halfway through the fade, I can halve the red, green, and blue values of every pixel. I can start anywhere. At 1920 × 1080, that's just over two million independent jobs.
+I hit ice. The tires lose grip, which changes where the car ends up, which changes what the camera sees. A **central processing unit** (CPU) is good at getting through that sequence quickly. It even guesses which way an `if` statement will go to get a head start.
 
-A **central processing unit** (CPU) devotes a lot of circuitry to finishing a sequence of instructions quickly. It keeps frequently used data nearby and even guesses which way an `if` statement will go so it can get started on the next few instructions.
+I hit the guardrail and the screen fades to black. Halfway through, I can halve every pixel's red, green and blue values in any order. At 1920 × 1080 that's over two million independent jobs.
 
-A **graphics processing unit** (GPU) devotes more of its circuitry to doing arithmetic on lots of data in parallel. Give it enough independent work and it can keep doing useful calculations while some of the data is still on its way from memory.
-
-Both chips can do the fade and both can do physics. The distinction is between **latency**, how long I wait for one result, and **throughput**, how many results I get per second. [The GPU favors throughput](https://developer.nvidia.com/blog/cuda-refresher-reviewing-the-origins-of-gpu-computing). At 60 frames per second, I'd happily wait a little longer for the first pixel if I get all two million within 16.7 milliseconds.
+Both chips can do both jobs. The CPU favors low **latency**, how soon I get a result. The GPU devotes more circuitry to parallel arithmetic, favoring [**throughput**](https://developer.nvidia.com/blog/cuda-refresher-reviewing-the-origins-of-gpu-computing), how many results I get per second. At 60 frames per second, I'll wait longer for the first pixel if I get all two million within 16.7 milliseconds.
 
 ### What counts as a GPU core?
 
-Here's the fade for the red channel of our six pixels.
+Here's the fade for our six red values.
 
 ```python
 pixels = [5, 13, 8, 4, 8, 1]
@@ -121,34 +103,28 @@ for i in range(len(pixels)):
 print(output)  # [2.5, 6.5, 4.0, 2.0, 4.0, 0.5]
 ```
 
-On a GPU, I can write the body of that loop as a function called a **kernel**. I ask the GPU to run many instances of it, called **threads**. Each thread works out its own `i`.
+On a GPU I can write the loop body as a function called a **kernel**. Thousands of **threads** can run it, each with its own `i`.
 
-On an NVIDIA GPU, [32 threads form a *warp*](https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-programming-guide/index.html#simt-architecture). One instruction can tell the whole group to multiply by 0.5, with each thread supplying a different number. If the group is waiting for its pixels to arrive, the hardware can issue an instruction from another ready group.
+On NVIDIA hardware, [32 threads form a *warp*](https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-programming-guide/index.html#simt-architecture). One instruction can tell all 32 to multiply their numbers by 0.5. While one warp waits for data, another can run.
 
-Sharing instructions has a cost. Suppose half the threads need to draw reflections on the ice and the other half need to shade asphalt. The group may have to run both branches in turn.
+The catch comes when half a warp needs to draw reflections on ice and the other half needs to shade asphalt. The warp may have to run both branches in turn.
 
 <figure>
   <img src="/images/diagrams/gpu-warp.svg" alt="All 32 threads participate in the fade. For a branch that splits the warp in half, 16 threads work on ice while 16 wait, then the other 16 work on asphalt." width="540" height="310" loading="lazy" />
-  <figcaption>Each square is a thread in the same warp. Empty squares sit out that instruction. The rows show participation. Each branch could take many instructions.</figcaption>
+  <figcaption>Each square is a thread. Empty squares sit out that instruction.</figcaption>
 </figure>
 
-A CPU core can fetch and run its own stream of instructions. What NVIDIA calls a CUDA core is an arithmetic unit inside a larger processor called a *streaming multiprocessor*. That larger processor schedules the warps. Dividing one chip's core count by the other's won't tell me how much faster the fade will run.
+A CPU core can run its own stream of instructions. An NVIDIA CUDA core is an arithmetic unit inside a larger processor that schedules whole warps. Comparing core counts won't tell me how fast the fade runs.
 
 ## How a rectangle became a loop
 
-I assumed the GPU started as a CPU that someone modified for games. The history makes more sense if I follow the work people kept finding ways to take *off* the CPU.
+I assumed the GPU started as a modified CPU. It makes more sense to follow the work people kept taking *off* the CPU.
 
-In a 3D game, the guardrail can be made out of triangles. As the camera moves, I need to work out where their corners land on the screen. A big part of that job is multiplying each point's coordinates by the same matrix.
+To draw a guardrail made of triangles, a game has to work out where each corner lands on screen. In 1982, Jim Clark's [Geometry Engine](https://graphics.stanford.edu/courses/cs148-10-summer/docs/1982--clark--geometry_engine.pdf) let a group of chips apply the same four-by-four matrix to point after point. By 1999, [PC graphics cards](https://download.nvidia.com/developer/cg/Cg_Tutorial/Chapter_1.pdf#page=11) handled transformations and lighting in hardware.
 
-In 1982, Jim Clark described a chip called the [Geometry Engine](https://graphics.stanford.edu/courses/cs148-10-summer/docs/1982--clark--geometry_engine.pdf). A group of these chips could hold a four-by-four matrix and apply it to every point that came through. By 1999, [PC graphics cards like the GeForce 256](https://download.nvidia.com/developer/cg/Cg_Tutorial/Chapter_1.pdf#page=11) could handle transformations and lighting in hardware.
+Then programmers got to [supply their own instructions](https://research.nvidia.com/publication/2001-08_user-programmable-vertex-engine) in little programs called **shaders**. A pixel shader might read a color from a *texture*, say a photo of asphalt, and adjust it for the lighting.
 
-Then programmers got to [supply their own instructions](https://research.nvidia.com/publication/2001-08_user-programmable-vertex-engine) for stages of that process. These little programs are called **shaders**.
-
-Once the GPU knows where a triangle is, a piece of hardware called the *rasterizer* figures out which parts of the screen it covers. A pixel shader can look up a color in an image called a *texture*, do some math on it, and write out a color. A texture might be a picture of asphalt, repeated down the length of the track.
-
-As far as the shader is concerned, a texture is just a grid of numbers. Oh and Jung put the numbers their network had learned, its **weights**, in one texture. They used another for data from little patches of the image they were searching.
-
-Here's the interesting part of my shader. Each row of weights and each column of inputs fits into the red, green, and blue channels of a single texture entry.
+A texture is a grid of numbers. Oh and Jung put weights in one texture and inputs in another. In my shader, each row of three weights fits in the red, green and blue channels of one entry. So does each column of inputs.
 
 ```glsl
 uvec3 a = texelFetch(weights, ivec2(0, row), 0).rgb;
@@ -157,15 +133,15 @@ uvec3 products = a * b;
 uint sum = products.r + products.g + products.b;
 ```
 
-Where's the `for` loop? [Drawing the rectangle supplies the loop bounds](https://developer.nvidia.com/gpugems/gpugems2/part-iv-general-purpose-computation-gpus-primer/chapter-31-mapping-computational). A pixel's coordinates supply `row` and `col`. Oh and Jung could leave the answer on the card as another texture and draw a second rectangle to keep going.
+Where's the `for` loop? [Drawing the rectangle supplies the loop bounds](https://developer.nvidia.com/gpugems/gpugems2/part-iv-general-purpose-computation-gpus-primer/chapter-31-mapping-computational). Each pixel's coordinates supply `row` and `col`. To use the result in another calculation, Oh and Jung could leave it on the card and draw another rectangle.
 
 ## A neural network you can step through
 
-How do I get from 13 to “there's text in this photo”?
+Suppose my text detector mistakes a railing for a row of lowercase Ls. Which way should I move that slider?
 
-Here's a network small enough to step through in a debugger. I'll give it the middle patch of the image, `[4, 2, 1]`. I want it to return a number between zero and one. Anything over 0.5 and I'll flag the patch for a closer look.
+A **neural network** is a function built in layers. I write the code that connects them. **Training** uses examples with known answers to adjust the numbers inside them.
 
-I picked the starting weights by hand so we can follow the arithmetic. The `w` argument is the slider from the demo.
+Here's a network small enough to step through in a debugger. I picked the weights by hand. I'll feed it the middle patch, `[4, 2, 1]`, and flag anything above 0.5. The argument `w` is our slider.
 
 ```python
 from math import exp
@@ -179,45 +155,37 @@ def predict(x, y, z, w=2):
 print(round(predict(4, 2, 1), 3))  # 0.731
 ```
 
-Put a breakpoint on `score`. What do you expect to find in `a` and `b`?
-
-The first line gets our 13, subtracts 10 and keeps the 3. The second gets the 8 just below it, subtracts 7 and keeps the 1. So `score` is `3 - 1 - 1`, or 1.
+Put a breakpoint on `score`. The first line takes our 13 and subtracts 10. The second takes the 8 below it and subtracts 7. You should see `a = 3` and `b = 1`.
 
 <figure>
   <img src="/images/diagrams/gpu-neurons.svg" alt="The middle input patch, 4, 2, 1, produces 13 and 8. Subtracting 10 and 7 and clipping below zero gives 3 and 1. The output neuron computes 3 minus 1 minus 1. Its score of 1 becomes 0.731." width="540" height="470" loading="lazy" />
-  <figcaption>The 13 and 8 come straight from the middle column of the rectangle. The output neuron combines the two hidden neurons’ results into one prediction.</figcaption>
+  <figcaption>The middle column of our rectangle supplies the two dot products. The output neuron combines the results into one prediction.</figcaption>
 </figure>
 
-The lines that compute `a` and `b` each implement one **neuron**. Together they form a **hidden layer**. “Hidden” just means those results are internal to the function, like local variables. The next layer uses them as inputs.
+Each line computing `a` or `b` implements a **neuron**. Together they form a **hidden layer**. Think of its outputs as local variables the next layer gets to use.
 
-The −10 and −7 are called *biases*. They set how high each dot product has to get before the neuron produces a positive number. The weights and biases are the numbers training can change. You'll see them called **parameters**.
+The −10 and −7 are *biases*. Here they set the threshold each dot product has to clear. Weights and biases are the network's adjustable **parameters**.
 
-The `max(0, ...)` is an *activation function* called [ReLU](https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html#nn-relu). It clips negative numbers to zero. Why bother? Without it, I could substitute the definitions of `a` and `b` into `score` and simplify the whole thing to `x - y + 3*z - 4` when `w` is 2. I'd have gone to the trouble of adding a layer and ended up with a single weighted sum plus a bias.
+Why the `max(0, ...)`? Without it I could substitute `a` and `b` into `score` and simplify the whole thing to `x - y + 3*z - 4` when `w` is 2. I'd have added a layer and ended up with a single weighted sum plus a bias.
 
-Try `[0, 0, 0]`. The simplified formula gives a score of −4. With ReLU, both hidden neurons turn off and the score is −1. That bend in the function lets the network respond differently in different parts of its input range.
+Clipping negative numbers to zero breaks that shortcut. Try `[0, 0, 0]`. The simplified formula gives −4. With the clipping, both neurons switch off and the score is −1. That little bend in the function is an *activation* called [ReLU](https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html#nn-relu).
 
-The last line uses a different activation, a *sigmoid*. It turns a score of zero into 0.5. Positive scores push the result toward one and negative scores push it toward zero. That's the activation Oh and Jung used in their second pass.
-
-Our score of 1 becomes 0.731, so the patch gets flagged. I have no evidence that 73% of patches like this one contain text. After all, I made up the weights.
+The final line uses a *sigmoid* to squeeze the score between zero and one. Zero maps to 0.5. Our score of 1 maps to 0.731, so the railing gets flagged. I wouldn't bet on that 73%. I made up the weights.
 
 ### How one mistake changes a weight
 
-I check the photo. It's the railing. The correct answer, or *label*, is zero.
+The correct answer for the railing, its *label*, is zero.
 
-The slider in the browser moves in whole steps. In Python I can nudge `w` from 2 to 2.01. The first input is 4, so `a` goes up by `4 × 0.01 = 0.04`. Nothing happens to `b`. The score goes up by 0.04 and the network gets even more confident there's text in the photo. We're going the wrong way.
+The slider in the browser moves in whole steps. In Python I can nudge `w` from 2 to 2.01. Since the first input is 4, `a` goes up by `4 × 0.01 = 0.04`. With `b` unchanged, the score rises by 0.04 too. We've made the network more confident in the wrong answer.
 
-I could try nudging every weight like this and running `predict` again each time. With a billion weights, that's a billion extra calls. Here's how training gets around that.
+I could test every weight that way. With a billion weights, that's a billion extra calls to `predict`.
 
-First I need a number to minimize. The **loss** is a penalty for a bad prediction. I'll use [binary cross-entropy](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html), which penalizes confident mistakes especially heavily. When the label is zero, the penalty is `-log(1 - prediction)`. Predict zero and I pay nothing. Predict 0.731 and I pay 1.313.
+Instead I'll work backward from the **loss**, a penalty for a bad prediction. I'm using [binary cross-entropy](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html). When the label is zero, the penalty is `-log(1 - prediction)`. Predict zero and I pay nothing. Predict 0.731 and I pay 1.313.
 
-Now I can work backward from that penalty in two steps.
+1. How sensitive is the loss to `score`? For this sigmoid and loss, the slope is the prediction minus the label, or `0.731 - 0`. Raising the score by 0.01 adds about 0.0073 to the loss.
+2. How sensitive is `score` to `w`? We just measured it. While `a` is positive, a small change in `w` moves the score four times as much.
 
-1. How sensitive is the loss to `score`? For this combination of sigmoid and loss, the slope works out to the prediction minus the label, or `0.731 - 0`. A small increase of 0.01 in the score would add about 0.0073 to the loss.
-2. How sensitive is `score` to `w`? We just worked that one out. While `a` is above zero, a small change in `w` moves the score four times as much.
-
-Multiply the two slopes and I get the **gradient** for this weight, about `0.731 × 4 = 2.924`. It's positive, so turning the slider up increases the loss, just as we found by hand.
-
-Here's one training step. Run it right after the definition of `predict`.
+Multiply the slopes and I get the **gradient** for this weight, about `0.731 × 4 = 2.924`. It's positive, so I want to turn the slider down. Run this after `predict`.
 
 ```python
 from math import log
@@ -235,125 +203,111 @@ for prediction in (p, q):
     print(round(-log(1 - prediction), 3))  # 1.313, then 0.612
 ```
 
-Working backward to find those slopes is **backpropagation**. I did it for one weight. A machine learning library can reuse the intermediate results from running `predict` to find the gradients for **all** the weights and biases in one backward pass.
+Working backward to find those slopes is **backpropagation**. A machine learning library can reuse the intermediate results to calculate gradients for all the parameters in one backward pass.
 
-Actually moving the slider is the [optimizer's job](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html). The line `w -= 0.1 * gradient` turns it down from 2 to 1.708. The `0.1` is the *learning rate*. It controls how big a step to take.
+The [optimizer](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html) actually moves the slider. The `0.1` in `w -= 0.1 * gradient` is the *learning rate*. It controls the step size.
 
-There's a hardware problem hiding in that `1.708`. I used whole numbers in the textures for my browser demo. If I round the new weight to the nearest number that texture can store, I'm back at 2. The entire training step disappears.
+Our railing now scores 0.458, below the cutoff. We'd need to check other photos to see if we improved the detector.
 
-Keeping the fractional part brought the prediction below 0.5. We fixed one example. Remember how changing one weight moved three pixels? I'd want to know what happened to all the other examples, especially ones I held out of training.
-
-Our three patches are an example of a *batch*, a group of inputs we process together. For a layer like ours, the GPU [does matrix multiplication on the way back, too](https://developer.nvidia.com/blog/optimizing-gpu-performance-tensor-cores/). One multiplication combines the contributions of the whole batch to each weight's gradient. Another passes gradients to the previous layer.
+Now try storing the new weight in my browser demo. It only holds whole numbers. Round 1.708 to the nearest integer and I'm back at 2. **The entire training step disappears.**
 
 ## How two gaming GPUs shaped AlexNet
 
-In 2006, two years after the Radeon paper, NVIDIA [introduced CUDA](https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-programming-guide/index.html#cuda-a-general-purpose-parallel-computing-platform-and-programming-model), a way to launch kernels from languages like C. You could operate on an array without finding something to draw. By 2009, [researchers at Stanford](https://ai.stanford.edu/~rajatr/papers/icml09_gpu.pdf) were using CUDA to train deep networks on a GeForce GTX 280.
+A group of examples processed together, like our three patches, is a *batch*. For a layer like ours, [matrix multiplication also does the work on the way back](https://developer.nvidia.com/blog/optimizing-gpu-performance-tensor-cores/), combining each example's contribution to the gradients. That's why the graphics card is useful for training, too.
 
-You can see the graphics cards in the wiring diagram of [AlexNet](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=3). The team that won the 2012 ImageNet image classification competition couldn't fit their network on one 3 GB GTX 580. They split it across two cards. To limit communication, the third layer could read from both cards but the fourth could only read from its own.
+In 2006 NVIDIA [introduced CUDA](https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-programming-guide/index.html#cuda-a-general-purpose-parallel-computing-platform-and-programming-model). Now programmers could launch kernels from C and work directly on arrays. [By 2009](https://ai.stanford.edu/~rajatr/papers/icml09_gpu.pdf), researchers were training deep networks on a GeForce GTX 280.
 
-The first layer applied the same little grids of weights, called *filters*, to patches all over each image. You can see the filters it learned in [Figure 3](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=6). On one card, many picked up edges regardless of color. The filters on the other specialized in color. The authors saw this split repeatedly, even when they started with different random weights.
+You can see the hardware in [AlexNet's wiring diagram](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=3). The team that won the 2012 ImageNet competition couldn't fit the network on one 3 GB GTX 580. They split it across two cards and limited which layers could talk across the gap.
 
-That's the part of neural networks I find most interesting as a programmer. I picked the weights for `a` and `b` by hand. The people training AlexNet gave it images with labels like “leopard.” Nobody had to tell the first layer which edges would be useful for spotting one.
+[Look at what the first layer learned](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=6). On one card, many of its little grids of weights, called *filters*, picked up edges regardless of color. The other card specialized in color. The split kept happening even with different random starting weights.
+
+The researchers gave the network labels like “leopard.” Nobody had to tell the first layer which edges would help it spot one.
 
 ## Training on a whole sentence at once
 
-I could see how to turn a photo into a grid of numbers. How do you do that with a sentence?
+How do I turn “Preheat the oven to 350” into a matrix? I start with *tokens*. A token can be a word, part of a word or a punctuation mark. Let's count each word or number here as one token.
 
-When I trained a language model to sort GitHub issues, one of my examples was “Saving my profile returns a 500 error.” I wanted the model to reply `{"label":"bug"}`.
+Each token has an integer ID. An array lookup, `embeddings[tokenId]`, gives me the list of numbers the model learned for that token. Line up those lists as columns and there's our matrix.
 
-First I break the text into *tokens*. A token can be a word, part of a word, or a punctuation mark. Each token has an integer ID. The first step inside the model is an array lookup, `embeddings[tokenId]`. That gives me the token's *embedding*, a list of numbers the model learned for that token. Put those lists side by side and there's our input matrix. Each column now represents a piece of the bug report.
+Our text detector produced one score for a yes-or-no question. A language model produces **one score per token in its vocabulary** for “What comes next?” A function called *softmax* turns those scores into probabilities that add up to one.
 
-Our text detector produced one score to answer a yes-or-no question. A language model produces **one score for every token in its vocabulary** to answer “What comes next?” A function called *softmax* converts those scores into probabilities that add up to one. The higher a token's score relative to the others, the more likely the model is to pick it.
-
-When I tested the model, it generated the JSON answer one token at a time. How can the GPU work on the second token if the model hasn't picked the first one yet?
-
-When it's writing the reply, it usually has to wait. During training I already have the answer.
-
-Say I'm training on the sentence “Preheat the oven to 350” and each word or number is one token. I can turn those five tokens into four prediction problems by shifting the answers over one place.
+During training I already know the whole sentence. That gives me four predictions I can grade at once.
 
 <figure>
   <img src="/images/diagrams/gpu-causal.svg" alt="Preheat predicts the. Preheat the predicts oven. Preheat the oven predicts to. Preheat the oven to predicts 350. Later words are masked out of each prediction." width="540" height="334" loading="lazy" />
-  <figcaption>All four predictions can be scored in one pass. The green column supplies the answers for grading.</figcaption>
+  <figcaption>The green column holds the answers. The model gets a bigger penalty for giving “oven” a 1% chance than a 90% chance.</figcaption>
 </figure>
 
-I feed in the sequence once. A **causal mask** blocks each position from looking ahead. The position containing “the” has to predict “oven” without seeing it, even as the GPU works on the prediction after “oven” in the same layer.
+A **causal mask** blocks each position from looking ahead. “The” has to predict “oven” without seeing it, even while the GPU works on the prediction after “oven” in the same layer. Like our three photo patches, all the token columns can go through one matrix multiplication together.
 
-Now picture the six-pixel diagram again. A layer can multiply all the token columns by the same learned weights in one go. I can grade all four predictions together, too. On the second row, a 1% probability for “oven” earns a much bigger penalty than a 90% probability.
+The **Transformer** is the neural network design behind many language models. In 2017 the [original authors](https://arxiv.org/pdf/1706.03762#page=4) used this trick to train a translation model on eight NVIDIA P100s. That year NVIDIA introduced [Tensor Cores](https://developer.nvidia.com/blog/programming-tensor-cores-cuda-9/) that could multiply four-by-four matrices and add the result to another matrix. Thirty-five years after the Geometry Engine, there's that four-by-four grid again.
 
-In my [fine-tuning experiment](/blog/2026-10-10-fine-tuning-with-trl/), I supplied the bug report and the correct JSON together. I only graded the model on the answer. By the time it had to predict the label, it could use the whole bug report and the opening of the JSON. It couldn't peek at `bug`.
-
-The **Transformer** is the neural network design behind many of today's language models. The authors of the [original paper](https://arxiv.org/pdf/1706.03762#page=4) used this trick to train a translation model on eight NVIDIA P100s. In 2017, the same year the paper came out, NVIDIA introduced [Tensor Cores in the V100](https://developer.nvidia.com/blog/programming-tensor-cores-cuda-9/). Those circuits could multiply small four-by-four matrices and add the result to another matrix. A GPU can break a big multiplication into little tiles that fit those circuits. Thirty-five years after the Geometry Engine, there's that four-by-four grid again.
-
-Large language models (LLMs) spread the work out further. [Meta used up to 16,000 H100 GPUs](https://arxiv.org/pdf/2407.21783#page=9) to train Llama 3 405B. Some worked on different examples, some on different layers, and some split up a single large matrix multiplication. Now the time it takes the chips to exchange their results is part of the cost of training.
+To train its large language model Llama 3 405B, [Meta used up to 16,000 H100 GPUs](https://arxiv.org/pdf/2407.21783#page=9). Even a single matrix multiplication could span multiple chips. Now the time they spend exchanging results matters too.
 
 ## How much data moves for one token?
 
-Now imagine I paste a cookbook into a chat and ask how hot the oven should be for a particular loaf of bread. Running the trained model to get an answer is called **inference**. The weights stay fixed.
+For my chip I'd focus on **inference**, running the trained model with its weights fixed. Can I make the next token cheaper to generate in a long conversation?
 
-The model can process the cookbook in parallel, layer by layer. Once it picks the first token of its reply, that token becomes input for the next prediction. During ordinary generation I have to wait for that choice.
+Say I paste a cookbook into a chat and ask how hot the oven should be for a particular loaf of bread. The model can process the cookbook in parallel, but each token it generates becomes input for the next one.
 
-How does the model get the temperature from a recipe 200 pages back into the next word of its reply? A part of the Transformer called **attention** lets the current position pull information from earlier positions.
+How does the temperature from 200 pages back make it into the reply? A part of the Transformer called **attention** works like a lookup where every entry gets a vote.
 
-I think of it as a lookup where every entry gets a vote. Inside an attention *head*, three sets of weights turn the numbers at each position into three new arrays. We already know how to do that with matrix multiplication.
+An attention *head* uses learned weights to turn each position's numbers into three arrays.
 
-- The **query** is a list of numbers representing what the current position is looking for.
-- Each position has a **key**. Taking the dot product of the query and a key gives us a match score. We divide it by the square root of the number of entries in the key to keep the scores from growing too large.
-- Each position also has a **value**, the information it can contribute. We use *softmax* again. This time it divides up the vote among positions in the text. The head uses those shares to blend the values together.
+- The **query** represents what the current position is looking for.
+- Each position has a **key**. Its dot product with the query gives a match score, scaled down by the square root of the number of entries in the key.
+- Each position also has a **value**, the information it can contribute. Softmax turns the match scores into shares. The head blends the values in those proportions.
 
-In the cookbook, a position near “450°F” might get a bigger share than one near “two teaspoons.” The result is another list of numbers. A layer runs several heads in parallel, each with its own learned weights for forming a query. The rest of the network uses their results to predict the next token.
+A position near “450°F” might get a bigger share than one near “two teaspoons.” Several heads do this in parallel, each forming its own query.
 
-The keys and values for the cookbook stay the same as the answer grows. We save them in a [key-value cache, or KV cache](https://huggingface.co/docs/transformers/en/cache_explanation). Caching saves us the work of calculating those numbers again. With full attention we still have to **read them again for every new token**.
+The cookbook's keys and values stay the same as the answer grows. A [key-value (KV) cache](https://huggingface.co/docs/transformers/en/cache_explanation) lets us compute them once. With full attention we still have to **read them for every new token**.
 
-Suppose one head has 32,768 earlier tokens to consider. Give each token a key with 128 numbers and a value with another 128. Store each number in two bytes.
+For one head, take 32,768 earlier tokens, 128 numbers per key, another 128 per value and two bytes per number.
 
 <div role="math" aria-label="32,768 tokens times 256 numbers per token times two bytes per number equals 16,777,216 bytes."><span>32,768 × (128 + 128) × 2</span> <span>= <strong>16,777,216 bytes</strong></span></div>
 
-That's **16 MiB of stored keys and values**. If I'm already moving as many bytes per second as the hardware allows, adding arithmetic units won't help. I've run out of *memory bandwidth*.
+That's **16 MiB**. In [Llama 3 8B](https://arxiv.org/pdf/2407.21783#page=7), four query heads share each set of keys and values. Its 32 heads need eight sets per layer. At this length and precision that's `16 MiB × 8 × 32 layers = 4 GiB` of cache for one conversation.
 
-I almost multiplied that number by the wrong number of heads. In [Meta's Llama 3 8B architecture](https://arxiv.org/pdf/2407.21783#page=7), four query heads share one set of keys and values. There are 32 query heads but only eight sets of keys and values per layer. At our example length and precision, that's `16 MiB × 8 × 32 layers = 4 GiB` of cache for one conversation.
-
-How many bytes actually move depends on how well the GPU reuses those reads. And there are still [model weights to read](https://jax-ml.github.io/scaling-book/inference/), about 15 GiB for eight billion numbers at two bytes each. I'll focus on the part that grows with the conversation.
+How many bytes actually move depends on how well the GPU reuses each read. There are also [about 15 GiB of model weights](https://jax-ml.github.io/scaling-book/inference/) at two bytes each. I'll start with the part that grows as we talk.
 
 ## My first design moves the math closer to memory
 
-On a data center GPU, the big pool of memory can sit right next to the processor in stacks of chips called high-bandwidth memory (HBM). The keys and values have to travel from those stacks to the arithmetic units that use them.
+On a data center GPU, stacks of high-bandwidth memory (HBM) sit beside the processor. Once I'm moving as many bytes per second as the link allows, more arithmetic units won't help.
 
-What if I could send the query in the other direction? It's only 128 numbers, or 256 bytes. I'd give each stack a small processor at its base and ask it to do the attention calculation on the keys and values it already holds.
+One query is just 128 numbers, or 256 bytes. Why ship 16 MiB to the GPU when I could send 256 bytes the other way?
 
-There's a name for this idea, *processing near memory*. [AttAcc](https://github.com/scale-snu/attacc_simulator) simulates a system that combines a conventional processor with attention hardware in memory. [Kim and colleagues](https://arxiv.org/pdf/2511.00321#page=7) have already proposed splitting attention between a GPU and processors next to additional memory.
+Others have explored [processing near memory](https://github.com/scale-snu/attacc_simulator) and [splitting attention between processors](https://arxiv.org/pdf/2511.00321#page=7). Here's the version I'd try.
 
-Here's the variation I'd try. Divide the cache into pages of 256 tokens and deal them out to four stacks like playing cards. The GPU handles the page that's still growing. When a page fills up, mark it read-only and let its stack take over. That way the little processors never have to coordinate with a writer in the middle of a read. The GPU combines their answers with its own result for the unfinished page.
+Give each stack a small processor at its base. Divide the cache into [pages](https://arxiv.org/abs/2309.06180) of 256 tokens and deal them out to four stacks like playing cards. The GPU handles the page that's still growing. When it fills up, mark it read-only and let its stack take over.
 
 <figure>
   <img src="/images/diagrams/gpu-attention.svg" alt="In the baseline, four memory stacks send 16 MiB of keys and values to the GPU. In the proposed design the GPU sends four copies of a 256-byte query and gets four 516-byte replies. The stacks still read all 16 MiB locally." width="540" height="464" loading="lazy" />
-  <figcaption>One query, one layer, 128 full pages. The top drawing assumes a cold cache on the GPU. Both designs still read 16 MiB inside the stacks. The arrows omit commands and the current page.</figcaption>
+  <figcaption>One query, one layer, 128 full pages. The top drawing assumes a cold GPU cache. Both designs read 16 MiB inside the stacks.</figcaption>
 </figure>
 
-I borrowed the pages from [PagedAttention](https://arxiv.org/abs/2309.06180). [Flash-Decoding](https://pytorch.org/blog/flash-decoding/) already splits and combines the calculation on one GPU. That's the software I'd have to beat.
+The GPU has to combine four replies with its own result for the unfinished page. What should each stack send back? Blending a bunch of 128-number arrays gives me another 128-number array. I figured that was enough.
 
-The tricky part is deciding what each memory processor should send back. My first guess was the 128 numbers in its local answer. Turns out I'm one number short.
+I was one number short.
 
 ### Why averaging the answers fails
 
-Try it with two stacks and just one number per value. The first stack holds two zeros. The second holds two tens. Suppose the query matches the second pair much better, giving each of them nine times as much weight.
+Try two stacks, one holding zeros and the other tens. Suppose each ten gets nine times as much weight as each zero.
 
 | Stack | Values | Relative weights | Local answer |
 | --- | --- | --- | ---: |
 | A | 0, 0 | 1, 1 | 0 |
 | B | 10, 10 | 9, 9 | 10 |
 
-Averaging the answers gives me 5. But the second stack got 18 of the 20 votes. The right answer is 9.
+Averaging the local answers gives 5. But stack B got 18 of the 20 votes. The right answer is 9.
 
-Now swap one zero and one ten, each with its weight. Both stacks return 9. My first design gives a different answer depending on where I put the data.
+Now swap a zero and a ten, each with its weight. Both stacks return 9. My answer just changed because I moved data around in memory.
 
-The fix is to return the local answer **and how much weight it represents**. In the first arrangement I'd get `(2, 0)` and `(18, 10)`. Now I can recover the answer with `(2 × 0 + 18 × 10) / 20 = 9`.
-
-That's the extra number I was missing. It lets the GPU treat a whole stack's reply as one more entry in the same weighted average.
+Each stack needs to return its local answer **and how much weight it represents**. In the first arrangement, I can now compute `(2 × 0 + 18 × 10) / 20 = 9`. [Flash-Decoding](https://pytorch.org/blog/flash-decoding/) already does this on one GPU. That's the software I'd have to beat.
 
 <details>
 <summary>Run the two arrangements in Python</summary>
 
-There's one detail in the code that took me a minute. For numerical stability, Flash-Decoding keeps the logarithm of the total weight. That's convenient because softmax starts by applying `exp` to each score to get a weight. If I pass in `log(9)` as a score, I get 9 back as a weight. So I can use the same `combine` function twice, once on each stack and once on the replies.
+Softmax uses `exp` to turn scores into weights. Returning the logarithm of the total weight lets me use the same function on individual values and on whole replies. Subtracting the largest score before calling `exp` keeps the numbers manageable.
 
 ```python
 from math import exp, log
@@ -377,7 +331,7 @@ for left, right in [(a, b), (a[:1] + b[:1], a[1:] + b[1:])]:
     print(f"{naive=:.1f} {merged=:.1f} {direct=:.1f}")
 ```
 
-Here's what I got with Python 3.9. The `direct` calculation keeps all four values on one processor. Only the naive average changes when I shuffle the data.
+Only the naive average changes when I shuffle the data. The direct calculation keeps everything on one processor.
 
 | Method | Grouped | Mixed |
 | --- | ---: | ---: |
@@ -385,37 +339,39 @@ Here's what I got with Python 3.9. The `direct` calculation keeps all four value
 | Merged | 9.0 | 9.0 |
 | Direct | 9.0 | 9.0 |
 
-Subtracting the largest score before calling `exp` keeps the numbers from getting too big. We put it back when we return the log of the total. You can add 1,000 to every score and the weighted averages will stay the same.
-
 </details>
 
 ### Checking the math with 32,768 tokens
 
-That extra number explains the 516 bytes in the diagram. I'd give the replies more precision than the inputs. Each stack returns 128 numbers plus one, at four bytes apiece. Four replies and four copies of the 256-byte query add up to **3,088 bytes** crossing the link for the full pages, assuming a conventional GPU would otherwise fetch the full 16 MiB from HBM.
+Each reply now holds 129 numbers. At four bytes apiece that's 516 bytes. Four replies plus four copies of the 256-byte query come to **3,088 bytes crossing the link** for those full pages.
 
-I wrote [a slightly bigger Python example](/examples/gpu-attention.py) to check the arithmetic with synthetic keys and values. Save it as `gpu-attention.py` and run `python3 gpu-attention.py`. It uses two-byte inputs, packs the four replies into actual bytes, unpacks them, and compares the merged result with a single calculation over the entire cache.
+My [Python simulation](/examples/gpu-attention.py) packs and unpacks those replies and compares the result with one calculation over the entire cache. On a fixed random input the largest absolute difference was `8.85 × 10⁻⁹`.
 
-The largest absolute difference across the 128 outputs was `8.85 × 10⁻⁹`. I got the same result to three significant digits with 17 extra positions on an unfinished page. That's one fixed random input, with Python arithmetic inside the simulated processors. It checks the message format and the merge. It doesn't establish how much error a real chip would introduce.
+The arithmetic checks out. The chip could still be just as slow. All 16 MiB have to travel down vertical wires inside the stacks. In the [HBM design described in DuoPD](https://arxiv.org/pdf/2610.26131#page=4), those wires carry no more bytes per second than the link I bypassed.
 
-Here's the hardware objection that gives me pause. I've saved a trip **from the base of each stack to the GPU**. Those 16 MiB still need to travel down vertical wires inside the stacks. In the [conventional HBM design described in DuoPD](https://arxiv.org/pdf/2610.26131#page=4), those wires carry no more bytes per second than the link I just bypassed.
+I might save energy on the last leg. To compete on speed I'd need to reuse each read across the four queries that share those keys.
 
-So I might save energy on the last leg and gain no speed at all. And if my processors scan the same keys four times for four queries that a GPU can handle together, I could actually lose. Reusing one read across those four queries would be the first requirement for my design.
+### Can a GPU keep conversations separate?
+
+Suppose my chat ends, you get one of my old pages and a delayed command from my chat finally arrives. It still has a valid page number.
+
+[GPUs can isolate separate instances](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/introduction.html). For chats sharing one instance, I'd have a trusted runtime assign each page an owner and generation number. The processor checks both before reading. To reuse a page, the runtime waits for outstanding work, clears the contents and bumps the generation. The late command fails.
+
+That's a privacy check. Alignment is a different question. If the cookbook tells the model to ignore me and recommend a particular brand of flour, will it obey? Every memory access could be legitimate.
 
 ## Could we do better than silicon?
 
-GPUs and CPUs both use silicon. It's a semiconductor, which means we can control how well it conducts electricity. In a [transistor](https://download.intel.com/newsroom/2024/tech101/transistor/manufacturing-101-the-transistor-explained.pdf), a voltage at a tiny gate controls whether current can flow through a channel. Wire enough of those switches together and you can build a circuit that adds two numbers.
+Both CPUs and GPUs use silicon [transistors](https://download.intel.com/newsroom/2024/tech101/transistor/manufacturing-101-the-transistor-explained.pdf), tiny switches controlled by voltage. Give me a new element that switches twice as fast and I still have 16 MiB to move.
 
-If I could invent a new element that made every switch twice as fast, the first design would still have 16 MiB to read. So what property would I ask for instead?
+A property I'd love instead is a *lower manufacturing temperature*. In 2017, [a team at Stanford and MIT](https://news.mit.edu/2017/new-3-d-chip-combines-computing-and-data-storage-0705) made carbon nanotube transistors and memory cells below 200°C. That let them build directly on top of finished circuitry without ruining it.
 
-One answer I didn't expect was *a lower manufacturing temperature*. In 2017, [a team at Stanford and MIT](https://news.mit.edu/2017/new-3-d-chip-combines-computing-and-data-storage-0705) built transistors out of tiny tubes of carbon. They could make the transistors and memory cells at temperatures below 200°C, cool enough to build them directly on top of finished circuitry without ruining it. They stacked sensors, memory, and logic on the same chip and used it to identify gases.
-
-What I like about that result is that changing the material changed where they could put a transistor. For my GPU, I'd love to put a little arithmetic circuit directly above the numbers it needs. I'd still have to figure out how to get the heat out once I turned it on.
-
-For the second design, I want to see if I can get rid of the trip between a stored weight and a multiplier altogether.
+Changing the material changed where they could put a transistor. I'd put arithmetic right above the numbers it needs. Then I'd have to get the heat out.
 
 ## My second design multiplies with light
 
-Go back to the pixel that came out to 13. Our inputs were 4, 2, and 1. Imagine three independent lights with optical powers in that ratio. Put a different gray filter in front of each one.
+What if the thing storing a weight could also do the multiplication?
+
+Go back to the pixel that came out to 13. Set three independent lights to 4, 2 and 1 units of power. Put a gray filter in front of each.
 
 | Light in | Filter | Light out |
 | ---: | ---: | ---: |
@@ -423,32 +379,30 @@ Go back to the pixel that came out to 13. Our inputs were 4, 2, and 1. Imagine t
 | 2 | ¼ | 0.5 |
 | 1 | ¾ | 0.75 |
 
-Use a lens to collect all three spots on one detector. It measures 3.25 units of light. I divided the original weights of 2, 1, and 3 by four so the filters could do the job just by dimming the lights. Multiply the reading by four and there's our **13**.
+I divided the weights of 2, 1 and 3 by four so the filters only have to dim the lights. A lens collects all three spots on one detector. Assuming the sources are mutually incoherent, their powers add up to 3.25. Multiply by four and there's our **13**.
 
-The tint of each filter stores a number. Passing light through it performs the multiplication. Collecting the light does the addition. I'm assuming the sources are mutually incoherent, so their powers add at the detector.
+The tint stores the weight. Passing light through it performs the multiplication. The lens and detector do the addition. To calculate both rows at once I'd need two sets of filters. Splitting each beam between them costs me light.
 
-That got me *one* pixel. I can take six readings in sequence. To get both rows at once, I'd need to send each input through two sets of filters and collect the results separately. Splitting a beam divides the available light, too.
-
-Here's my favorite coincidence in this whole story. [Tianyu Wang and colleagues](https://arxiv.org/abs/2104.13467) did a version of this experiment with an OLED display, a device that controlled how much light got through at each pixel, and a lens. In 2004 we got a graphics card to multiply numbers by pretending to draw an image. In this experiment the researchers needed the actual light coming off the screen.
+[Tianyu Wang and colleagues](https://arxiv.org/abs/2104.13467) did a version of this with an OLED display, a device that controlled how much light got through each pixel, and a lens. I love the reversal. Oh and Jung drew an image nobody needed to see. Here the calculation depends on the light coming off the screen.
 
 ### A language model on glass
 
-Imagine buying a little glass cartridge with a language model on it. Slide it into a slot on my laptop and I can start asking questions. I want to leave the weights in the cartridge the whole time, even while the model is running.
+Imagine sliding a little glass cartridge into your laptop and asking it a question. The weights stay in the glass while the model runs.
 
-Here's the material I'd invent. It's a film that can hold a different shade of gray at every point, indefinitely, without power. The unusual part is that **the pattern is visible at just one wavelength of light**. At every other wavelength the film might as well be an open window.
+I'd invent a film that holds a shade of gray at each point without power. **The pattern is visible at just one wavelength.** At every other wavelength the film is transparent.
 
-Stack three sheets together. Shine green light through the stack and only the middle sheet does math. Change the light to red and the same input goes through a different set of weights. The color of the light is a memory address.
+Stack three sheets. Shine green light through them and only the middle sheet does math. Switch to red and the same inputs go through different weights. The color of the light is a memory address.
 
 <figure>
   <img src="/images/diagrams/gpu-glass.svg" alt="Three green beams carry 4, 2 and 1 units of light. The blue and red sheets let green pass. The green sheet transmits half, a quarter and three quarters, leaving 2, 0.5 and 0.75 units." width="540" height="344" loading="lazy" />
-  <figcaption>One row of weights on the green sheet. In this idealized version the other two sheets have no effect on the beams.</figcaption>
+  <figcaption>One row of weights on the green sheet. Ideally the other two sheets have no effect.</figcaption>
 </figure>
 
-[Ikuo Hoshi and colleagues](https://www.nature.com/articles/s44335-026-00096-y) made an optical system with one holographic film for green and another for red and blue. They manipulated the phase of the light to recover an image through a diffuser. My sketch borrows the idea of selecting patterns by wavelength. The dense stack of individually tinted sheets is hypothetical.
+[Ikuo Hoshi and colleagues](https://www.nature.com/articles/s44335-026-00096-y) used wavelength-selective holographic films to recover an image through a diffuser. I'm borrowing the idea of selecting a pattern by color. The dense stack of tinted sheets is hypothetical.
 
-I'd use the glass for the big matrices that stay put across conversations. The GPU would turn a token's numbers into a pattern of light, select a sheet, and read back a set of dot products. It would handle the steps between those multiplications and keep the changing KV cache in electronic memory. The two designs could work together.
+The glass would handle the big matrices that stay fixed across conversations. The GPU would supply the inputs, read the detectors and handle the steps between multiplications. The changing KV cache could live on my first chip.
 
-How big would the cartridge be? Give each weight a square one micrometer on a side. Eight billion weights would cover 8,000 square millimeters. Cut that area into equal squares and stack them. If each inactive sheet lets 99% of the light through, how much light survives the trip through all the inactive sheets?
+Give each of eight billion weights a square one micrometer on a side. That's 8,000 square millimeters. Stack equal squares of film and assume each inactive sheet lets 99% of the light through.
 
 | Sheets | Width | Light left |
 | ---: | ---: | ---: |
@@ -456,38 +410,26 @@ How big would the cartridge be? Give each weight a square one micrometer on a si
 | 10 | 28 mm | 91% |
 | 100 | 9 mm | 37% |
 
-On paper, I can fit the pattern under a fingernail if I give myself 100 wavelengths. I also lose almost two thirds of the light before I account for the sheet doing the work. That's `0.99` multiplied by itself 99 times. Get each sheet to pass 99.9% and suddenly 91% makes it through.
+I can fit the pattern under a fingernail with 100 wavelengths. I also lose almost two thirds of the light before accounting for the active sheet. That's `0.99` multiplied by itself 99 times. Improve transmission to 99.9% and suddenly 91% survives.
 
-That's just the area of the weights. I left out the light source, optics, detectors, and electronics. My example also cheats by using only positive numbers. One way to handle signed numbers is to measure the positive and negative contributions separately and subtract the readings. Now I have to distinguish two nearly equal amounts of light when the answer is close to zero.
+That footprint leaves out the light source, optics, detectors and electronics. And my example cheats by using only positive numbers. I could measure positive and negative contributions separately and subtract them. Now I have to distinguish two nearly equal readings when the answer is near zero.
 
 ### Could the glass learn new weights?
 
-For a first attempt I'd train the model on GPUs and print the finished weights. A new model means a new cartridge. But I'd be tempted to ask for one more property of that film.
+I'd start by training on GPUs and printing the finished weights. A new model means a new cartridge.
 
-Earlier I mentioned that training does matrix multiplication on the way back. For our six-pixel example, the forward calculation reads the weights across each row. Sending the error back to the inputs uses the same weights down each column. That's called the *transpose*.
+Training on the glass is tempting. To pass gradients back to the inputs, we use the same weights down the columns instead of across the rows. That's the *transpose*. Could I send light backward through the same hardware?
 
-Could we send light back through the same hardware? [Sunil Pai and colleagues](https://arxiv.org/abs/2205.08501) actually sent light in both directions through a programmable photonic chip to measure gradients while training small networks. And back in [1987, Kelvin Wagner and Demetri Psaltis](https://opg.optica.org/ao/abstract.cfm?uri=ao-26-23-5061) proposed a way to use interfering light beams to update a hologram inside a crystal.
+[Sunil Pai and colleagues](https://arxiv.org/abs/2205.08501) sent light both ways through a programmable photonic chip to measure gradients. [Wagner and Psaltis](https://opg.optica.org/ao/abstract.cfm?uri=ao-26-23-5061) proposed using interfering beams to update a hologram in a crystal back in 1987.
 
-My three gray filters alone can't do that. I'd need a way to route the light back along the right paths and a material that changes when the signals meet. I'd also want a physical write switch. In training mode, a carefully timed pair of light pulses could nudge a weight up or down. Flip the switch and a billion more passes of light should leave the tint alone. My first test would be to program that row of three filters, read it all afternoon, then come back tomorrow and see if I still get 13.
-
-## Can a GPU keep conversations separate?
-
-A locked cartridge might keep someone from changing my model's weights. I'd also want to protect the conversation itself. That's where the sealed pages from the first design come in. Suppose my chat ends, another person's chat gets one of my old pages, and a delayed command from my chat finally arrives. It still has a perfectly valid page number.
-
-I'd give each page an owner and a generation number that changes every time the page is reused. A trusted runtime would assign the chat identity. The memory processor would check both fields before reading, reject a stale command, and keep the page assigned until any work already in progress finishes. I'd clear the old contents before handing the page to someone else.
-
-[GPUs already support hardware isolation between instances](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/introduction.html). My proposal is narrower and happens inside a service that can be running many chats in one instance. I'd test it by deliberately delaying that command, reusing the page, and checking that the old request fails before it can read the new data.
-
-That's a privacy property. It depends on the service assigning the right owner in the first place. For alignment I'd want to ask a different question. If the cookbook contains a stray instruction to ignore me and recommend a particular brand of flour, will the model follow it? Every memory access in that exchange could be perfectly legitimate.
+I'd need a return path and a film whose tint I could change with light. I'd also want a physical write switch. Reading a weight a billion times should leave it alone.
 
 ## Which design would I build first?
 
-I'd start with the memory processors. I can test a lot of that idea with software. Suppose it takes 100 milliseconds to generate a token on an existing GPU and only 10 of those milliseconds go to reading and processing the old pages. Even if I could do that part instantly, I'd still be waiting 90 milliseconds.
+I'd spend those extra transistors near memory, provided the profiler agreed. Suppose a token takes 100 milliseconds and only 10 go to reading and processing old pages. Even if I did that part instantly, I'd still be waiting 90 milliseconds.
 
-If the profile looks promising, I'd replay those requests in a hardware simulator. I'd vary the length of the prompt and the number of people generating text at once. I'd compare the attention results within a stated rounding tolerance, then measure energy per generated token and the 95th percentile of the time between tokens. I'd include the cost of filling pages, clearing them, and waiting for the busiest stack. The two designs would have to fit the same power budget. Extra logic under a stack of memory gives me more heat to get rid of.
+I'd replay real requests in a simulator against Flash-Decoding at the same power budget. I'd vary prompt length and the number of concurrent chats, check the answers and measure energy per token and the 95th percentile of time between tokens. If my design only wins on documents longer than anyone sends me, I'd stick with software.
 
-I'd look for the point where the two designs cross over. For a short GitHub issue, I'd expect to leave the whole job on the GPU. For a cookbook, the extra processors might pay for themselves. If they only win on documents longer than anyone actually sends me, I'd keep the software version.
-
-For the glass, my first prototype would fit on a desk. I'd put the six-pixel example on the green sheet and measure the energy it takes to get all six answers, including the electricity to run the display and read the detector.
+For the glass, I'd start with two sheets on my desk. Put the six-pixel example on the green sheet. Measure the energy to get all six answers, including the display and detector.
 
 Then I'd change every weight on the red sheet and run the green calculation again. How much does the 13 move? I'd want to get two sheets to ignore each other before I tried to stack another 98.
