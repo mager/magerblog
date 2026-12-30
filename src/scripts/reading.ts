@@ -22,14 +22,11 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-code';
-    const equation = pre.dataset.language === 'math';
-    const action = equation ? 'Copy equation' : 'Copy code';
-    button.setAttribute('aria-label', equation ? action : `Copy code snippet ${index + 1}`);
+    button.setAttribute('aria-label', `Copy code snippet ${index + 1}`);
     if (tools) {
       const single = !text.trimEnd().includes('\n');
       panel.classList.add('compact-code');
       panel.classList.toggle('is-single', single);
-      panel.classList.toggle('is-equation', equation);
       if (!single && pre.dataset.language) {
         const label = document.createElement('span');
         label.className = 'code-language';
@@ -37,7 +34,7 @@
         toolbar.append(label);
       }
       button.append(tools.content.cloneNode(true));
-      button.title = action;
+      button.title = 'Copy code';
     } else {
       button.textContent = 'Copy';
     }
@@ -62,7 +59,7 @@
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(text);
-        feedback('copied', equation ? 'Equation copied.' : 'Code copied to clipboard.');
+        feedback('copied', 'Code copied to clipboard.');
       } catch {
         if (tools) {
           const range = document.createRange();

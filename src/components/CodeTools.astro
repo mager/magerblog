@@ -87,33 +87,22 @@
   }
 
   /* Equations use the same blue weights, orange inputs and green result as the figure. */
-  .reading-prose .is-equation {
-    background: transparent;
-    border-inline: 0;
-    border-block-color: var(--news-rule);
-    border-radius: 0;
-  }
-  .reading-prose pre[data-language="math"] {
-    background: transparent;
-    color: var(--news-ink);
+  .reading-prose [role="math"] {
+    margin-block: 1.35em;
+    border-block: 1px solid var(--news-rule);
     padding: 15px 0;
     font: 500 clamp(16px, 4.7vw, 22px)/1.55 var(--news-serif);
     text-align: center;
     font-variant-numeric: lining-nums;
-    white-space: pre-wrap;
     text-wrap: balance;
   }
-  .reading-prose pre[data-language="math"] b { color: var(--news-blue); }
-  .reading-prose pre[data-language="math"] i { color: var(--news-red); font-style: normal; font-weight: 700; }
-  .reading-prose pre[data-language="math"] strong { color: var(--news-green); font-weight: 700; }
-  .reading-prose pre[data-language="math"] span { display: inline-block; }
-  .compact-code.is-equation .reading-code-toolbar { padding-right: 0; }
-  @media screen and (min-width: 370px) {
-    .compact-code.is-equation pre { padding-inline-start: 44px; }
-  }
+  .reading-prose [role="math"] b { color: var(--news-blue); }
+  .reading-prose [role="math"] i { color: var(--news-red); font-style: normal; font-weight: 700; }
+  .reading-prose [role="math"] strong { color: var(--news-green); font-weight: 700; }
+  .reading-prose [role="math"] span { display: inline-block; }
   @media (max-width: 540px) {
     .compact-code .reading-code-toolbar { padding-left: 14px; }
-    .reading-prose .compact-code:not(.is-equation) pre { padding-inline: 14px; }
+    .reading-prose .compact-code pre { padding-inline: 14px; }
   }
   @media print {
     .compact-code.is-single { display: block; }

@@ -23,7 +23,7 @@ So I built a tiny experiment you can run in your browser. We'll use the GPU to c
 
 ## Six pixels you can do by hand
 
-In 2004, Kyoung-Su Oh and Keechul Jung [used a Radeon 9700 Pro to find text in photos](https://gwern.net/doc/ai/scaling/hardware/2004-oh.pdf). To search one image, they had the graphics card draw another. That second image was a table of numbers the neural network needed for its next calculation.
+In 2004, Kyoung-Su Oh and Keechul Jung [used a Radeon 9700 Pro to find text in photos](https://gwern.net/doc/ai/scaling/hardware/2004-oh.pdf). To search one image, they had the graphics card draw another. If you opened that second image hoping to see letters, you'd be disappointed. It held a table of numbers their text detector needed for its next calculation.
 
 I tried their trick with six numbers. Here's how I'd store the six results from the demo below in a JavaScript array with two rows and three columns.
 
@@ -72,9 +72,9 @@ Look at the six red squares below the slider. Which ones get brighter when you m
 
 The whole top row gets brighter. The bottom row stays exactly the same. To see why, hit Reset and look at the **13** in the middle of the top row.
 
-Each column of inputs represents a small patch of a photo. The blue numbers are *weights*. They tell us how much of each input to use. Take the blue row and the orange column, multiply the matching numbers and add them up.
+Each column of inputs holds three brightness readings from a little patch of a photo. Each row on the left gives us a different way to combine those readings. The numbers in that row are called *weights*. To get the 13, take the blue row and the orange column, multiply the matching numbers and add them up.
 
-<pre data-language="math"><code>(<b>2</b> × <i>4</i>) + (<b>1</b> × <i>2</i>) + (<b>3</b> × <i>1</i>) = <strong>13</strong></code></pre>
+<div role="math" aria-label="Two times four, plus one times two, plus three times one, equals thirteen.">(<b>2</b> × <i>4</i>) + (<b>1</b> × <i>2</i>) + (<b>3</b> × <i>1</i>) = <strong>13</strong></div>
 
 That's a **dot product**. Now we know why the top middle pixel holds `rgb(13, 0, 0)`. The 13 is one intermediate result. Later we'll use it and the 8 just below it to predict whether a patch of the photo contains text.
 
@@ -82,9 +82,11 @@ Remember the taillight? I could fake that reflection by mixing 80% of the road c
 
 In the demo, when you move the first weight from 2 to 3, you get one extra copy of the 4. That's why 13 becomes 17. The same weight appears in all three calculations across the top row. The bottom row uses a different set of weights.
 
-A grid of numbers is a *matrix*. Take the dot product of every row of weights with every column of inputs and you've just done **matrix multiplication**. None of the six pixels needs to know the answer for any other pixel. All six calculations can run at once.
+A grid of numbers is a *matrix*. Take the dot product of every row of weights with every column of inputs and you've just done **matrix multiplication**. Two rows of weights times three patches give us six results. None of the six depends on any of the others, so the GPU can calculate them in parallel.
 
-Now imagine the slider is hooked up to a function that decides whether a photo contains text. You show it a photo, it gets the answer wrong, and you want to know which way to move the slider. A **neural network** is a function with lots of adjustable numbers like that one. Training figures out which ones to move and by how much.
+Now imagine wiring that slider into a function called `containsText`. You show it a picture of a railing and it thinks it sees a row of lowercase Ls. Which way should you move the slider?
+
+A **neural network** is a function built out of layers of calculations like the one we just did. As a programmer, I write the code for those layers. **Training** uses examples with known answers to adjust the numbers in them. We'll work through the railing mistake in Python in a minute.
 
 <details>
 <summary>How the slider runs the calculation in your browser</summary>
@@ -109,11 +111,14 @@ Both chips can do the fade and both can do physics. The distinction is between *
 
 ### What counts as a GPU core?
 
-Here's the fade for one color channel.
+Here's the fade for the red channel of our six pixels.
 
 ```python
+pixels = [5, 13, 8, 4, 8, 1]
+output = [0] * len(pixels)
 for i in range(len(pixels)):
     output[i] = pixels[i] * 0.5
+print(output)  # [2.5, 6.5, 4.0, 2.0, 4.0, 0.5]
 ```
 
 On a GPU, I can write the body of that loop as a function called a **kernel**. I ask the GPU to run many instances of it, called **threads**. Each thread works out its own `i`.
@@ -156,11 +161,11 @@ Where's the `for` loop? [Drawing the rectangle supplies the loop bounds](https:/
 
 ## A neural network you can step through
 
-That 13 is a long way from an answer to “Is there text in this image?”
+How do I get from 13 to “there's text in this photo”?
 
-As a programmer I get to choose the shape of the function. In a neural network, I arrange smaller functions in **layers**, with the output of one layer feeding the next. I can write the whole thing before I know a single useful setting for those sliders.
+Here's a network small enough to step through in a debugger. I'll give it the middle patch of the image, `[4, 2, 1]`. I want it to return a number between zero and one. Anything over 0.5 and I'll flag the patch for a closer look.
 
-Here's a whole network small enough to step through in a debugger. I'll use the middle patch of the image, `[4, 2, 1]`. Pretend these are the brightnesses of three neighboring pixels. I want one score telling me whether to flag the patch for a closer look. I picked the weights by hand so we can follow the arithmetic. This would be a terrible text detector.
+I picked the starting weights by hand so we can follow the arithmetic. The `w` argument is the slider from the demo.
 
 ```python
 from math import exp
@@ -174,33 +179,53 @@ def predict(x, y, z, w=2):
 print(round(predict(4, 2, 1), 3))  # 0.731
 ```
 
-Each of the first two lines inside `predict` is a **neuron**. It takes a dot product, adds a number called a *bias*, and applies a function called an *activation*. Together the two neurons form a **hidden layer**. Its outputs are intermediate results, like local variables in a function.
+Put a breakpoint on `score`. What do you expect to find in `a` and `b`?
+
+The first line gets our 13, subtracts 10 and keeps the 3. The second gets the 8 just below it, subtracts 7 and keeps the 1. So `score` is `3 - 1 - 1`, or 1.
 
 <figure>
   <img src="/images/diagrams/gpu-neurons.svg" alt="The middle input patch, 4, 2, 1, produces 13 and 8. Subtracting 10 and 7 and clipping below zero gives 3 and 1. The output neuron computes 3 minus 1 minus 1. Its score of 1 becomes 0.731." width="540" height="470" loading="lazy" />
   <figcaption>The 13 and 8 come straight from the middle column of the rectangle. The output neuron combines the two hidden neurons’ results into one prediction.</figcaption>
 </figure>
 
-The `max(0, ...)` is called [ReLU](https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html#nn-relu). It keeps positive numbers and clips negative ones to zero. Why bother? Without it, I could substitute the definitions of `a` and `b` into `score` and simplify the whole thing to `x - y + 3*z - 4` when `w` is 2. I'd have gone to the trouble of adding a layer and ended up with a single weighted sum plus a bias.
+The lines that compute `a` and `b` each implement one **neuron**. Together they form a **hidden layer**. “Hidden” just means those results are internal to the function, like local variables. The next layer uses them as inputs.
+
+The −10 and −7 are called *biases*. They set how high each dot product has to get before the neuron produces a positive number. The weights and biases are the numbers training can change. You'll see them called **parameters**.
+
+The `max(0, ...)` is an *activation function* called [ReLU](https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html#nn-relu). It clips negative numbers to zero. Why bother? Without it, I could substitute the definitions of `a` and `b` into `score` and simplify the whole thing to `x - y + 3*z - 4` when `w` is 2. I'd have gone to the trouble of adding a layer and ended up with a single weighted sum plus a bias.
 
 Try `[0, 0, 0]`. The simplified formula gives a score of −4. With ReLU, both hidden neurons turn off and the score is −1. That bend in the function lets the network respond differently in different parts of its input range.
 
-The last line is a *sigmoid*. It maps a score to a number between zero and one. That's the activation Oh and Jung used in their second pass. In my example, a result above 0.5 flags the patch. The 0.731 tells you which way this toy model leans. I have no evidence that 73% of patches like this one contain text.
+The last line uses a different activation, a *sigmoid*. It turns a score of zero into 0.5. Positive scores push the result toward one and negative scores push it toward zero. That's the activation Oh and Jung used in their second pass.
+
+Our score of 1 becomes 0.731, so the patch gets flagged. I have no evidence that 73% of patches like this one contain text. After all, I made up the weights.
 
 ### How one mistake changes a weight
 
-Suppose I look at the patch and it's just a railing. I wanted zero. How do I tell the network what to change?
+I check the photo. It's the railing. The correct answer, or *label*, is zero.
 
-A **loss** measures how far the prediction misses the mark. For this example I'll use [binary cross-entropy](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html). When the correct label is zero, the loss is `-log(1 - prediction)`.
+The slider in the browser moves in whole steps. In Python I can nudge `w` from 2 to 2.01. The first input is 4, so `a` goes up by `4 × 0.01 = 0.04`. Nothing happens to `b`. The score goes up by 0.04 and the network gets even more confident there's text in the photo. We're going the wrong way.
 
-I'll freeze every parameter except the first blue weight. Here's one training step. Run it below the previous snippet.
+I could try nudging every weight like this and running `predict` again each time. With a billion weights, that's a billion extra calls. Here's how training gets around that.
+
+First I need a number to minimize. The **loss** is a penalty for a bad prediction. I'll use [binary cross-entropy](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html), which penalizes confident mistakes especially heavily. When the label is zero, the penalty is `-log(1 - prediction)`. Predict zero and I pay nothing. Predict 0.731 and I pay 1.313.
+
+Now I can work backward from that penalty in two steps.
+
+1. How sensitive is the loss to `score`? For this combination of sigmoid and loss, the slope works out to the prediction minus the label, or `0.731 - 0`. A small increase of 0.01 in the score would add about 0.0073 to the loss.
+2. How sensitive is `score` to `w`? We just worked that one out. While `a` is above zero, a small change in `w` moves the score four times as much.
+
+Multiply the two slopes and I get the **gradient** for this weight, about `0.731 × 4 = 2.924`. It's positive, so turning the slider up increases the loss, just as we found by hand.
+
+Here's one training step. Run it right after the definition of `predict`.
 
 ```python
 from math import log
 
 w = 2
+label = 0
 p = predict(4, 2, 1, w)
-gradient = (p - 0) * 4
+gradient = (p - label) * 4
 w -= 0.1 * gradient
 q = predict(4, 2, 1, w)
 
@@ -210,15 +235,15 @@ for prediction in (p, q):
     print(round(-log(1 - prediction), 3))  # 1.313, then 0.612
 ```
 
-The **gradient** tells me how sensitive the loss is to that weight. For sigmoid plus this loss, the slope with respect to the score is the prediction minus the label. Where did the 4 come from? It's the input that multiplies `w`. The first neuron is above zero here, so its activation passes that change straight through to the score.
+Working backward to find those slopes is **backpropagation**. I did it for one weight. A machine learning library can reuse the intermediate results from running `predict` to find the gradients for **all** the weights and biases in one backward pass.
 
-Working backward through those operations is **backpropagation**. The line that subtracts a fraction of the gradient is the [optimizer's job](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html). The `0.1` is the *learning rate*. It controls how big a step to take.
+Actually moving the slider is the [optimizer's job](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html). The line `w -= 0.1 * gradient` turns it down from 2 to 1.708. The `0.1` is the *learning rate*. It controls how big a step to take.
 
 There's a hardware problem hiding in that `1.708`. I used whole numbers in the textures for my browser demo. If I round the new weight to the nearest number that texture can store, I'm back at 2. The entire training step disappears.
 
 Keeping the fractional part brought the prediction below 0.5. We fixed one example. Remember how changing one weight moved three pixels? I'd want to know what happened to all the other examples, especially ones I held out of training.
 
-At scale, a dense layer like this one [does matrix multiplication on the way back, too](https://developer.nvidia.com/blog/optimizing-gpu-performance-tensor-cores/). One multiplication calculates gradients for the weights across a batch of examples. Another passes gradients to the previous layer. The hardware that was useful for running a trained network also had plenty to do during training.
+Our three patches are an example of a *batch*, a group of inputs we process together. For a layer like ours, the GPU [does matrix multiplication on the way back, too](https://developer.nvidia.com/blog/optimizing-gpu-performance-tensor-cores/). One multiplication combines the contributions of the whole batch to each weight's gradient. Another passes gradients to the previous layer.
 
 ## How two gaming GPUs shaped AlexNet
 
@@ -226,7 +251,7 @@ In 2006, two years after the Radeon paper, NVIDIA [introduced CUDA](https://docs
 
 You can see the graphics cards in the wiring diagram of [AlexNet](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=3). The team that won the 2012 ImageNet image classification competition couldn't fit their network on one 3 GB GTX 580. They split it across two cards. To limit communication, the third layer could read from both cards but the fourth could only read from its own.
 
-Look at [Figure 3](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=6). It shows the patterns the first layer learned to recognize. On one card, many of the filters picked up edges regardless of color. The filters on the other specialized in color. The authors saw this split repeatedly, even when they started with different random weights.
+The first layer applied the same little grids of weights, called *filters*, to patches all over each image. You can see the filters it learned in [Figure 3](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=6). On one card, many picked up edges regardless of color. The filters on the other specialized in color. The authors saw this split repeatedly, even when they started with different random weights.
 
 That's the part of neural networks I find most interesting as a programmer. I picked the weights for `a` and `b` by hand. The people training AlexNet gave it images with labels like “leopard.” Nobody had to tell the first layer which edges would be useful for spotting one.
 
@@ -236,11 +261,15 @@ I could see how to turn a photo into a grid of numbers. How do you do that with 
 
 When I trained a language model to sort GitHub issues, one of my examples was “Saving my profile returns a 500 error.” I wanted the model to reply `{"label":"bug"}`.
 
-My model first breaks the text into *tokens*. A token can be a word, part of a word, or a punctuation mark. Each token has an ID that the model uses to look up a list of learned numbers called an *embedding*. Put those lists side by side and there's our input matrix. Each column now represents a piece of the bug report.
+First I break the text into *tokens*. A token can be a word, part of a word, or a punctuation mark. Each token has an integer ID. The first step inside the model is an array lookup, `embeddings[tokenId]`. That gives me the token's *embedding*, a list of numbers the model learned for that token. Put those lists side by side and there's our input matrix. Each column now represents a piece of the bug report.
+
+Our text detector produced one score to answer a yes-or-no question. A language model produces **one score for every token in its vocabulary** to answer “What comes next?” A function called *softmax* converts those scores into probabilities that add up to one. The higher a token's score relative to the others, the more likely the model is to pick it.
 
 When I tested the model, it generated the JSON answer one token at a time. How can the GPU work on the second token if the model hasn't picked the first one yet?
 
-During training I already have the sentence. Say it's “Preheat the oven to 350” and each word or number is one token.
+When it's writing the reply, it usually has to wait. During training I already have the answer.
+
+Say I'm training on the sentence “Preheat the oven to 350” and each word or number is one token. I can turn those five tokens into four prediction problems by shifting the answers over one place.
 
 <figure>
   <img src="/images/diagrams/gpu-causal.svg" alt="Preheat predicts the. Preheat the predicts oven. Preheat the oven predicts to. Preheat the oven to predicts 350. Later words are masked out of each prediction." width="540" height="334" loading="lazy" />
@@ -249,7 +278,7 @@ During training I already have the sentence. Say it's “Preheat the oven to 350
 
 I feed in the sequence once. A **causal mask** blocks each position from looking ahead. The position containing “the” has to predict “oven” without seeing it, even as the GPU works on the prediction after “oven” in the same layer.
 
-Now picture the six-pixel diagram again. A layer can multiply all the token columns by the same learned weights in one go. At the end, the model assigns probabilities to possible next tokens at every position. The less probability it gives the actual next tokens we're grading, the higher the loss.
+Now picture the six-pixel diagram again. A layer can multiply all the token columns by the same learned weights in one go. I can grade all four predictions together, too. On the second row, a 1% probability for “oven” earns a much bigger penalty than a 90% probability.
 
 In my [fine-tuning experiment](/blog/2026-10-10-fine-tuning-with-trl/), I supplied the bug report and the correct JSON together. I only graded the model on the answer. By the time it had to predict the label, it could use the whole bug report and the opening of the JSON. It couldn't peek at `bug`.
 
@@ -259,23 +288,25 @@ Large language models (LLMs) spread the work out further. [Meta used up to 16,00
 
 ## How much data moves for one token?
 
-Now imagine I paste a cookbook into a chat and ask how hot the oven should be for a particular loaf of bread. This is **inference**. The weights stay fixed.
+Now imagine I paste a cookbook into a chat and ask how hot the oven should be for a particular loaf of bread. Running the trained model to get an answer is called **inference**. The weights stay fixed.
 
 The model can process the cookbook in parallel, layer by layer. Once it picks the first token of its reply, that token becomes input for the next prediction. During ordinary generation I have to wait for that choice.
 
-There's still plenty of work to do in parallel inside each step. **Attention** lets the current position pull information from earlier positions. Several *heads* do this independently, using different learned projections of the same input.
+How does the model get the temperature from a recipe 200 pages back into the next word of its reply? A part of the Transformer called **attention** lets the current position pull information from earlier positions.
+
+I think of it as a lookup where every entry gets a vote. Inside an attention *head*, three sets of weights turn the numbers at each position into three new arrays. We already know how to do that with matrix multiplication.
 
 - The **query** is a list of numbers representing what the current position is looking for.
-- Each position has a **key**. Taking the dot product of the query and a key gives us a match score. We divide it by the square root of the key length to keep the scores from growing too large.
-- Each position also has a **value**, the information it can contribute. A function called *softmax* turns the scores into shares that add up to one. The head uses those shares to blend the values together.
+- Each position has a **key**. Taking the dot product of the query and a key gives us a match score. We divide it by the square root of the number of entries in the key to keep the scores from growing too large.
+- Each position also has a **value**, the information it can contribute. We use *softmax* again. This time it divides up the vote among positions in the text. The head uses those shares to blend the values together.
 
-In the cookbook example, a position near “450°F” might get a bigger share than one near “two teaspoons.” The actual result is another list of numbers. It takes more work by the rest of the model to turn that into a prediction.
+In the cookbook, a position near “450°F” might get a bigger share than one near “two teaspoons.” The result is another list of numbers. A layer runs several heads in parallel, each with its own learned weights for forming a query. The rest of the network uses their results to predict the next token.
 
 The keys and values for the cookbook stay the same as the answer grows. We save them in a [key-value cache, or KV cache](https://huggingface.co/docs/transformers/en/cache_explanation). Caching saves us the work of calculating those numbers again. With full attention we still have to **read them again for every new token**.
 
 Suppose one head has 32,768 earlier tokens to consider. Give each token a key with 128 numbers and a value with another 128. Store each number in two bytes.
 
-<pre data-language="math"><code><span>32,768 × (128 + 128) × 2</span> <span>= <strong>16,777,216 bytes</strong></span></code></pre>
+<div role="math" aria-label="32,768 tokens times 256 numbers per token times two bytes per number equals 16,777,216 bytes."><span>32,768 × (128 + 128) × 2</span> <span>= <strong>16,777,216 bytes</strong></span></div>
 
 That's **16 MiB of stored keys and values**. If I'm already moving as many bytes per second as the hardware allows, adding arithmetic units won't help. I've run out of *memory bandwidth*.
 
@@ -317,10 +348,12 @@ Now swap one zero and one ten, each with its weight. Both stacks return 9. My fi
 
 The fix is to return the local answer **and how much weight it represents**. In the first arrangement I'd get `(2, 0)` and `(18, 10)`. Now I can recover the answer with `(2 × 0 + 18 × 10) / 20 = 9`.
 
-For numerical stability, Flash-Decoding keeps the logarithm of that total weight. That's a convenient format because softmax starts by exponentiating each score to get a weight. If I pass in `log(9)` as a score, I get 9 back as a weight. The same function can combine individual values or answers from whole memory stacks.
+That's the extra number I was missing. It lets the GPU treat a whole stack's reply as one more entry in the same weighted average.
 
 <details>
 <summary>Run the two arrangements in Python</summary>
+
+There's one detail in the code that took me a minute. For numerical stability, Flash-Decoding keeps the logarithm of the total weight. That's convenient because softmax starts by applying `exp` to each score to get a weight. If I pass in `log(9)` as a score, I get 9 back as a weight. So I can use the same `combine` function twice, once on each stack and once on the replies.
 
 ```python
 from math import exp, log
@@ -344,12 +377,13 @@ for left, right in [(a, b), (a[:1] + b[:1], a[1:] + b[1:])]:
     print(f"{naive=:.1f} {merged=:.1f} {direct=:.1f}")
 ```
 
-Here's what I got with Python 3.9. No GPU or packages required.
+Here's what I got with Python 3.9. The `direct` calculation keeps all four values on one processor. Only the naive average changes when I shuffle the data.
 
-```text
-naive=5.0 merged=9.0 direct=9.0
-naive=9.0 merged=9.0 direct=9.0
-```
+| Method | Grouped | Mixed |
+| --- | ---: | ---: |
+| Naive | 5.0 | 9.0 |
+| Merged | 9.0 | 9.0 |
+| Direct | 9.0 | 9.0 |
 
 Subtracting the largest score before calling `exp` keeps the numbers from getting too big. We put it back when we return the log of the total. You can add 1,000 to every score and the weighted averages will stay the same.
 

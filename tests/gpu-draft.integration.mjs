@@ -26,13 +26,17 @@ test('the array maps directly to a three-by-two image before the shader demo', a
   assert.ok(figure.querySelector('[data-gain-control]').hidden);
 });
 
-test('the GPU draft keeps its equations readable and copyable as plain text', () => {
+test('the GPU draft presents equations as text and only gives source code a copy control', () => {
   assert.ok(doc.querySelector('template[data-code-tools]'));
-  const equations = [...doc.querySelectorAll('pre[data-language="math"] code')];
+  const equations = [...doc.querySelectorAll('.reading-prose [role="math"]')];
   assert.deepEqual(equations.map(node => node.textContent), [
     '(2 × 4) + (1 × 2) + (3 × 1) = 13',
     '32,768 × (128 + 128) × 2 = 16,777,216 bytes',
   ]);
+  for (const equation of equations) assert.ok(!equation.closest('pre'));
+  for (const block of doc.querySelectorAll('.reading-prose pre')) {
+    assert.match(block.dataset.language, /^(javascript|python|glsl)$/);
+  }
 });
 
 test('the six-pixel figure explains the default calculation without JavaScript', () => {

@@ -5,13 +5,13 @@ import {stripTypeScriptTypes} from 'node:module';
 import {JSDOM} from 'jsdom';
 
 const script = stripTypeScriptTypes(readFileSync(new URL('../src/scripts/reading.ts', import.meta.url), 'utf8'));
-const expression = '(2 × 4) + (1 × 2) + (3 × 1) = 13';
+const expression = 'console.log(2 * 4 + 1 * 2 + 3 * 1);';
 const sample = 'if ready:\n    run()';
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
 function render(t, {denied = false, compact = true} = {}) {
   const dom = new JSDOM(`<article class="reading-prose">
-    <pre data-language="text"><code>${expression}</code></pre>
+    <pre data-language="javascript"><code>${expression}</code></pre>
     <pre data-language="python"><code><span>if</span> ready:\n    run()</code></pre>
     ${compact ? '<template data-code-tools><svg aria-hidden="true"></svg></template>' : ''}
   </article>`, {runScripts:'outside-only'});
