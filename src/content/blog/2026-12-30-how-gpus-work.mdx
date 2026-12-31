@@ -15,17 +15,21 @@ import TrainingStep from '../../components/gpu/TrainingStep.astro';
 import RecipeAttention from '../../components/gpu/RecipeAttention.astro';
 import CodeTools from '../../components/CodeTools.astro';
 
-I wanted to design a better graphics processing unit (GPU). If you'd handed me a billion extra transistors, I couldn't have told you where to put them.
+What does a graphics card do when there's nothing to draw?
 
-I could picture my graphics card drawing the glow of a taillight on wet asphalt in a racing game. Why was that same chip so good at training a language model to finish a sentence?
+In a racing game, I can picture the work. The car ahead of me brakes. To draw the reflection of its taillights on wet asphalt, my graphics processing unit (GPU) has to decide how red to make each pixel.
 
-To find out, I asked it to draw a picture three pixels wide and two pixels tall. You can run the experiment below. We'll follow one number through a neural network, then try to get the same answer with three lights and a lens.
+But how does that same chip help a language model guess that “oven” comes after “Preheat the”?
+
+To see the math they share, I built a six-pixel demo you can run in your browser. It led me to two designs for a better GPU, one made partly of glass.
 
 ## Six pixels you can do by hand
 
-In 2004, Kyoung-Su Oh and Keechul Jung [used a Radeon 9700 Pro to find text in photos](https://gwern.net/doc/ai/scaling/hardware/2004-oh.pdf). To search one image, they had the graphics card draw another. That second image held a table of numbers their text detector needed.
+In 2004, two researchers had an answer to my first question. Give it something to draw anyway.
 
-Here's my six-pixel version as a JavaScript array.
+Kyoung-Su Oh and Keechul Jung [used a Radeon 9700 Pro to find text in photos](https://gwern.net/doc/ai/scaling/hardware/2004-oh.pdf). To search one image, they drew another. The second image held a table of numbers their text detector needed.
+
+Here's my version of that table in JavaScript.
 
 <CodeTools />
 
@@ -437,7 +441,7 @@ I'd need a return path and a film whose tint I could change with light. I'd also
 
 ## Which design would I build first?
 
-I'd spend those extra transistors near memory, provided the profiler agreed. Suppose a token takes 100 milliseconds and only 10 go to reading and processing old pages. Even if I did that part instantly, I'd still be waiting 90 milliseconds.
+I'd start with the memory processors, provided the profiler agreed. If a token takes 100 milliseconds and only 10 go to processing old pages, even doing that part instantly leaves me waiting 90 milliseconds.
 
 I'd replay real requests in a simulator against Flash-Decoding at the same power budget. I'd vary prompt length and the number of concurrent chats, check the answers and measure energy per token and the 95th percentile of time between tokens. If my design only wins on documents longer than anyone sends me, I'd stick with software.
 
