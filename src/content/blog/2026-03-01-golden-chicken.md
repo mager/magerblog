@@ -1,7 +1,8 @@
 ---
 layout: "../../layouts/BlogPost.astro"
-title: "Golden Dutch Oven Chicken & Saffron Rice"
+title: "Golden Chicken"
 pubDate: "2026-03-01"
+updatedDate: "2027-01-01"
 description: "A whole chicken browned on the stovetop, then slow-roasted in a Dutch oven over turmeric-saffron basmati rice. Cozy, hands-off, and spectacular for a Sunday."
 category: "food"
 subcategory: "chicken"
@@ -50,17 +51,19 @@ cookTime: 100
 
 Shoutout to [Naz Deravian's One-Pot Whole Roasted Chicken and Rice on NYT Cooking](https://cooking.nytimes.com/recipes/1024109-one-pot-whole-roasted-chicken-and-rice) for the inspiration — 5 stars and 2,500+ ratings don't lie.
 
-Heat the oven to 350°F convection. If using saffron, grind it with the sugar to a fine powder, add the hot water, and let steep.
+Heat the oven to 350°F convection. If using saffron, grind a small pinch of saffron threads with a pinch of sugar to a fine powder. Add 2 tablespoons hot water and let steep.
 
-Pat the chicken dry and season generously all over — inside the cavity too — with kosher salt and black pepper. (You can do this up to 24 hours ahead; leave it uncovered in the fridge and pull it out 30 minutes before cooking.)
+Pat the 4–5 lb chicken dry and season generously all over — inside the cavity too — with kosher salt and black pepper. You can do this up to 24 hours ahead. Leave it uncovered in the fridge and pull it out 30 minutes before cooking.
 
-In a large Dutch oven, heat 3 tablespoons of olive oil over medium. Cook the onion until golden, 7–9 minutes. Add the garlic and ½ teaspoon turmeric, cook another minute. Remove to a bowl. Don't wash the pot.
+In a large Dutch oven, heat 3 tablespoons olive oil over medium. Cook 1 finely chopped large yellow onion until golden, 7–9 minutes. Add 2 chopped large garlic cloves and ½ teaspoon turmeric. Cook for 1 minute, then transfer the mixture to a bowl. Don't wash the pot.
 
-Rub the remaining turmeric all over the chicken. Add the last tablespoon of oil to the pot over medium-high. Brown the chicken breast-side down, 5 minutes, then flip and brown the back, 5 more minutes.
+Rub the remaining 1 teaspoon turmeric all over the chicken. Add the remaining 1 tablespoon of olive oil to the pot over medium-high. Brown the chicken breast-side down for 5 minutes, then flip and brown the back for 5 more minutes.
 
 Scatter the onion mixture around the chicken. Pour 2½ cups chicken broth in from the sides, bring to a boil, cover, and roast for 1 hour.
 
-Pull the pot out. Spoon the rice into the liquid around the chicken, add the frozen vegetables, drizzle with lemon juice and saffron water, cover, and return to the oven for 30 minutes. Rest 5 minutes before serving.
+Pull the pot out. Spoon 1½ cups rinsed and drained white basmati rice into the liquid around the chicken. Add 1–2 cups frozen vegetables and drizzle with 2 tablespoons lemon juice and all the saffron water, if using. Cover and return to the oven for 30 minutes.
+
+Check that the rice is tender and the chicken reaches at least 165°F in the thickest part of the breast and the innermost parts of the thigh and wing. Keep the thermometer away from bone. Let rest for 5 minutes before serving.
 
 Carve in the pot or on a board — either way, pile rice alongside and finish with fresh herbs.
 
@@ -69,8 +72,8 @@ Carve in the pot or on a board — either way, pile rice alongside and finish wi
 
 <div class="recipe-gallery">
 
-![Golden Dutch Oven Chicken & Saffron Rice — step by step](https://lh3.googleusercontent.com/pw/AP1GczM3eT_3dDqFp8i1NFtD9x24WRHGPhsCLqZgGyj5VVyWviFNjgzUcO2oG2lKZhYMkp-0MVZSuZxY113ml4B1xabqfxuqIw5xSrdb8p-I5eZgBVQqBLU7Bv70EfltAXvlrgQ6WdItnzX1tAVg3yx5pZ7voQ=w1522-h1522-s-no-gm)
+![Preparing Golden Chicken with saffron rice in a Dutch oven](https://lh3.googleusercontent.com/pw/AP1GczM3eT_3dDqFp8i1NFtD9x24WRHGPhsCLqZgGyj5VVyWviFNjgzUcO2oG2lKZhYMkp-0MVZSuZxY113ml4B1xabqfxuqIw5xSrdb8p-I5eZgBVQqBLU7Bv70EfltAXvlrgQ6WdItnzX1tAVg3yx5pZ7voQ=w1522-h1522-s-no-gm)
 
-![Golden Dutch Oven Chicken & Saffron Rice — finished](https://lh3.googleusercontent.com/pw/AP1GczN_XiFNoOk0HJTEXGAn2wel6TrrqeSLyKKDpN8YLqLRJOgq8VFwxwsdk50A1FZPodSOw_w1YFU6R9qwTwW7wNXH-aITB_5qloCCBJYMDyOEb0arWUD0pJk9kb8Kgll1MXpc0R15puxz-WFXzHQSdW5hQQ=w2104-h1522-s-no-gm)
+![Golden Chicken with saffron rice, ready to serve](https://lh3.googleusercontent.com/pw/AP1GczN_XiFNoOk0HJTEXGAn2wel6TrrqeSLyKKDpN8YLqLRJOgq8VFwxwsdk50A1FZPodSOw_w1YFU6R9qwTwW7wNXH-aITB_5qloCCBJYMDyOEb0arWUD0pJk9kb8Kgll1MXpc0R15puxz-WFXzHQSdW5hQQ=w2104-h1522-s-no-gm)
 
 </div>
