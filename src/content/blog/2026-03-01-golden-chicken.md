@@ -32,14 +32,17 @@ cookTime: 100
 #### Chicken & Rice
 
 - 1 whole chicken (4–5 lbs), trimmed of excess fat
-- Kosher salt and black pepper
+- 1 teaspoon kosher salt for the rub, plus 1 pinch for the cavity and 1 pinch for the onions
+- 1 teaspoon garlic powder for the rub, plus 1 pinch for the onions
+- Black pepper, to taste
 - ¼ cup extra-virgin olive oil, divided
 - 1 large yellow onion, finely chopped
+- 2 tablespoons butter
 - 2 large garlic cloves, chopped
 - 1½ teaspoons ground turmeric, divided
 - 1½ cups white basmati rice, rinsed and drained
 - 2 tablespoons lemon juice
-- 2½ cups chicken broth
+- 2½ cups chicken broth, divided if needed
 - 1–2 cups frozen vegetables (peas, carrots, or a mix)
 - Fresh parsley or cilantro, for garnish
 
@@ -51,15 +54,23 @@ cookTime: 100
 
 Shoutout to [Naz Deravian's One-Pot Whole Roasted Chicken and Rice on NYT Cooking](https://cooking.nytimes.com/recipes/1024109-one-pot-whole-roasted-chicken-and-rice) for the inspiration — 5 stars and 2,500+ ratings don't lie.
 
-Heat the oven to 350°F convection. If using saffron, grind a small pinch of saffron threads with a pinch of sugar to a fine powder. Add 2 tablespoons hot water and let steep.
+Set the oven to 350°F on Convection Roast. If using saffron, grind a small pinch of saffron threads with a pinch of sugar to a fine powder. Add 2 tablespoons hot water and let steep.
 
-Pat the 4–5 lb chicken dry and season generously all over — inside the cavity too — with kosher salt and black pepper. You can do this up to 24 hours ahead. Leave it uncovered in the fridge and pull it out 30 minutes before cooking.
+Pat the 4–5 lb chicken dry. Season the cavity with a pinch of kosher salt and black pepper.
 
-In a large Dutch oven, heat 3 tablespoons olive oil over medium. Cook 1 finely chopped large yellow onion until golden, 7–9 minutes. Add 2 chopped large garlic cloves and ½ teaspoon turmeric. Cook for 1 minute, then transfer the mixture to a bowl. Don't wash the pot.
+Mix 1 teaspoon turmeric, 1 teaspoon garlic powder, 1 teaspoon kosher salt, and black pepper to taste. Rub the mixture evenly over the skin, including the legs and wings. You can do this up to 24 hours ahead. Leave the chicken uncovered in the fridge and pull it out 30 minutes before cooking.
 
-Rub the remaining 1 teaspoon turmeric all over the chicken. Add the remaining 1 tablespoon of olive oil to the pot over medium-high. Brown the chicken breast-side down for 5 minutes, then flip and brown the back for 5 more minutes.
+![Whole chicken on a white plate, coated in golden turmeric and garlic powder with flecks of black pepper before browning.](https://sdld3v8bpzf3snqo.public.blob.vercel-storage.com/blog/2026-03-01-golden-chicken/seasoned-chicken.jpg)
 
-Scatter the onion mixture around the chicken. Pour 2½ cups chicken broth in from the sides, bring to a boil, cover, and roast for 1 hour.
+In a large Dutch oven, heat 3 tablespoons olive oil over medium. Cook 1 finely chopped large yellow onion until golden, 7–9 minutes.
+
+Add 2 tablespoons butter and 2 chopped large garlic cloves to the onions. Stir in the remaining ½ teaspoon turmeric, a pinch of garlic powder, and a pinch of kosher salt. Cook for 1 minute, then transfer the mixture to a bowl. Don't wash the pot.
+
+Heat the remaining 1 tablespoon of olive oil in the pot over medium-high. Brown the chicken breast-side down for about 5 minutes, then flip and brown the back for about 5 more minutes.
+
+Keep an eye on the bottom of the pot as the chicken browns. If the browned bits start to get too dark, lower the heat and carefully pour 2 tablespoons of the chicken broth down the side of the pot. Scrape up the browned bits with a wooden spoon and let the liquid cook off before you finish browning the chicken.
+
+Scatter the onion mixture around the chicken. Pour in 2½ cups chicken broth, or the remaining 2⅜ cups if you deglazed the pot. Bring to a boil, cover, and roast for 1 hour.
 
 Pull the pot out. Spoon 1½ cups rinsed and drained white basmati rice into the liquid around the chicken. Add 1–2 cups frozen vegetables and drizzle with 2 tablespoons lemon juice and all the saffron water, if using. Cover and return to the oven for 30 minutes.
 
